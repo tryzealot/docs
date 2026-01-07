@@ -162,10 +162,11 @@ x-defaults: &defaults
 services:
   postgres:
     <<: *restart_policy
-    image: postgres:14-alpine
+    image: postgres:18-alpine
     volumes:
       - zealot-postgres:/var/lib/postgresql/data
     environment:
+      PGDATA: /var/lib/postgresql/data/18
       POSTGRES_PASSWORD: ze@l0t
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres"]
@@ -223,3 +224,73 @@ volumes:
       type: none
       device: /tmp/postgres
 ```
+
+:::note PostgreSQL version
+New installations use PostgreSQL 18 and store the database in a version-scoped directory. Existing deployments keep the PostgreSQL version they were installed with; upgrading an existing database requires a separate data migration.
+:::
+
+
+## Upgrading PostgreSQL on an existing deployment
+
+New installations use PostgreSQL 18. An existing deployment keeps the version it was installed with. `./deploy` never changes a database image on its own: a major version changes the on-disk format, so the image change must be paired with a data migration.
+
+The procedure below leaves the original data directory in place so you can roll back. Run it on a staging deployment first. It assumes the default credentials from `config.env` (`postgres` / `zealot` / `ze@l0t`) and the `zealot-postgres` named volume; replace them if you changed them.
+
+1. Take a logical dump from the running database. `pg_dump` reads a consistent snapshot, so the app can stay up for this step.
+
+```bash
+docker compose exec -T postgres pg_dump -U postgres -Fc zealot > zealot-db.dump
+```
+
+2. Start a temporary PostgreSQL 18 container on the same volume, using a version-scoped data directory and a separate host port. The old data directory stays at `/var/lib/postgresql/data`; the new cluster is created alongside it.
+
+```bash
+docker run -d --name zealot-postgres-migrate \
+  -v zealot-postgres:/var/lib/postgresql/data \
+  -e PGDATA=/var/lib/postgresql/data/18 \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=ze@l0t \
+  -e POSTGRES_DB=zealot \
+  -p 127.0.0.1:5433:5432 \
+  postgres:18-alpine
+
+# Wait until the new cluster is ready
+docker exec zealot-postgres-migrate pg_isready -U postgres
+```
+
+3. Restore the dump into the new cluster.
+
+```bash
+docker exec -i zealot-postgres-migrate \
+  pg_restore --no-owner -U postgres -d zealot < zealot-db.dump
+```
+
+4. Stop the stack, point the compose file at the new version, and recreate the containers:
+
+```yaml
+services:
+  postgres:
+    image: postgres:18-alpine
+    volumes:
+      - zealot-postgres:/var/lib/postgresql/data
+    environment:
+      PGDATA: /var/lib/postgresql/data/18
+```
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+5. Remove the temporary container and the local dump when you are satisfied with the result.
+
+```bash
+docker rm -f zealot-postgres-migrate
+rm zealot-db.dump
+```
+
+To roll back, put the previous `image` and mount path back in `docker-compose.yml` and recreate the containers. The PostgreSQL 14 data directory was never removed.
+
+:::note
+`./deploy` preserves the PostgreSQL version already recorded in an existing `docker-compose.yml`, so it will keep your edited version on later runs.
+:::

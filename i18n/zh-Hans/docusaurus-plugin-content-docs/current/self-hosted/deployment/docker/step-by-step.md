@@ -161,10 +161,11 @@ x-defaults: &defaults
 services:
   postgres:
     <<: *restart_policy
-    image: postgres:14-alpine
+    image: postgres:18-alpine
     volumes:
       - zealot-postgres:/var/lib/postgresql/data
     environment:
+      PGDATA: /var/lib/postgresql/data/18
       POSTGRES_PASSWORD: ze@l0t
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres"]
@@ -222,3 +223,73 @@ volumes:
       type: none
       device: /tmp/postgres
 ```
+
+:::note PostgreSQL 版本
+新安装使用 PostgreSQL 18，数据库存放在按版本划分的目录中。已有部署保留安装时的 PostgreSQL 版本；升级已有数据库需要单独做数据迁移。
+:::
+
+
+## 已有部署升级 PostgreSQL
+
+新安装使用 PostgreSQL 18，已有部署保留安装时的版本。`./deploy` 不会自行更换数据库镜像：大版本会改变数据目录格式，换镜像必须和数据迁移一起做。
+
+下面的流程保留原始数据目录，便于回滚。请先在一个 staging 部署上演练。示例使用 `config.env` 的默认账号（`postgres` / `zealot` / `ze@l0t`）和 `zealot-postgres` 命名卷；如果改过这些值，请自行替换。
+
+1. 从运行中的数据库做逻辑备份。`pg_dump` 读的是一致性快照，这一步应用可以继续运行。
+
+```bash
+docker compose exec -T postgres pg_dump -U postgres -Fc zealot > zealot-db.dump
+```
+
+2. 用同一个卷启动一个临时的 PostgreSQL 18 容器，数据目录按版本放到 `/data/18`，并换一个宿主机端口。旧数据仍在 `/var/lib/postgresql/data`，新集群会建在它旁边。
+
+```bash
+docker run -d --name zealot-postgres-migrate \
+  -v zealot-postgres:/var/lib/postgresql/data \
+  -e PGDATA=/var/lib/postgresql/data/18 \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=ze@l0t \
+  -e POSTGRES_DB=zealot \
+  -p 127.0.0.1:5433:5432 \
+  postgres:18-alpine
+
+# 等待新集群就绪
+docker exec zealot-postgres-migrate pg_isready -U postgres
+```
+
+3. 把备份恢复到新集群。
+
+```bash
+docker exec -i zealot-postgres-migrate \
+  pg_restore --no-owner -U postgres -d zealot < zealot-db.dump
+```
+
+4. 停服，把 compose 里的数据库版本和挂载路径改好，再重建容器：
+
+```yaml
+services:
+  postgres:
+    image: postgres:18-alpine
+    volumes:
+      - zealot-postgres:/var/lib/postgresql/data
+    environment:
+      PGDATA: /var/lib/postgresql/data/18
+```
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+5. 确认无误后删除临时容器和本地备份文件。
+
+```bash
+docker rm -f zealot-postgres-migrate
+rm zealot-db.dump
+```
+
+如需回滚，把 `docker-compose.yml` 里的 `image` 和挂载路径改回原值并重建容器即可。PostgreSQL 14 的数据目录从未被删除。
+
+:::note
+`./deploy` 会保留已有 `docker-compose.yml` 中记录的 PostgreSQL 版本，因此后续运行不会覆盖你改好的版本号。
+:::

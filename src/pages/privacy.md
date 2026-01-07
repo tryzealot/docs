@@ -64,7 +64,7 @@ We may update this Privacy Policy from time to time. We will notify you of any s
 
 ## 7. Contact Us
 
-If you have any questions or concerns about this Privacy Policy, please contact the Zealot team at [contact@ews.im](mailto:contact@ews.im).
+If you have any questions or concerns about this Privacy Policy, please contact the Zealot team through our [contact page](/contact).
 
 ---
 
