@@ -46,7 +46,7 @@ We may update these Terms of Service from time to time. Continued use of Zealot 
 
 ## 10. Contact
 
-If you have any questions about these Terms, please contact the Zealot team at [contact@ews.im](mailto:contact@contact@ews.im).
+If you have any questions about these Terms, please contact the Zealot team through our [contact page](/contact).
 
 ---
 

@@ -46,7 +46,7 @@ Zealot 按“原样”和“可用”提供。我们不作任何明示或暗示�
 
 ## 10. 联系方式
 
-如对本条款有任何疑问，请通过 [contact@ews.im](mailto:contact@ews.im) 联系 Zealot 团队。
+如对本条款有任何疑问，请通过[联系页面](/contact)联系 Zealot 团队。
 
 ---
 

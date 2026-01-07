@@ -4,18 +4,20 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
-/* :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(88, 96, 112, 0.45);
-} */
+/*
+ * Keep both imports unlayered. Tailwind v4 emits responsive variants
+ * (sm:, md:, lg:) outside a layer() wrapper, and layered !important beats
+ * unlayered !important. With layer(utilities), the base .grid-cols-1 kept
+ * beating .md:grid-cols-2 in production builds and every pricing/order grid
+ * collapsed to one column. Declaring an empty `utilities` layer also made the
+ * CSS minifier drop pointer-events:none!important from disabled buttons.
+ */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" important;
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
 :root {
   --ifm-color-primary: #4a5387;
   --ifm-color-primary-dark: #434b79;
@@ -26,23 +28,20 @@
   --ifm-color-primary-lightest: #656fab;
 
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(88, 96, 112, 0.45);
+  --docusaurus-highlighted-code-line-bg: rgba(88, 96, 112, 0.15);
+
+  /* Shared commercial UI tokens derived from Docusaurus Infima */
+  --zealot-surface: var(--ifm-background-surface-color);
+  --zealot-surface-subtle: #f7f8fb;
+  --zealot-border: var(--ifm-color-emphasis-200);
+  --zealot-border-strong: var(--ifm-color-emphasis-300);
+  --zealot-text-muted: var(--ifm-color-emphasis-600);
+  --zealot-primary-contrast: #ffffff;
+  --zealot-primary-soft: rgba(74, 83, 135, 0.08);
+  --zealot-primary-border: rgba(74, 83, 135, 0.35);
 }
 
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-/* [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-} */
-
-[data-theme='dark'] {
+[data-theme="dark"] {
   --ifm-color-primary: #a3ade7;
   --ifm-color-primary-dark: #8491df;
   --ifm-color-primary-darker: #7483db;
@@ -50,13 +49,19 @@
   --ifm-color-primary-light: #c2c9ef;
   --ifm-color-primary-lighter: #d2d7f3;
   --ifm-color-primary-lightest: #ffffff;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --zealot-surface: var(--ifm-background-surface-color);
+  --zealot-surface-subtle: rgba(255, 255, 255, 0.03);
+  --zealot-border: var(--ifm-color-emphasis-200);
+  --zealot-border-strong: var(--ifm-color-emphasis-300);
+  --zealot-text-muted: var(--ifm-color-emphasis-600);
+  --zealot-primary-contrast: #161824;
+  --zealot-primary-soft: rgba(163, 173, 231, 0.12);
+  --zealot-primary-border: rgba(163, 173, 231, 0.4);
 }
 
 .dropdown-separator {
   margin: 0.3rem 0;
-}
-
-
-#announcementBar-2 {
-  background-color: #1fa588;
 }

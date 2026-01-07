@@ -1,0 +1,357 @@
+import { useCallback, useMemo, useState } from "react";
+import Link from "@docusaurus/Link";
+import { useHistory } from "@docusaurus/router";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import Translate, { translate } from "@docusaurus/Translate";
+import {
+  usePaddleClient,
+  usePaddlePrices,
+} from "@site/src/hooks/usePaddlePrices";
+import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
+import { formatPlanAmount } from "@site/src/lib/pricing";
+import { PricingTier } from "@site/src/constants/pricing-tier";
+import {
+  Button,
+  buttonClasses,
+} from "@site/src/components/ui/Button";
+import { Skeleton } from "@site/src/components/ui/Skeleton";
+import { StatusBadge } from "@site/src/components/ui/CommercialBlocks";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  CodeIcon,
+  ExternalLinkIcon,
+  SparklesIcon,
+} from "@site/src/components/ui/Icons";
+import type {
+  PaddleCheckoutOptions,
+  PaddleEvent,
+  PricingTierItem,
+} from "@site/src/types";
+
+/**
+ * What the card should show for its price. Community has no gateway price, so
+ * it carries static copy instead of pretending to be a resolved price.
+ */
+type CardPrice =
+  | { state: "static"; text: string | undefined }
+  | { state: "loading" }
+  | { state: "unavailable" }
+  | { state: "amount"; text: string | null };
+
+interface PriceCardProps {
+  tier: PricingTierItem;
+  priceId?: string;
+  price: CardPrice;
+  onCheckout: (priceId: string) => void;
+  onRetry: () => void;
+}
+
+function PriceCard({
+  tier,
+  priceId,
+  price,
+  onCheckout,
+  onRetry,
+}: PriceCardProps): JSX.Element {
+  const highlighted = tier.highlight;
+
+  return (
+    <div
+      className={`relative flex flex-col rounded-2xl border bg-[var(--zealot-surface)] p-7 sm:p-8 transition-colors duration-150 ${
+        highlighted
+          ? "border-[var(--ifm-color-primary)] shadow-sm ring-1 ring-[var(--zealot-primary-border)]"
+          : "border-[var(--zealot-border)]"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+              highlighted
+                ? "border-[var(--zealot-primary-border)] bg-[var(--zealot-primary-soft)] text-[var(--ifm-color-primary)]"
+                : "border-[var(--zealot-border)] bg-[var(--zealot-surface-subtle)] text-[var(--zealot-text-muted)]"
+            }`}
+          >
+            {highlighted ? (
+              <SparklesIcon className="h-5 w-5" />
+            ) : (
+              <CodeIcon className="h-5 w-5" />
+            )}
+          </div>
+          <h2 className="m-0 text-xl font-semibold text-[var(--ifm-font-color-base)]">
+            {tier.name}
+          </h2>
+        </div>
+
+        {tier.badge && <StatusBadge tone="primary">{tier.badge}</StatusBadge>}
+      </div>
+
+      <p className="m-0 mb-6 min-h-[2.75rem] text-sm leading-relaxed text-[var(--zealot-text-muted)]">
+        {tier.subtitle}
+      </p>
+
+      <div className="mb-6 pb-6 border-b border-[var(--zealot-border)]">
+        <div className="flex flex-wrap items-baseline gap-2 min-h-[2.75rem]">
+          {price.state === "loading" && <Skeleton className="h-9 w-36" />}
+
+          {price.state === "unavailable" && (
+            <span className="flex flex-wrap items-baseline gap-2">
+              {/* A static placeholder, not the animated skeleton: retrying is a
+                  user action, so a permanent pulse would claim progress that
+                  is not happening. */}
+              <span
+                aria-hidden="true"
+                className="inline-block h-9 w-24 rounded bg-[var(--ifm-color-emphasis-200)] opacity-60"
+              />
+              <span className="text-sm text-[var(--zealot-text-muted)]">
+                <Translate id="pricing.plan.pro.priceUnavailable">
+                  Price unavailable right now.
+                </Translate>
+              </span>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="m-0 cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-[var(--ifm-color-primary)] underline underline-offset-2"
+              >
+                <Translate id="pricing.plan.pro.priceRetry">Retry</Translate>
+              </button>
+            </span>
+          )}
+
+          {(price.state === "amount" || price.state === "static") && (
+            <>
+              <span className="text-4xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
+                {price.text ?? tier.price}
+              </span>
+              {tier.frequency && (
+                <span className="text-sm text-[var(--zealot-text-muted)]">
+                  / {tier.frequency}
+                </span>
+              )}
+            </>
+          )}
+
+          {price.state === "amount" && tier.save && (
+            <StatusBadge tone="success" className="ml-1">
+              {tier.save}
+            </StatusBadge>
+          )}
+        </div>
+        <p className="m-0 mt-2 min-h-[1.25rem] text-xs text-[var(--zealot-text-muted)]">
+          {tier.trial ?? (
+            <Translate id="pricing.plan.community.foreverFree">
+              Free forever under open-source license
+            </Translate>
+          )}
+        </p>
+      </div>
+
+      <ul className="m-0 mb-8 flex-1 list-none space-y-3 p-0 text-sm text-[var(--ifm-font-color-base)]">
+        {tier.features.map((feature) => (
+          <li key={feature} className="flex items-start gap-2.5">
+            <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ifm-color-primary)]" />
+            <span>{feature}</span>
+          </li>
+        ))}
+        {tier.more && (
+          <li className="flex items-start gap-2.5">
+            <ArrowRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ifm-color-primary)]" />
+            <Link
+              id={`${tier.key}-more-link`}
+              to={tier.more.href}
+              className="font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
+            >
+              {tier.more.text}
+            </Link>
+          </li>
+        )}
+      </ul>
+
+      {tier.button.type === "link" ? (
+        <Link
+          id={tier.button.id}
+          to={tier.button.href || "https://github.com/tryzealot/zealot"}
+          className={buttonClasses({
+            variant: "outline",
+            size: "lg",
+            fullWidth: true,
+          })}
+        >
+          <span>{tier.button.text}</span>
+          <ExternalLinkIcon className="h-4 w-4" />
+        </Link>
+      ) : (
+        <Button
+          id={tier.button.id}
+          type="button"
+          variant="primary"
+          size="lg"
+          fullWidth
+          disabled={!priceId || price.state !== "amount"}
+          onClick={() => priceId && onCheckout(priceId)}
+        >
+          <span>{tier.button.text}</span>
+          <ArrowRightIcon className="h-4 w-4" />
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function getActiveColorMode(): "dark" | "light" {
+  if (typeof document === "undefined") {
+    return "light";
+  }
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+export function PriceCards(): JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  const history = useHistory();
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+
+  const { plan, loading: plansLoading, failed: plansFailed, retry } =
+    usePricingPlans();
+  const priceId = plan?.paddlePriceId;
+
+  const basePath = i18n.currentLocale !== "en" ? `/${i18n.currentLocale}` : "";
+  const successUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}${basePath}/checkout/success`
+      : `${basePath}/checkout/success`;
+
+  const items = useMemo(
+    () => (priceId ? [{ priceId, quantity: 1 }] : []),
+    [priceId],
+  );
+
+  const checkoutOptions: PaddleCheckoutOptions = {
+    checkout: {
+      settings: {
+        variant: "multi-page",
+        displayMode: "overlay",
+        locale: i18n.currentLocale,
+        theme: getActiveColorMode(),
+        allowLogout: false,
+        showAddTaxId: false,
+        successUrl,
+      },
+    },
+    eventCallback: (data: PaddleEvent) => {
+      switch (data.name) {
+        case "checkout.completed": {
+          const transactionData = {
+            transactionId: data.data.transaction_id || "",
+            checkoutId: data.data.id,
+            customerEmail: data.data.customer?.email || "",
+            priceId: data.data.items?.[0]?.price_id || "",
+            amount: data.data.totals?.total,
+          };
+          sessionStorage.setItem(
+            "paddleTransaction",
+            JSON.stringify(transactionData),
+          );
+          history.push(`${basePath}/checkout/success`);
+          break;
+        }
+        case "checkout.payment.failed": {
+          const errorData = {
+            errorCode: data.data?.error?.code || "unknown",
+            errorMessage: data.data?.error?.message || "Payment failed",
+            priceId: data.data?.items?.[0]?.price_id,
+          };
+          sessionStorage.setItem("paddleError", JSON.stringify(errorData));
+          history.push(`${basePath}/checkout/failed`);
+          break;
+        }
+        default:
+          break;
+      }
+    },
+  };
+
+  const { paddle } = usePaddleClient(checkoutOptions);
+  const { prices, loading: previewLoading } = usePaddlePrices(paddle, items);
+
+  // Paddle's preview is country-localized, so it is the primary display path.
+  // The gateway amount only appears once the preview has settled without a
+  // result, which covers a failed preview and an unconfigured Paddle token.
+  const previewPrice = priceId ? prices[priceId] : undefined;
+  const previewSettled = Boolean(previewPrice) || !previewLoading;
+  const displayPrice = previewPrice
+    ? previewPrice.replace(/\.00$/, "")
+    : plan
+      ? formatPlanAmount(plan, i18n.currentLocale)
+      : null;
+
+  const proPrice: CardPrice = plansLoading
+    ? { state: "loading" }
+    : plansFailed || !plan || !priceId
+      ? { state: "unavailable" }
+      : previewSettled
+        ? { state: "amount", text: displayPrice }
+        : { state: "loading" };
+
+  const handleCheckout = useCallback(
+    (priceId: string) => {
+      setCheckoutError(null);
+      if (!paddle?.Initialized) {
+        setCheckoutError(
+          translate({
+            id: "pricing.checkout.unavailable",
+            message:
+              "Checkout is currently unavailable. Please refresh the page or try again shortly.",
+          }),
+        );
+        return;
+      }
+
+      paddle.Checkout.open({
+        items: [{ priceId, quantity: 1 }],
+        customData: { priceId },
+        settings: {
+          variant: "multi-page",
+          displayMode: "overlay",
+          locale: i18n.currentLocale,
+          theme: getActiveColorMode(),
+          allowLogout: false,
+          showAddTaxId: false,
+          successUrl,
+        },
+      });
+    },
+    [paddle, i18n.currentLocale, successUrl],
+  );
+
+  return (
+    <div className="w-full max-w-4xl mx-auto space-y-4">
+      {checkoutError && (
+        <div
+          role="alert"
+          className="rounded-lg border border-[rgba(var(--ifm-color-danger-rgb),0.4)] bg-[rgba(var(--ifm-color-danger-rgb),0.1)] px-4 py-3 text-sm text-[var(--ifm-color-danger-dark)] dark:text-[var(--ifm-color-danger-light)]"
+        >
+          {checkoutError}
+        </div>
+      )}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        {PricingTier.map((tier) => {
+          // Only the Pro tier has a gateway price; Community shows static copy.
+          const priced = tier.key === "pro";
+          return (
+            <PriceCard
+              key={tier.key}
+              tier={tier}
+              priceId={priced ? priceId : undefined}
+              price={priced ? proPrice : { state: "static", text: tier.price }}
+              onCheckout={handleCheckout}
+              onRetry={retry}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}

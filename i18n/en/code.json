@@ -7,31 +7,6 @@
     "message": "Continuous everything. Automate the lifecycle of your apps. Connect your CI to build in the cloud, test on thousands of real devices, distribute to beta testers and app stores. All in one place.",
     "description": "The subtitle description for homepage"
   },
-  "Getting started": {
-    "message": "Getting started"
-  },
-  "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage title message"
-  },
-  "Easy to Use": {
-    "message": "Easy to Use"
-  },
-  "Zealot was designed from the ground up to be easily installed and running quickly.": {
-    "message": "Zealot was designed from the ground up to be easily installed and running quickly."
-  },
-  "Focus on What Matters": {
-    "message": "Focus on What Matters"
-  },
-  "Zealot lets you focus on your app, and we'll do the chores. Go ahead and upload your apps.": {
-    "message": "Zealot lets you focus on your app, and we'll do the chores. Go ahead and upload your apps."
-  },
-  "Open Source 100%": {
-    "message": "Open Source 100%"
-  },
-  "Zealot is an open source project, Everyone could easy self hosted on own servers.": {
-    "message": "Zealot is an open source project, Everyone could easy self hosted on own servers."
-  },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
     "description": "The title of the fallback page when the page crashed"
@@ -311,14 +286,6 @@
     "message": "Tags",
     "description": "The title of the tag list page"
   },
-  "theme.unlistedContent.title": {
-    "message": "Unlisted page",
-    "description": "The unlisted content banner title"
-  },
-  "theme.unlistedContent.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
-    "description": "The unlisted content banner message"
-  },
   "theme.docs.DocCard.categoryDescription.plurals": {
     "message": "{count} items",
     "description": "The default description for a category card in the generated index about how many items this category includes"
@@ -381,59 +348,57 @@
   },
   "homepage.feature.deployment.title": {
     "message": "Easy Deployment",
-    "description": "Easy deployment feature title"
+    "description": "Easy Deployment feature title"
   },
   "homepage.feature.deployment.description": {
     "message": "Deploy with Docker in minutes. Self-hosted solution with complete control over your data.",
-    "description": "Easy deployment feature description"
+    "description": "Easy Deployment feature description"
   },
   "homepage.feature.multiPlatform.title": {
     "message": "Multi-Platform",
-    "description": "Multi-platform feature title"
+    "description": "Multi-Platform feature title"
   },
   "homepage.feature.multiPlatform.description": {
     "message": "Support for Android, iOS, macOS, Windows, and Linux apps. One solution for all platforms.",
-    "description": "Multi-platform feature description"
+    "description": "Multi-Platform feature description"
   },
   "homepage.feature.cicd.title": {
     "message": "CI/CD Integration",
-    "description": "CI/CD integration feature title"
+    "description": "CI/CD Integration feature title"
   },
   "homepage.feature.cicd.description": {
     "message": "Seamlessly integrate with your existing CI/CD pipeline for automated app distribution.",
-    "description": "CI/CD integration feature description"
+    "description": "CI/CD Integration feature description"
   },
   "homepage.feature.teamManagement.title": {
     "message": "Team Management",
-    "description": "Team management feature title"
+    "description": "Team Management feature title"
   },
   "homepage.feature.teamManagement.description": {
     "message": "Manage team members and control access permissions. Organize apps by channels and manage user roles effectively.",
-    "description": "Team management feature description"
+    "description": "Team Management feature description"
   },
   "homepage.feature.developerFriendly.title": {
     "message": "Developer Friendly",
-    "description": "Developer friendly feature title"
+    "description": "Developer Friendly feature title"
   },
   "homepage.feature.developerFriendly.description": {
     "message": "Rich SDKs and RESTful APIs for seamless integration. Support for multiple programming languages and platforms.",
-    "description": "Developer friendly feature description"
+    "description": "Developer Friendly feature description"
   },
   "homepage.feature.security.title": {
     "message": "Secure & Private",
-    "description": "Security feature title"
+    "description": "Secure & Private feature title"
   },
   "homepage.feature.security.description": {
     "message": "Keep your apps and data secure with enterprise-grade security and privacy controls.",
-    "description": "Security feature description"
+    "description": "Secure & Private feature description"
   },
   "homepage.seo.title": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage SEO title"
+    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps."
   },
   "homepage.seo.description": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage SEO description"
+    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps."
   },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "system mode",
@@ -446,5 +411,84 @@
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
     "message": "Collapse the dropdown",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "donate.title": {
+    "message": "Support Zealot"
+  },
+  "donate.description": {
+    "message": "Zealot is an open-source project dedicated to providing a simple and easy-to-use internal distribution platform for mobile app developers. If Zealot has helped your work, you are welcome to support the ongoing maintenance and development of the project through the following ways."
+  },
+  "donate.channels": {
+    "message": "Donation Channels"
+  },
+  "donate.githubSponsor": {
+    "message": "GitHub Sponsor"
+  },
+  "donate.buyMeACoffee": {
+    "message": "Buy Me a Coffee"
+  },
+  "donate.afdian": {
+    "message": "爱发电"
+  },
+  "donate.wechatAlipay": {
+    "message": "WeChat / Alipay"
+  },
+  "donate.wechat": {
+    "message": "WeChat"
+  },
+  "donate.alipay": {
+    "message": "Alipay"
+  },
+  "donate.thankYou": {
+    "message": "Thank you for choosing Zealot as your app distribution solution."
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(opens in new tab)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "pricing.enterprise.title": {
+    "message": "Enterprise"
+  },
+  "pricing.enterprise.desc": {
+    "message": "Need custom development, a tailored solution, or a service level agreement? Tell us about your needs and we will build an offer around your team."
+  },
+  "pricing.enterprise.button": {
+    "message": "Get in touch"
+  },
+  "contact.seo.title": {
+    "message": "Contact us"
+  },
+  "contact.seo.description": {
+    "message": "Tell the Zealot team about your enterprise needs."
+  },
+  "contact.title": {
+    "message": "Contact us"
+  },
+  "contact.subtitle": {
+    "message": "Tell us what you need and we will build an offer around your team."
+  },
+  "contact.name": {
+    "message": "Name"
+  },
+  "contact.email": {
+    "message": "Email"
+  },
+  "contact.content": {
+    "message": "Details"
+  },
+  "contact.submit": {
+    "message": "Send inquiry"
+  },
+  "contact.success": {
+    "message": "Thanks, your inquiry has been received. We will be in touch."
+  },
+  "contact.error.unavailable": {
+    "message": "The contact service is not available. Please try again later."
+  },
+  "contact.error.verification": {
+    "message": "Please complete the verification before submitting."
+  },
+  "contact.error.failed": {
+    "message": "We could not send your inquiry. Please try again."
   }
 }

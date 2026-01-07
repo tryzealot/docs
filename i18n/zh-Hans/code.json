@@ -278,14 +278,6 @@
     "message": "折叠侧边栏分类 '{label}'",
     "description": "The ARIA label to collapse the sidebar category"
   },
-  "theme.unlistedContent.title": {
-    "message": "未列出页",
-    "description": "The unlisted content banner title"
-  },
-  "theme.unlistedContent.message": {
-    "message": "此页面未列出。搜索引擎不会对其索引，只有拥有直接链接的用户才能访问。",
-    "description": "The unlisted content banner message"
-  },
   "theme.blog.author.pageTitle": {
     "message": "{authorName} - {nPosts}",
     "description": "The title of the page for a blog author"
@@ -326,27 +318,6 @@
     "message": "折叠下拉菜单",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
-  "Easy to Use": {
-    "message": "轻松使用"
-  },
-  "Focus on What Matters": {
-    "message": "专注于重要的事情"
-  },
-  "Open Source 100%": {
-    "message": "100% 开源项目"
-  },
-  "Zealot was designed from the ground up to be easily installed and running quickly.": {
-    "message": "Zealot 提供简单便捷的部署方式实现一键安装和运行。"
-  },
-  "Zealot lets you focus on your app, and we'll do the chores. Go ahead and upload your apps.": {
-    "message": "Zealot 使得开发者可以关注于应用开发本身，我们来处理持续交付和测试的工作，立即上传应用吧。"
-  },
-  "Zealot is an open source project, Everyone could easy self hosted on own servers.": {
-    "message": "Zealot 是一个开源项目，每个人都可以私有化部署在自己的服务器。"
-  },
-  "Getting started": {
-    "message": "快速上手"
-  },
   "homepage.header.title": {
     "message": "Zealot",
     "description": "The main title for homepage"
@@ -354,10 +325,6 @@
   "homepage.header.subtitle": {
     "message": "开源自部署持续集成一切跟应用有关事情，接入任意 CI 系统一切自动化处理，企业多年实战经验，独立部署提供企业打包分发流程、上传应用全套流程方案",
     "description": "The subtitle description for homepage"
-  },
-  "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.": {
-    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务",
-    "description": "The homepage title message"
   },
   "homepage.button.getStarted": {
     "message": "快速开始",
@@ -385,59 +352,57 @@
   },
   "homepage.feature.deployment.title": {
     "message": "快捷部署",
-    "description": "Easy deployment feature title"
+    "description": "Easy Deployment feature title"
   },
   "homepage.feature.deployment.description": {
     "message": "支持 Docker、Kubernetes、Nomad 及云平台服务快速部署属于您的私有化应用分发平台。",
-    "description": "Easy deployment feature description"
+    "description": "Easy Deployment feature description"
   },
   "homepage.feature.multiPlatform.title": {
     "message": "多平台应用托管",
-    "description": "Multi-platform feature title"
+    "description": "Multi-Platform feature title"
   },
   "homepage.feature.multiPlatform.description": {
     "message": "支持 Android、iOS、macOS、Windows 和 Linux 应用，一个平台满足所有需求。",
-    "description": "Multi-platform feature description"
+    "description": "Multi-Platform feature description"
   },
   "homepage.feature.cicd.title": {
     "message": "CI/CD 持续集成",
-    "description": "CI/CD integration feature title"
+    "description": "CI/CD Integration feature title"
   },
   "homepage.feature.cicd.description": {
     "message": "无缝集成您现有的 CI/CD 流水线，实现应用自动化分发。",
-    "description": "CI/CD integration feature description"
+    "description": "CI/CD Integration feature description"
   },
   "homepage.feature.teamManagement.title": {
     "message": "团队管理",
-    "description": "Team management feature title"
+    "description": "Team Management feature title"
   },
   "homepage.feature.teamManagement.description": {
     "message": "管理团队成员并控制访问权限。通过频道组织应用，有效管理用户角色。",
-    "description": "Team management feature description"
+    "description": "Team Management feature description"
   },
   "homepage.feature.developerFriendly.title": {
     "message": "开发者友好",
-    "description": "Developer friendly feature title"
+    "description": "Developer Friendly feature title"
   },
   "homepage.feature.developerFriendly.description": {
     "message": "提供丰富的 SDK 和 RESTful API，支持多种编程语言和平台的无缝集成。",
-    "description": "Developer friendly feature description"
+    "description": "Developer Friendly feature description"
   },
   "homepage.feature.security.title": {
     "message": "安全私有",
-    "description": "Security feature title"
+    "description": "Secure & Private feature title"
   },
   "homepage.feature.security.description": {
     "message": "企业级安全和隐私控制，确保您的应用和数据安全。",
-    "description": "Security feature description"
+    "description": "Secure & Private feature description"
   },
   "homepage.seo.title": {
-    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务",
-    "description": "The homepage SEO title"
+    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务"
   },
   "homepage.seo.description": {
-    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务",
-    "description": "The homepage SEO description"
+    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务"
   },
   "theme.tags.tagsPageTitle": {
     "message": "标签",
@@ -446,12 +411,6 @@
   "theme.IconExternalLink.ariaLabel": {
     "message": "(opens in new tab)",
     "description": "The ARIA label for the external link icon"
-  },
-  "pricing.plan.free": {
-    "message": "免费版"
-  },
-  "pricing.plan.free.subtitle": {
-    "message": "社区版（开源）"
   },
   "pricing.plan.free.unlimited_users": {
     "message": "无限用户"
@@ -480,56 +439,47 @@
   "pricing.plan.pro": {
     "message": "专业版"
   },
-  "pricing.plan.pro.subtitle": {
-    "message": "专业版"
-  },
   "pricing.plan.pro.trial": {
-    "message": "14 天免费试用"
+    "message": "包含 14 天免费试用"
   },
   "pricing.plan.pro.save": {
-    "message": "节省 40%"
+    "message": "节省 43%"
+  },
+  "pricing.plan.pro.priceUnavailable": {
+    "message": "价格暂时无法获取。"
+  },
+  "pricing.plan.pro.priceRetry": {
+    "message": "重试"
   },
   "pricing.plan.pro.all_community_edition_features": {
-    "message": "所有社区版功能"
+    "message": "包含社区版全部功能"
   },
   "pricing.plan.pro.unlimited_organizations": {
-    "message": "无限组织"
+    "message": "不限组织数量与角色隔离"
   },
-  "pricing.plan.pro.detailed_session_logs_and_overviews": {
-    "message": "详细的会话日志和概览"
-  },
-  "pricing.plan.pro.missing_email_notifications": {
-    "message": "缺失的电子邮件通知"
-  },
-  "pricing.plan.pro.more_storage_options": {
-    "message": "更多存储选项"
-  },
-  "pricing.plan.pro.custom_branding": {
-    "message": "自定义品牌"
+  "pricing.plan.pro.faster_package_analysis": {
+    "message": "AppInfo 引擎让安装包解析快得多"
   },
   "pricing.plan.pro.priority_support": {
     "message": "优先支持"
   },
+  "pricing.plan.pro.more_in_development": {
+    "message": "更多专业版功能正在开发中"
+  },
   "pricing.plan.pro.button": {
-    "message": "立即购买"
+    "message": "开始 14 天免费试用"
   },
-  "pricing.enterprise.title": {
-    "message": "企业版"
+  "pricing.plan.pro.frequency": {
+    "message": "年"
   },
-  "pricing.enterprise.desc": {
-    "message": "需要定制解决方案或服务级别协议？联系我们，为您的公司或团队提供量身定制的报价。"
+  "pricing.seo.title": {
+    "message": "价格"
   },
-  "pricing.enterprise.button": {
-    "message": "联系我们"
+  "pricing.seo.description": {
+    "message": "适用于私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务的实惠价格计划。"
   },
   "pricing.plan.free.price": {
-    "message": "¥0"
-  },
-  "pricing.plan.pro.price": {
-    "message": "¥3499 / 年"
-  },
-  "pricing.plan.pro.payment_integration_coming_soon": {
-    "message": "支付集成即将推出！"
+    "message": "免费"
   },
   "donate.title": {
     "message": "支持我们"
@@ -560,5 +510,584 @@
   },
   "donate.thankYou": {
     "message": "感谢您选择 Zealot 作为您的应用分发解决方案。"
+  },
+  "checkout.title": {
+    "message": "结账"
+  },
+  "checkout.error.invalidCheckout": {
+    "message": "无效的结账链接"
+  },
+  "checkout.error.goBack": {
+    "message": "查看价格方案"
+  },
+  "checkout.loading.preparing": {
+    "message": "正在准备结账..."
+  },
+  "checkout.success.title": {
+    "message": "支付成功"
+  },
+  "checkout.success.loading": {
+    "message": "加载中..."
+  },
+  "checkout.success.processing": {
+    "message": "正在签发 License Token..."
+  },
+  "checkout.success.processingDesc": {
+    "message": "请稍候，我们正在确认订单并生成你的 License Token。"
+  },
+  "checkout.success.failed.title": {
+    "message": "暂时无法展示 License Token"
+  },
+  "checkout.success.failed.desc": {
+    "message": "你的支付已成功。你可以点击下方重试、查收购买确认邮件，或附带参考编号联系支持。"
+  },
+  "checkout.success.failed.tryAgain": {
+    "message": "重试"
+  },
+  "checkout.success.successTitle": {
+    "message": "支付成功"
+  },
+  "checkout.success.successDesc": {
+    "message": "感谢选择 Zealot Pro。你的 License Token 已就绪，同时我们已向你的邮箱发送了确认邮件以便日后随时查看。"
+  },
+  "checkout.success.license.title": {
+    "message": "你的 License Token"
+  },
+  "checkout.success.order.id": {
+    "message": "订单编号"
+  },
+  "checkout.success.order.email": {
+    "message": "邮箱"
+  },
+  "checkout.success.order.expires": {
+    "message": "当前周期截止"
+  },
+  "checkout.success.returnHome": {
+    "message": "返回首页"
+  },
+  "checkout.success.transactionId": {
+    "message": "参考编号"
+  },
+  "claim.title": {
+    "message": "License 与订单"
+  },
+  "claim.loading": {
+    "message": "加载中..."
+  },
+  "claim.loading.text": {
+    "message": "正在获取你的 License Token 与订单..."
+  },
+  "claim.backToPricing": {
+    "message": "返回价格页"
+  },
+  "claim.error.invalidToken.title": {
+    "message": "访问链接无效"
+  },
+  "claim.error.invalidToken.desc": {
+    "message": "该访问链接无效或不完整，请直接从 Zealot 购买确认邮件中点击打开。"
+  },
+  "claim.error.forbidden.title": {
+    "message": "访问链接无效或已过期"
+  },
+  "claim.error.forbidden.desc": {
+    "message": "该访问链接无效或已过期（链接有效期为 30 天）。请打开购买确认邮件中的最新链接，或联系支持重新获取。"
+  },
+  "claim.error.notFound.title": {
+    "message": "未找到许可证"
+  },
+  "claim.error.notFound.desc": {
+    "message": "未找到与该邮箱关联的 License Token。"
+  },
+  "claim.error.generic.title": {
+    "message": "无法获取许可证"
+  },
+  "claim.error.generic.desc": {
+    "message": "加载 License Token 时发生错误，请稍后重试。"
+  },
+  "claim.error.tryAgain": {
+    "message": "重试"
+  },
+  "claim.license.heading": {
+    "message": "License 与订单"
+  },
+  "claim.license.tokenLabel": {
+    "message": "License Token"
+  },
+  "claim.license.status.active": {
+    "message": "有效"
+  },
+  "claim.license.status.inactive": {
+    "message": "无效"
+  },
+  "claim.customer.email": {
+    "message": "邮箱"
+  },
+  "claim.customer.id": {
+    "message": "客户 ID"
+  },
+  "claim.order.id": {
+    "message": "订单号"
+  },
+  "claim.order.amount": {
+    "message": "金额"
+  },
+  "claim.order.created": {
+    "message": "创建时间"
+  },
+  "claim.order.paidAt": {
+    "message": "支付时间"
+  },
+  "claim.order.status": {
+    "message": "状态"
+  },
+  "claim.order.status.completed": {
+    "message": "已完成"
+  },
+  "claim.order.status.pending": {
+    "message": "待处理"
+  },
+  "claim.order.status.failed": {
+    "message": "失败"
+  },
+  "claim.subscription.activeAt": {
+    "message": "当前周期开始"
+  },
+  "claim.subscription.expiresAt": {
+    "message": "当前周期截止"
+  },
+  "claim.subscription.cancelWarning": {
+    "message": "该订阅已设置为在当前计费周期结束后取消。"
+  },
+  "claim.refresh": {
+    "message": "刷新"
+  },
+  "claim.refreshing": {
+    "message": "刷新中..."
+  },
+  "pricing.plan.community": {
+    "message": "社区版"
+  },
+  "pricing.plan.community.subtitle": {
+    "message": "面向个人与团队的开源自托管应用分发方案。"
+  },
+  "pricing.plan.pro.subtitle": {
+    "message": "多组织协作流程、更快的安装包解析与优先支持。"
+  },
+  "pricing.plan.pro.badge": {
+    "message": "推荐"
+  },
+  "pricing.compare.selfHosted": {
+    "message": "自托管部署（Docker、Kubernetes、Nomad）"
+  },
+  "pricing.compare.unlimitedApps": {
+    "message": "不限用户数、应用数、版本上传与安装量"
+  },
+  "pricing.compare.organizations": {
+    "message": "不限组织数量与角色隔离"
+  },
+  "pricing.compare.packageAnalysis": {
+    "message": "全新 AppInfo 引擎让应用安装包解析速度更快"
+  },
+  "pricing.compare.upcoming": {
+    "message": "更多专业版功能（开发中）"
+  },
+  "pricing.compare.support": {
+    "message": "技术支持"
+  },
+  "pricing.compare.support.community": {
+    "message": "社区支持"
+  },
+  "pricing.compare.support.pro": {
+    "message": "优先邮件支持"
+  },
+  "pricing.faq.trial.q": {
+    "message": "14 天免费试用如何计费？"
+  },
+  "pricing.faq.trial.a": {
+    "message": "通过 Paddle 开启 Zealot Pro 的 14 天免费试用期间不会扣费。试用结束前，你可以随时通过 Paddle 收据链接或联系支持取消订阅。"
+  },
+  "pricing.faq.activate.q": {
+    "message": "如何在自托管的 Zealot 实例上激活 Pro？"
+  },
+  "pricing.faq.activate.a": {
+    "message": "完成支付后，确认页会立即显示 License Token，邮箱也会收到访问链接。只需在环境变量中设置 ZEALOT_PRO_LICENSE 并重启 Zealot，即可自动完成激活与续约。"
+  },
+  "pricing.faq.orders.q": {
+    "message": "之后如何查看 License Token 或订单记录？"
+  },
+  "pricing.faq.orders.a": {
+    "message": "在邮箱中搜索 Zealot 购买确认邮件，并打开其中的专属访问链接（有效期 30 天），即可查看 License Token、订阅状态与订单记录。付款收据由 Paddle 直接发送至你的邮箱。"
+  },
+  "pricing.faq.expiration.q": {
+    "message": "订阅到期或服务器短暂离线会怎样？"
+  },
+  "pricing.faq.expiration.a": {
+    "message": "Zealot Pro 会在本地缓存签名的离线租约并在后台自动刷新。订阅到期后仍有 14 天宽限期，宽限期结束后 Pro 专属功能会平滑回退为社区版行为，不会删除你的任何数据。"
+  },
+  "pricing.faq.migration.q": {
+    "message": "可以将 License Token 迁移到新服务器吗？"
+  },
+  "pricing.faq.migration.a": {
+    "message": "每个 Pro License Token 同一时间绑定一个活跃的 Zealot 实例。如果迁移到更换了实例标识的新服务器，请联系 zealot@ews.im 解绑旧实例并获取新的 License Token。"
+  },
+  "claim.subscription.status.active": {
+    "message": "有效"
+  },
+  "claim.subscription.status.trialing": {
+    "message": "试用中"
+  },
+  "claim.subscription.status.paused": {
+    "message": "已暂停"
+  },
+  "claim.subscription.status.cancelled": {
+    "message": "已取消"
+  },
+  "claim.landing.title": {
+    "message": "查看你的 License 与订单"
+  },
+  "claim.landing.emailLabel": {
+    "message": "购买邮箱"
+  },
+  "claim.landing.emailPlaceholder": {
+    "message": "you@example.com"
+  },
+  "claim.landing.formHint": {
+    "message": "如果该邮箱有 Zealot Pro 购买记录，我们会向它发送一封包含访问链接的邮件。"
+  },
+  "claim.landing.send": {
+    "message": "发送访问链接"
+  },
+  "claim.landing.sending": {
+    "message": "发送中..."
+  },
+  "claim.landing.sentTitle": {
+    "message": "请查收邮件"
+  },
+  "claim.landing.sentDesc": {
+    "message": "如果该邮箱有 Zealot Pro 购买记录，我们已发送新的访问链接。邮件可能需要几分钟送达，也请检查垃圾邮件或推广邮件分类。"
+  },
+  "claim.landing.sendAnother": {
+    "message": "换一个邮箱发送"
+  },
+  "claim.landing.invalidEmail": {
+    "message": "请输入有效的邮箱地址。"
+  },
+  "claim.landing.sendError": {
+    "message": "暂时无法发送访问链接，请稍后重试或联系支持。"
+  },
+  "claim.landing.subtitle": {
+    "message": "输入下单时使用的邮箱，我们会把访问链接发送到你的邮箱，用于查看 License Token 与订单记录。"
+  },
+  "claim.landing.helpTitle": {
+    "message": "如何找到购买确认邮件"
+  },
+  "claim.landing.helpTip1": {
+    "message": "打开下单时使用的邮箱，搜索“Zealot”（也请检查垃圾邮件箱或推广邮件分类）。"
+  },
+  "claim.landing.helpTip2": {
+    "message": "点击 Zealot 购买确认邮件中的专属访问链接，即可查看 License Token、订阅周期与订单记录。"
+  },
+  "claim.contactSupportShort": {
+    "message": "联系支持"
+  },
+  "claim.subscription.overview": {
+    "message": "订阅与账户"
+  },
+  "claim.orders.title": {
+    "message": "订单记录"
+  },
+  "claim.orders.empty": {
+    "message": "该账户暂无订单记录。"
+  },
+  "claim.configureGuide": {
+    "message": "配置 Zealot Pro"
+  },
+  "pricing.hero.title": {
+    "message": "简单透明的自托管定价"
+  },
+  "pricing.hero.subtitle": {
+    "message": "所有方案均不限用户数与应用上传量。免费使用开源社区版，或开启 14 天 Zealot Pro 免费试用。"
+  },
+  "pricing.hero.version": {
+    "message": "专业版适用于 Zealot 7.0 及更新版本。"
+  },
+  "pricing.hero.manageLicense": {
+    "message": "已购买？查看你的 License Token 与订单"
+  },
+  "pricing.compare.title": {
+    "message": "方案对比"
+  },
+  "pricing.compare.subtitle": {
+    "message": "所有方案均部署在你自己的基础设施上，数据完全自主可控。"
+  },
+  "pricing.compare.col.feature": {
+    "message": "功能项"
+  },
+  "pricing.enterprise.title": {
+    "message": "企业版"
+  },
+  "pricing.enterprise.desc": {
+    "message": "需要定制化开发、量身定制的解决方案或服务级别协议？告诉我们你的需求，我们会为你的团队提供合适的方案。"
+  },
+  "pricing.enterprise.button": {
+    "message": "联系我们"
+  },
+  "contact.seo.title": {
+    "message": "联系我们"
+  },
+  "contact.seo.description": {
+    "message": "向 Zealot 团队描述你的企业版需求。"
+  },
+  "contact.title": {
+    "message": "联系我们"
+  },
+  "contact.subtitle": {
+    "message": "告诉我们你的需求，我们会为你的团队提供合适的方案。"
+  },
+  "contact.name": {
+    "message": "姓名"
+  },
+  "contact.email": {
+    "message": "邮箱"
+  },
+  "contact.content": {
+    "message": "详情"
+  },
+  "contact.submit": {
+    "message": "提交咨询"
+  },
+  "contact.success": {
+    "message": "已收到你的咨询，我们会尽快与你联系。"
+  },
+  "contact.error.unavailable": {
+    "message": "咨询服务暂时不可用，请稍后再试。"
+  },
+  "contact.error.verification": {
+    "message": "请先完成安全验证再提交。"
+  },
+  "contact.error.failed": {
+    "message": "咨询提交失败，请重试。"
+  },
+  "pricing.plan.community.foreverFree": {
+    "message": "基于开源协议永久免费"
+  },
+  "pricing.checkout.unavailable": {
+    "message": "结账服务暂时不可用，请刷新页面或稍后再试。"
+  },
+  "pricing.faq.title": {
+    "message": "常见问题"
+  },
+  "pricing.faq.subtitle": {
+    "message": "关于许可证、计费与自托管激活的常见解答。"
+  },
+  "license.token.copied": {
+    "message": "已复制"
+  },
+  "license.token.copy": {
+    "message": "复制"
+  },
+  "license.token.saveReminder": {
+    "message": "请妥善保管你的 License Token（建议存入密钥管理服务或部署环境变量）。"
+  },
+  "license.token.setupGuideLink": {
+    "message": "如何配置 License Token"
+  },
+  "license.activation.title": {
+    "message": "下一步：激活 Zealot Pro"
+  },
+  "license.activation.fullGuide": {
+    "message": "查看完整配置文档"
+  },
+  "license.activation.step1": {
+    "message": "将你的 License Token 添加到自托管 Zealot 的环境变量中："
+  },
+  "license.activation.step2": {
+    "message": "重启 Zealot 容器或服务，系统会自动校验签名并将 License Token 绑定到当前实例。"
+  },
+  "license.activation.step3": {
+    "message": "我们已同步向你的邮箱发送包含专属访问链接的确认邮件，后续可随时查看 License Token 与历史订单。"
+  },
+  "checkout.failed.title": {
+    "message": "支付失败"
+  },
+  "checkout.failed.desc": {
+    "message": "未能完成支付，未产生任何扣款。"
+  },
+  "checkout.failed.retryHint": {
+    "message": "请重试，若问题持续存在请联系技术支持。"
+  },
+  "checkout.failed.tryAgain": {
+    "message": "重试支付"
+  },
+  "checkout.failed.backToPricing": {
+    "message": "返回价格方案"
+  },
+  "checkout.contactSupport": {
+    "message": "联系支持"
+  },
+  "checkout.failed.pageTitle": {
+    "message": "支付失败"
+  },
+  "checkout.failed.loading": {
+    "message": "加载中..."
+  },
+  "checkout.error.invalidCheckoutDesc": {
+    "message": "当前结账链接未指定套餐方案，请返回价格页面选择套餐。"
+  },
+  "checkout.closed.title": {
+    "message": "已关闭结账窗口"
+  },
+  "checkout.closed.desc": {
+    "message": "尚未产生任何扣款。你可以随时重新打开结账窗口或返回价格页面。"
+  },
+  "checkout.closed.reopen": {
+    "message": "重新打开结账"
+  },
+  "checkout.loading.hint": {
+    "message": "正在打开 Paddle 安全结账窗口。"
+  },
+  "checkout.success.noSession.title": {
+    "message": "正在查找你的 License Token？"
+  },
+  "checkout.success.noSession.desc": {
+    "message": "此确认页仅在同浏览器会话完成支付后立即可见。如果你已完成购买，请打开购买确认邮件中的专属链接查看 License Token 与订单记录。"
+  },
+  "checkout.success.noSession.manageLicense": {
+    "message": "查看 License 与订单"
+  },
+  "checkout.success.order.amount": {
+    "message": "金额"
+  },
+  "checkout.success.configureNow": {
+    "message": "配置 Zealot Pro"
+  },
+  "claim.landing.helpTip3": {
+    "message": "访问链接有效期为 30 天。等待几分钟仍未收到，请使用购买邮箱联系支持。"
+  },
+  "pro.seo.title": {
+    "message": "Zealot 专业版让每个团队都有独立空间"
+  },
+  "pro.seo.description": {
+    "message": "在同一个自托管实例上，为每个团队或客户创建彼此隔离的组织。"
+  },
+  "pro.hero.title": {
+    "message": "每个团队都有自己的空间"
+  },
+  "pro.hero.subtitle": {
+    "message": "社区版都在同一个组织里。专业版让每个团队或客户在同一个实例中拥有彼此隔离的组织。"
+  },
+  "pro.version": {
+    "message": "专业版适用于 Zealot 7.0 及更新版本。"
+  },
+  "pro.cta.pricing": {
+    "message": "查看价格"
+  },
+  "pro.hero.compare": {
+    "message": "对比社区版与专业版"
+  },
+  "pro.contrast.title": {
+    "message": "同一个实例，不同的组织方式"
+  },
+  "pro.contrast.ce.title": {
+    "message": "社区版"
+  },
+  "pro.contrast.ce.description": {
+    "message": "社区版都在同一个组织里。"
+  },
+  "pro.contrast.pro.title": {
+    "message": "专业版"
+  },
+  "pro.contrast.pro.description": {
+    "message": "每个团队或客户拥有独立的组织，应用、通道、角色和成员互不混用。角色权限限定在各自的工作空间内。"
+  },
+  "pro.performance.title": {
+    "message": "解析更快，占用更低"
+  },
+  "pro.performance.description": {
+    "message": "全新构造的应用解析引擎 AppInfo 让安装包分析快得多。在 Ruby 4.0 基准中最高提升 154.6 倍，平均 26.3 倍；对象分配平均减少 98.2%，真实上传中内存占用和对象分配也明显下降。"
+  },
+  "pro.future.title": {
+    "message": "更多权益正在准备中"
+  },
+  "pro.future": {
+    "message": "未来还有更多免费的权益在准备中。"
+  },
+  "pro.stay.title": {
+    "message": "以下情况留在社区版就好"
+  },
+  "pro.stay.oneTeam": {
+    "message": "只有一个团队维护全部应用，而且所有成员本来就能看到它们。"
+  },
+  "pro.stay.spaces": {
+    "message": "不需要为客户或部门划分独立空间。"
+  },
+  "pro.stay.support": {
+    "message": "社区支持已经够用。"
+  },
+  "pro.assurance.title": {
+    "message": "不会改变的部分"
+  },
+  "pro.continuity": {
+    "message": "你的应用、发布版本和数据不会移动。"
+  },
+  "pro.activation": {
+    "message": "在同一个部署上设置一个环境变量即可激活专业版。"
+  },
+  "pro.activation.link": {
+    "message": "许可证配置指南"
+  },
+  "pro.performance.details": {
+    "message": "查看基准数据"
+  },
+  "pro.benchmark.seo.title": {
+    "message": "安装包解析基准 | Zealot 专业版"
+  },
+  "pro.benchmark.seo.description": {
+    "message": "Ruby 4.0 基准数据，对比纯 Ruby app_info 与 Ruby 原生扩展。"
+  },
+  "pro.benchmark.title": {
+    "message": "安装包解析基准"
+  },
+  "pro.benchmark.intro": {
+    "message": "纯 Ruby 与 Ruby 原生扩展在 Ruby 4.0.10 上的对比。相同的 Ruby API、相同的样本，放在一起测量。"
+  },
+  "pro.benchmark.headline": {
+    "message": "同一台机器上，4 MB 的 Android APK 从约 1.6 秒降到约 10 毫秒。对象分配从数百万降到几十个。"
+  },
+  "pro.benchmark.table.package": {
+    "message": "安装包"
+  },
+  "pro.benchmark.table.ruby": {
+    "message": "纯 Ruby 毫秒"
+  },
+  "pro.benchmark.table.native": {
+    "message": "原生扩展毫秒"
+  },
+  "pro.benchmark.table.speedup": {
+    "message": "倍速"
+  },
+  "pro.benchmark.table.allocations": {
+    "message": "对象分配"
+  },
+  "pro.benchmark.table.note": {
+    "message": "延迟为中位数。对象分配为每次解析的前后对比。"
+  },
+  "pro.benchmark.method.title": {
+    "message": "这些数字怎么测出来的"
+  },
+  "pro.benchmark.method.body": {
+    "message": "Ruby 4.0.10 快照，5 次预热、30 次测量，每个样本记录中位数。Ruby 原生扩展保持与纯 Ruby gem 相同的 API，应用无需改动。12 个样本中最高 154.6 倍、平均 26.3 倍。"
+  },
+  "pro.benchmark.caveat.title": {
+    "message": "怎么理解这些数字"
+  },
+  "pro.benchmark.caveat.body": {
+    "message": "这是单台机器、单个时间点的结果，不代表保证。峰值内存是进程级高水位，并非总是更低；大型合成 Android 包在原生扩展下用了更多峰值内存。不同格式的提升也不同，macOS ZIP 那一行就是例子。"
+  },
+  "pro.benchmark.back": {
+    "message": "返回专业版介绍"
+  },
+  "pro.benchmark.tested": {
+    "message": "测试时间 2026-12-01 02:41 UTC。"
   }
 }

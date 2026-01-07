@@ -59,7 +59,7 @@ Zealot 支持 Umami 和 Google Analytics 的可选统计集成。如果您启用
 
 ## 7. 联系我们
 
-如对本隐私政策有任何疑问或担忧，请通过 [contact@ews.im](mailto:contact@ews.im) 联系 Zealot 团队。
+如对本隐私政策有任何疑问或担忧，请通过[联系页面](/contact)联系 Zealot 团队。
 
 ---
 
