@@ -1,54 +1,36 @@
 # 管理应用
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
+
+全局导航的「应用」 是应用列表。你可以在这里按使用中、已归档、全部三个范围浏览，搜索名称、排序，并进入某个应用继续操作。
+
+## 工具栏
+
+三个范围按钮后会显示用括号括起来的数量：
+
+| 范围 | 内容 |
+| --- | --- |
+| 使用中 | 未归档的应用 |
+| 已归档 | 归档后的应用，对应独立的 `/apps/archived` 页面 |
+| 全部 | 使用中与已归档之和 |
+
+搜索框按应用名称做子串匹配；右侧两个按钮在 A→Z 和 Z→A 之间切换。数量按整个可见集合计算，不随搜索词变化。搜索词、排序和范围会一起带到归档或取消归档后的返回地址。
 
 ## 应用列表
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/apps-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/apps-dark.png'),
-  }}
-/>
+每一行显示应用名称、创建时间（相对时间）、方案数、渠道数和上传数。点名称进入应用控制台；有管理权限的用户还能看到编辑和归档/取消归档按钮。编辑在弹窗里完成，归档需要先确认。
 
-## 编辑应用
+有管理权限时，页面右上角显示 **新建应用**；在已归档页面这个按钮会隐藏。
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.3.0/zh-Hans/app-edit-light.png'),
-    dark: useBaseUrl('/img/5.3.0/zh-Hans/app-edit-dark.png'),
-  }}
-/>
+## 相关页面
 
-## 创新新类型
+- [创建应用](/docs/next/user-guide/apps/create)
+- [方案与渠道](/docs/next/user-guide/apps/schemes-channels)
+- [上传版本](/docs/next/user-guide/apps/upload)
+- [应用详情、渠道与版本](/docs/next/user-guide/apps/detail)
+- [归档与恢复](/docs/next/user-guide/apps/archive)
+- 从零开始的完整路径见[发布第一个版本](/docs/next/user-guide/quickstart)。
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/app-new-scheme-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/app-new-scheme-dark.png'),
-  }}
-/>
+## 结果
 
-## 创建新渠道
-
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/app-new-channel-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/app-new-channel-dark.png'),
-  }}
-/>
-
-## 编辑渠道
-
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/app-edit-channel-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/app-edit-channel-dark.png'),
-  }}
-/>
+你能按范围、搜索和排序找到目标应用，并从列表进入创建、上传或归档流程。

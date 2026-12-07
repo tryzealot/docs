@@ -1,0 +1,52 @@
+# Supported app formats
+
+## When this applies
+
+Use this page to check whether a package will get its name and version filled in automatically on upload, or whether its permissions and certificates will be visible in a teardown. Detection is based on the file's contents, not its extension.
+
+## Where parsing is used
+
+- **Uploading a build**: the parser reads the package and fills in the app name, bundle id or package name, device type, version, release type and icon. An embedded provisioning profile in an iOS AdHoc build also supplies test device UDIDs. See [Upload a build](/docs/next/user-guide/apps/upload).
+- **Teardown**: the parser reads the package structure and shows platform metadata, signatures, permissions and provisioning details. See [Teardown](/docs/next/user-guide/toolkits/teardown).
+- **Debug files**: dSYM archives and ProGuard mapping files use a separate parsing flow. See [Upload debug files](/docs/next/user-guide/debug-files/upload).
+
+## Parseable app packages
+
+| Platform | Common files | Main metadata |
+| --- | --- | --- |
+| iOS / Apple TV | `.ipa` | App name, bundle id, version, device type, release type, icon, embedded profile; AdHoc builds also supply device UDIDs |
+| Android | `.apk`, `.aab` | App name, package name, versions, native codes, minimum and target SDK, activities, deep links, URL schemes, features, permissions, services and signatures |
+| HarmonyOS | `.hap`, `.app` | App name, bundle id, platform, device, versions and file size; only basic metadata is parsed today |
+| macOS | `.app` inside a `.zip` | App name, bundle id, versions, minimum OS, capabilities, URL schemes, entitlements, provisioning profile and certificates |
+| Windows | `.exe` | Product name, description, architecture, file and product versions, company, original filename, binary size and imports |
+| iOS / macOS provisioning profile | `.mobileprovision` | Profile name and type, UUID, team, creation and expiry dates, certificates, devices, entitlements and capabilities |
+
+A `.mobileprovision` is not an installable app and can only be inspected in a teardown. Every other format above can be used both for uploads and for teardowns.
+
+## Parseable debug files
+
+| Type | File | Detected by | Parsed result |
+| --- | --- | --- | --- |
+| iOS dSYM | Zipped `.dSYM` | Contains `Contents/Resources/DWARF/` | Libraries, architectures and UUIDs; the detail page shows the main target and each library |
+| Android ProGuard | `.zip` containing `*mapping*.txt` | Mapping file names | Mapping file names and sizes; release and build versions are required on upload |
+
+Debug files must be `.zip` archives, and their checksum must be unique across all debug files. Uploading the same file twice is rejected.
+
+## Limits and caveats
+
+:::note
+Detection reads the file contents, not the extension. Renaming a file does not change how it is detected. An unrecognized file can still be uploaded, but the parser will not fill in metadata and a teardown will produce no record.
+:::
+
+:::note
+Hardened, encrypted or structurally incomplete packages may fail to parse. You can enter the release version, build version and release type yourself in the upload form, but the bundle id and device type come from the parser. If parsing fails, the device type falls back to the channel's platform and the bundle id stays empty; there is no screen to add either value afterwards. Check that the package parses before uploading it to a production channel.
+:::
+
+- A channel's **bundle id match** is disabled when left blank or set to `*`; otherwise the uploaded package identifier must match it.
+- Device UDIDs found in an embedded iOS AdHoc provisioning profile are added to the build so you can register the devices with Apple. An expired profile disables the Install button on the version detail page.
+- Linux is a valid channel platform, but the parser has no Linux format: an upload stores the file and the fields you entered without filling in app metadata, and a teardown produces no record for it.
+- Teardowns are deduplicated by the SHA-1 of the file contents; uploading the same file again reuses the existing record.
+
+## Expected result
+
+You can tell which fields a package will fill in on upload, what a teardown will show, and which platforms store files without parsing them.

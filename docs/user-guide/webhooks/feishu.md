@@ -1,26 +1,40 @@
 # Lark (Feishu)
 
-[飞书](https://open.feishu.cn/document/ukTMukTMukTM/ucTM5YjL3ETO24yNxkjN) use Incoming Webhooks whose constructs
-typically support both text and interactive card, and can be configured as follows:
+## When this applies
 
-> Due to system limitations try to use keyword or IP address whitelist mechanism to receive messages.
+A Lark (Feishu) group has a custom bot and should receive Zealot build notifications. Bot setup is described in [Lark custom bot webhooks](https://open.feishu.cn/document/ukTMukTMukTM/ucTM5YjL3ETO24yNxkjN).
 
-## Text format
+## Prerequisites
 
-```ruby
+- A custom bot has been added to the group and its webhook URL saved.
+- Because of Lark's receiving restrictions, a keyword or IP allowlist is recommended as well.
+- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/next/user-guide/webhooks) for general setup.
+
+## Steps
+
+1. Create a webhook from the app or channel page (create and edit use modal forms) and paste the bot URL into `URL`.
+2. Copy the `text` or `interactive` template below into `Body`. Leaving `Body` empty sends the default JSON payload, which Lark will not render as a bot message.
+3. Select the channels and events, then save. At least one channel is required.
+4. Send an `upload_events` test from the inline dropdown and confirm the message arrives in the group.
+
+## Payload templates
+
+Templates use `@key` or `{{key}}` placeholders.
+
+### Text
+
+```json
 {
   "msg_type": "text",
   "text": {
-    "content": "#{@title}\n\n安装地址：#{@install_url}\nUplaod at: #{@uploaded_at}"
+    "content": "@title\n\nInstall URL: @install_url\nUploaded at: @uploaded_at"
   }
 }
 ```
 
-## Interactive card format
+### Interactive card
 
-Use card format could use partly of markdown syntax:
-
-```ruby
+```json
 {
   "msg_type": "interactive",
   "card": {
@@ -36,61 +50,68 @@ Use card format could use partly of markdown syntax:
             "is_short": true,
             "text": {
               "tag": "lark_md",
-              "content": "**Platform**\n#{@device_type}"
+              "content": "**Platform**\n@device_type"
             }
           },
           {
             "is_short": true,
             "text": {
               "tag": "lark_md",
-              "content": "**Version**\n#{@release_version} (#{@build_version})"
+              "content": "**Version**\n@release_version (@build_version)"
             }
           },
           {
             "is_short": true,
             "text": {
               "tag": "lark_md",
-              "content": "**Developer**\n#{@username}"
+              "content": "**Uploader**\n@username"
             }
           },
           {
             "is_short": true,
             "text": {
               "tag": "lark_md",
-              "content": "**Upload date**\n#{@uploaded_at}"
+              "content": "**Uploaded at**\n@uploaded_at"
             }
-          },
+          }
         ]
       },
       {
         "tag": "div",
         "text": {
-          "content": "**Changelog**\n#{@changelog}",
-          "tag": "lark_md"
+          "tag": "lark_md",
+          "content": "**Changelog**\n@changelog"
         }
       },
       {
+        "tag": "action",
         "actions": [
           {
             "tag": "button",
             "text": {
-              "content": "🐞 Go to app",
-              "tag": "lark_md"
+              "tag": "lark_md",
+              "content": "Release details"
             },
-            "url": "#{@release_url}",
-            "type": "primary",
-            "value": {}
+            "url": "@release_url",
+            "type": "primary"
           }
-        ],
-        "tag": "action"
+        ]
       }
     ],
     "header": {
       "title": {
-        "content": "#{@title}",
-        "tag": "plain_text"
+        "tag": "plain_text",
+        "content": "@title"
       }
     }
   }
 }
 ```
+
+:::note
+Cards support only part of Markdown, and external images are not displayed. Templates in 7.0 do not evaluate Ruby interpolation; write only `@key` or `{{key}}`.
+:::
+
+## Expected result
+
+The group receives a text message or a card with a release-details button, showing the platform, version, uploader and changelog.

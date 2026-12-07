@@ -1,0 +1,43 @@
+# Schemes and channels
+
+## When this applies
+
+Use the scheme tree in the app's sidebar when one app has several product lines or platform-specific distribution streams. A scheme groups a product line; a channel is one platform build stream inside that scheme. Every build is uploaded to one channel.
+
+## Prerequisites
+
+- The app exists and is not archived.
+- You have developer or administrator permission.
+
+## Steps
+
+1. Open the app from the sidebar. The scheme tree is always expanded; **Schemes** also opens a page of scheme cards.
+2. Create a scheme with a name that distinguishes the product line, for example `Beta`, `AdHoc` or `Production`. Also set:
+
+   | Field | Meaning |
+   | --- | --- |
+   | Scheme name | Display name of the product line or version series |
+   | Retained builds | Maximum builds kept per channel; `0` keeps all |
+   | New build callout | Show a "new build found" banner on older builds |
+
+3. Create a channel under the scheme. The channel form has a name, device type, download filename type, bundle id, Git URL, slug and password:
+
+   | Field | Meaning |
+   | --- | --- |
+   | Channel name | Display name of a distribution scenario, such as internal test or staged rollout |
+   | Device type | iOS, Android, HarmonyOS, macOS, Windows or Linux |
+   | Bundle id | Blank or `*` disables the check; otherwise the uploaded package identifier must match |
+   | Slug | Generated when blank; determines the friendly channel URL |
+   | Password | Password an anonymous visitor must enter to view the channel |
+   | Git URL | When set, commit SHAs become clickable |
+
+4. Find the channel key in the **Metadata** card of the channel detail. It is read-only after creation. Pass it as `channel_key` to CI, fastlane or an SDK to select the upload target.
+5. Rename or move entries from the tree. Before deleting a channel, check that no builds are still attached to it.
+
+:::tip
+App creation can pre-create schemes and channels: every selected channel is created inside every selected scheme. If you only want to publish a first build quickly, skip this step.
+:::
+
+## Expected result
+
+The app's activity can be filtered by scheme or channel, testers only see builds from the channel they are given, and download filenames follow the channel slug.

@@ -1,23 +1,17 @@
 # Credits
 
-## Contributions
+## Contributors
 
-Thank you for making Zealot more useful !
-
-<a href="https://github.com/tryzealot/zealot/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=tryzealot/zealot" />
-</a>
+Thank you to everyone who has made Zealot more useful. The full list is on the [GitHub contributors page](https://github.com/tryzealot/zealot/graphs/contributors).
 
 ## Project name
 
-Zealot are a type of protoss warrior from Starcraft.
+Zealots are a type of Protoss warrior in StarCraft.
 
-## Project Logo
+## Project logo
 
-Project history submission resources may be used to for the icon copyright belongs to [Blizzard](https://www.blizzard.com),
-later changed to their own design icons, if there are enthusiastic designers can help design better icons,
-I represent this project to express my sincere gratitude.
+The icon used in early project history belongs to [Blizzard](https://www.blizzard.com); the project later switched to its own design. Contributions from designers are very welcome.
 
 ## License
 
-Zealot is an open source project released under the MIT distribution protocol (MIT), which can be found at [LICENSE file](https://github.com/tryzealot/zealot/blob/develop/LICENSE).
+Zealot is released under the MIT license; see [LICENSE](https://github.com/tryzealot/zealot/blob/develop/LICENSE).

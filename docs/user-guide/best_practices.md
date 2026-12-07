@@ -11,7 +11,7 @@ Integration with the Zealot SDK allows non-client development to automatically t
 #### Install fastlane
 
 In addition to the fastlane-plugin-zealot plugin, which is required to upload applications and debug files,
-it is highly recommended to install the following plug-ins in addition to fastlane.
+it is highly recommended to install the following fastlane plugins as well.
 
 - [ci_changelog](https://github.com/icyleaf/fastlane-plugin-ci_changelog) | Support for multiple CI systems to automatically generate change history
 - [update_jenkins_build](https://github.com/icyleaf/fastlane-plugin-update_jenkins_build) | Automatically Update Jenkins Build Description
@@ -39,7 +39,7 @@ lane :upload_app do
   )
 end
 
-# Build android package file and generate progguard then upload to zealot service
+# Build android package file and generate ProGuard then upload to zealot service
 lane :upload_debug_file do
   # Building the package file, using gym in iOS, gradle in Android
   gradle
@@ -64,7 +64,7 @@ end
 
 ### CI/CD Service
 
-For example, Jenkins, configure the project, set up the git hook to trigger packaging, nothing to say
+For example, with Jenkins, configure the project and set up a git hook to trigger packaging. See the CI documentation for your specific service.
 
 ### Zealot Service
 

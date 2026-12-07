@@ -1,12 +1,34 @@
-# Background Jobs
+# Background jobs
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/admin-background-job-light.png'),
-    dark: useBaseUrl('/img/5.0.0/admin-background-job-dark.png'),
-  }}
-/>
+Open Background jobs to confirm that a webhook was delivered, find a stuck package-parsing job, or see why a scheduled task did not run. The page embeds the GoodJob dashboard.
+
+## Prerequisites
+
+You must be a system administrator.
+
+## Steps
+
+1. Select **Background jobs** in the **Monitor** group of the sidebar.
+2. The page body is the embedded GoodJob dashboard at `/admin/jobs`, not a list drawn by Zealot. Its language follows the interface language when GoodJob supports it.
+3. Filter jobs by queue. Zealot uses `webhook`, `default`, `app_parse` and `schedule`.
+4. Inspect a job's status, runtime and failure reason, then use the actions GoodJob provides to retry or discard a failed job.
+5. To watch a particular backup run, open its [backup](/docs/next/user-guide/administrator/backup) detail and read the job stages there.
+
+## Queues
+
+| Queue | Purpose |
+| --- | --- |
+| `webhook` | Delivers new-build notifications to external services |
+| `default` | General asynchronous work |
+| `app_parse` | Parses uploaded packages |
+| `schedule` | Triggers scheduled work |
+
+:::note
+Job records are kept for 14 days. A record disappearing after that time does not mean the job never ran.
+:::
+
+## Expected result
+
+You can tell whether a job is pending, running, successful or failed, and see which step failed.

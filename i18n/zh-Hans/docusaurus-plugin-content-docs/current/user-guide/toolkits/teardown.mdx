@@ -2,31 +2,45 @@
 sidebar_label: "解析应用"
 ---
 
-# 解析应用分析内部元信息 (Metadata)
+# 解析安装包
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-## Android
+不安装应用也要看它里面装了什么时，用应用解包查看安装包内容。支持 `.apk`、`.aab`、`.ipa`、`.mobileprovision` 和 macOS 应用的 `.app.zip`，完整清单见[支持解析的应用类型](/docs/next/user-guide/apps/supported-formats)。入口有两个：全局工具箱 → 应用解包，以及某个应用侧边栏里的应用解包。
 
-获取 `AndroidManifest.xml` 元数据，解析 v1 至 v3 签名信息。
+## 前提
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/teardown-android-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/teardown-android-dark.png'),
-  }}
-/>
+- 手上有待检查的安装包文件。
+- 要从应用内上传时，应用不能处于归档状态；归档应用会隐藏上传按钮。
+- 全局「应用解包」按可见范围列出记录；应用侧边栏的「应用解包」只列出该应用下上传的，以及从该应用版本解析出的记录。
 
-## iOS
+## 步骤
 
-获取 `Info.plist` 元信息、Frameworks 和描述文件及证书信息。
+1. 从全局 工具箱 或应用侧边栏打开「应用解包」。
+2. 点「新建应用解包」，表单只有一个「应用文件」字段，选择安装包后提交。
+3. 解析立即完成并进入详情。文件按 SHA-1 去重，重复上传同一个文件会打开已有记录，不会生成新条目。
+4. 在历史列表里点任一条记录查看字段；如果这条拆解关联了某个版本，顶部会显示指向该版本的链接。
+5. 记录的上传者或管理员可以从详情页删除这条应用解包记录。
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/teardown-ios-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/teardown-ios-dark.png'),
-  }}
-/>
+## 各平台字段
+
+| 平台 | 元数据与分组 |
+| --- | --- |
+| iOS / Apple TV | 应用名、版本、bundle id、发布类型、最低 iOS / tvOS 版本、设备、文件大小、上传时间、上传者；启用能力、URL Scheme、Entitlement、描述文件、开发者证书、UDID 设备列表 |
+| Android | 应用名、版本、包名、原生代码、支持设备、最低 / 目标 SDK、文件大小、上传时间、上传者；Activity、Deep Link、URL Scheme、Feature、Permission、Service、签名（v1 / v2 / v3） |
+| macOS | 应用名、版本、bundle id、最低 macOS 版本、设备、文件大小、上传时间、上传者；描述文件、证书、设备、启用能力、URL Scheme、Entitlement |
+| Windows | 产品名、文件描述、架构、文件版本、产品版本、程序集版本、公司名、原始文件名、文件大小、二进制大小、上传时间、上传者、导入函数 |
+| HarmonyOS | 应用名、版本、bundle id、设备、文件大小、上传时间、上传者 |
+| 独立 `.mobileprovision` | 描述文件名称与类型、UUID、Team ID、创建与过期时间、证书、设备、Entitlement、启用能力、URL Scheme |
+
+:::note
+Android 签名按方案逐条显示验证状态，以及证书序列号、算法、摘要、指纹和证书链。验证状态可能是已验证、验证失败或不支持验证。
+:::
+
+:::tip
+7.0 的拆解详情补全了 macOS 元数据。调试文件仍在应用内按 iOS（dSYM）和 Android（ProGuard）分组展示，见[调试文件](/docs/next/user-guide/debug-files/)。
+:::
+
+## 结果
+
+你能拿到安装包的标识、版本、签名和权限等信息，并把应用解包记录和具体版本对应起来。

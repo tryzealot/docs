@@ -4,61 +4,37 @@ sidebar_label: "获取 iOS 设备 UDID"
 
 # 获取 iOS 设备 UDID
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-Zealot 提供的获取 iOS 设备 UDID 除了市面上最最最基础的功能之外，内置了强大扩展功能：
+要把一台 iOS 或 iPadOS 设备加入 Ad-Hoc 测试，先要拿到它的 UDID。从 工具箱 → 设备 UDID 可以获取设备 UDID，并查看这台设备能安装哪些应用。Apple 芯片的 macOS 也走同一入口。任何登录状态都能使用，包括游客模式。
 
-1. 通过 UDID 罗列可以安装的应用列表
-1. 开启[苹果开发者](../administrator/apple-team)功能允许把未注册测试设备添加到对于的开发者账号
+## 前提
 
-## 安装描述文件
+- 用 iOS 设备打开页面；电脑上打开时会提示用手机扫描二维码。
+- 设备能访问你的 Zealot 服务。
+- 要显示“注册到 苹果开发者”动作，需要系统管理员先配置好 苹果开发者 账号，见 [Apple Team](/docs/next/user-guide/administrator/apple-team)。
 
-:::info
-此功能仅对 iOS 设备有效，如果是电脑打开会提示用手机扫描二维码打开。
-:::
+## 步骤
 
-无论使用什么用户登录模式（包括游客模式）都可以通过左侧菜单栏的 "获取设备 UDID" 安装描述文件后获取当前 iOS 设备的 UDID。
+1. 在设备上打开 工具箱 → 设备 UDID，点“获取设备 UDID”，进入 `/udid/install` 下载临时描述文件。
+2. 描述文件显示“未签名”或“未验证”是正常的，不影响安装。
+3. 打开设置里的已下载描述文件并安装。安装完成后浏览器会打开 `/udid/retrieve` 显示结果，描述文件会被系统自动移除。
+4. 在结果页读取状态，按需复制 UDID 或注册设备。
 
-不要在意安装的描述文件展示"未签名"，这个不影响安装，且此描述文件是一次性的获取之后会被系统销毁绝对不会存在安全隐患。
+## 三种结果
 
-<ThemedImage
-  alt="安装描述文件"
-  sources={{
-    light: useBaseUrl('/img/zh-Hans/fetch-udid/install-profile-light.png'),
-    dark: useBaseUrl('/img/zh-Hans/fetch-udid/install-profile-dark.png'),
-  }}
-/>
+| 状态 | 页面内容 | 可用动作 |
+| --- | --- | --- |
+| 新设备 | 提示复制 UDID，没有注册表单 | 复制 UDID 给管理员 |
+| 可注册到 苹果开发者 的新设备 | 注册表单（设备名称、Apple 团队），以及每个已配置团队的 「注册」按钮 | 填名称后提交，或对某个团队直接注册 |
+| 已注册设备 | 不显示注册动作，改为 相关苹果开发者 和相关应用列表 | 打开相关应用安装 |
 
-描述文件安装后会返回浏览器打开一个新的页面展示设备 UDID，这个时候会出现如下两种情况：
-
-- [未注册设备](#未注册设备)
-- [已注册设备](#已注册设备)
-
-## 未注册设备
-
-未注册设备提供最基本的设备信息，包含 UDID、内部型号和序列化号之外，服务管理员如果添加了[苹果开发者](../administrator/apple-team)还会显示注册测试设备到对于的开发者账号中。
+设备统计（渠道数、上传数、苹果开发者 数）、设备信息和相关应用会出现在新设备和已注册设备的页面上。设备信息字段都可复制：UDID、设备名称、平台、型号、产品、系统版本、序列号、状态和注册时间。
 
 :::tip
-注册到苹果开发者账号仅仅意味着设备更新到苹果开发者账号的 Devices 下面，对于 iOS 开发者还需要手动或脚本自动化把该测试设备添加到对应的 Ad-Hoc 证书，再进行安装并重新打包上传才允许该设备安装。
+注册到 苹果开发者 只表示设备被加入开发者账号的 设备列表。要让这台设备真正装上 Ad-Hoc 应用，还需要把它加入对应的 Ad-Hoc 描述文件，重新签名打包后再上传。
 :::
 
-<ThemedImage
-  alt="未注册设备"
-  sources={{
-    light: useBaseUrl('/img/zh-Hans/fetch-udid/register-udid-light.png'),
-    dark: useBaseUrl('/img/zh-Hans/fetch-udid/register-udid-dark.png'),
-  }}
-/>
+## 结果
 
-## 已注册设备
-
-已注册的测试设备就会展示可以安装的应用列表。服务管理员如果添加了[苹果开发者](../administrator/apple-team)还会显示注册测试设备到对于的开发者账号中。
-
-<ThemedImage
-  alt="已注册设备"
-  sources={{
-    light: useBaseUrl('/img/zh-Hans/fetch-udid/registered-udid-light.png'),
-    dark: useBaseUrl('/img/zh-Hans/fetch-udid/registered-udid-dark.png'),
-  }}
-/>
+你能拿到设备 UDID，判断它是否已经注册，并在配置了 苹果开发者 时直接把新设备注册到对应团队。

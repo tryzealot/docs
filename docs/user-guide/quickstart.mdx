@@ -1,0 +1,26 @@
+# Publish your first build
+
+## When this applies
+
+You have just deployed Zealot and want one tester to install one build. The shortest path touches four pages; details can come later.
+
+## Prerequisites
+
+- You can sign in with an account that has developer or administrator permission.
+- The package to publish is already built, as an APK, AAB, IPA, macOS app archive or another supported format.
+
+## Steps
+
+1. [Create an app](/docs/next/user-guide/apps/create). Fill in the name and identifier, and let the form create preset schemes and channels when you need them. The app appears under Apps in the global navigation.
+2. [Configure schemes and channels](/docs/next/user-guide/apps/schemes-channels). A scheme groups a product line; a channel groups a distribution scenario. Every channel has a channel key used by uploads and by SDKs.
+3. [Upload a build](/docs/next/user-guide/apps/upload). Choose the target channel, attach the package, and fill in the version information and changelog. Uploading takes you to the version detail page.
+4. [Open the version detail page](/docs/next/user-guide/apps/detail) and send the install link or QR code to your tester. The tester opens the link and installs, provided the device meets the platform requirements and can reach your service.
+5. Optional: [upload debug files](/docs/next/user-guide/debug-files/upload) so crash logs can be symbolicated, and [configure a webhook](/docs/next/user-guide/webhooks) so the team hears about new builds.
+
+## Expected result
+
+Your tester has installed the first build, and the upload is visible in the app's activity.
+
+:::note
+An archived app is read-only: you cannot upload another build or change its webhooks. [Unarchive it](/docs/next/user-guide/apps/archive) before publishing again.
+:::

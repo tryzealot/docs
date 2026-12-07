@@ -1,12 +1,31 @@
 # 系统信息
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/admin-system-info-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/admin-system-info-dark.png'),
-  }}
-/>
+排查实例问题、确认当前运行的版本，或者核对部署环境是否具备磁盘空间和目录写权限时，打开系统信息页。这一页只读取并展示当前实例的状态，不提供修改。
+
+## 前提
+
+你必须是系统管理员。
+
+## 信息卡片
+
+| 卡片 | 内容 | 含义 |
+| --- | --- | --- |
+| 服务器信息 | 版本号、Git 哈希值、构建日期、操作系统、PostgreSQL 版本、Ruby 版本、CPU 核数、内存用量、磁盘用量、启动时长 | 运行中的 Zealot 与宿主环境概况；发现新版本时会在版本号旁提示 |
+| 文件权限 | `log`、`public/backup`、`public/uploads`、`tmp`、`/tmp` | 逐项检查目录是否存在、可写、可读；不可写时显示警告图标，悬停可看原因 |
+| 卷挂载 | 挂载点、已用与总量 | 列出系统检测到的挂载磁盘及使用率 |
+| 系统环境 | 环境变量名与值 | 与部署有关的运行时配置，密钥类变量会被遮蔽 |
+| Ruby Gems | 名称与版本 | 当前进程加载的依赖版本，便于复现问题 |
+
+:::note
+CPU、内存或磁盘检测失败时，对应位置会显示无法获取信息的提示，而不是一个错误页面。文件权限卡片出现警告时，Zealot 可能无法正常上传或备份，请检查容器卷的属主与权限。
+:::
+
+:::tip
+这里看到的是实例状态。要查运行日志请到[服务日志](/docs/next/user-guide/administrator/monitoring/logging)，要查定时任务和失败任务请到[后台任务](/docs/next/user-guide/administrator/monitoring/background-jobs)，配置相关的字段名见[系统设置](/docs/next/user-guide/administrator/settings)。
+:::
+
+## 结果
+
+你能从这一页确认版本、资源与目录权限，并把异常指向具体的日志或后台任务页面。

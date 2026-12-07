@@ -1,14 +1,30 @@
-# List debug files
+# Debug files
 
-List all uploaded debug files oragiazed by app.
+## When this applies
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+Crash logs only become readable once their addresses are matched with symbols. In 7.0 debug files belong to an app: open the app and choose Debug files in its sidebar. The page lives at `/apps/:app_id/debug_files`. Old global debug-file URLs now only redirect, so an old link still lands in the right app.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/debug-file-index-light.png'),
-    dark: useBaseUrl('/img/5.0.0/debug-file-index-dark.png'),
-  }}
-/>
+## Platform columns
+
+The index splits into two independently paginated columns:
+
+| Column | Anchor | Contents |
+| --- | --- | --- |
+| iOS | `#dsym` | dSYM files |
+| Android | `#proguard` | Proguard mapping files |
+
+Each column header has an upload button, shown only to members with manage permission on the app. Uploading and deleting return you to the anchor you came from instead of jumping to the other column. The old per-device list URLs also redirect to these anchors.
+
+## List rows
+
+Each row shows the version (or the file number before parsing finishes), upload age, file size and parse state:
+
+- **Processing**: the background job is still parsing. Refresh the page later.
+- **Parse failed**: the error is shown; open the detail page or reprocess the file.
+- **Parsed**: iOS shows the library count, Android the mapping file count.
+
+Select anywhere on a row to open its detail page; see [Review a debug file](/docs/next/user-guide/debug-files/review). To add a file, see [Upload a debug file](/docs/next/user-guide/debug-files/upload).
+
+## Expected result
+
+You can find both kinds of debug file under an app, tell which column `#dsym` and `#proguard` refer to, and see whether a file has finished parsing.

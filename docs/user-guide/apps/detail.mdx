@@ -1,12 +1,66 @@
-# Uploaded releases
+# App, channel and release details
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/app-channel-light.png'),
-    dark: useBaseUrl('/img/5.0.0/app-channel-dark.png'),
-  }}
-/>
+Use these pages after an upload, when you need to find a build in the timeline, inspect channel configuration, or hand an install link and QR code to a tester. They show three layers: the app, the channel and the release.
+
+## App dashboard timeline
+
+Open an app and the main area shows the upload activity timeline. On desktop, a filter panel sits on the right and filters by scheme or channel. On narrow screens the panel is hidden and quick filters above the timeline take over. The two filters are mutually exclusive: choosing a scheme clears the channel, choosing a channel clears the scheme. Reset returns to all records.
+
+## Channel pages
+
+The scheme tree in the sidebar expands into channels. Every channel has these pages:
+
+| Page | Contents |
+| --- | --- |
+| Overview | Timeline, channel metadata, upload entry, scheme and channel switching, major version list |
+| Versions | Releases grouped by Release version, with links into each major version |
+| Release types | Releases filtered by Release type |
+| Branches | Releases filtered by Git branch |
+| Install | Browser install entry; iOS uses `itms-services` |
+| QR code | QR image with selectable size and theme |
+
+The overview's metadata table:
+
+| Field | Meaning |
+| --- | --- |
+| Device type | Platform the channel targets |
+| Slug | Friendly URL segment for the channel |
+| Password | Blank means no password; visible only with management permission |
+| Match rule | Bundle id; blank or `*` disables package-name matching |
+| Git URL | Turns a Git commit SHA into a clickable link |
+| Uploaded releases | Number of releases in this channel |
+| Download filename type | Default `{channel_slug}_{release_version}_{build_version}_{yyyyMMddHHmm}.{ext}` |
+| Channel key | channel key used by API uploads to select the channel |
+
+:::note
+The channel key is read-only on edit; the slug drives the friendly URL. An archived app's channel metadata stays readable but cannot be edited.
+:::
+
+## Release detail
+
+The release detail page is made of these cards:
+
+1. New build callout: when the scheme enables the callout, viewing an older build shows a link to the latest one.
+2. Metadata and install: app name, bundle id, release version, platform, release and build versions, release type, native codes, file size, upload time, Git branch and commit, and upload source; **Install** and **Download** sit below.
+3. Changelog: rendered as GitHub Flavored Markdown, with author and date.
+4. Test devices: devices recorded for this release.
+5. Recent builds: nearby releases in the same channel for quick switching.
+6. Debug file: the matched dSYM or Proguard file, available to download; debug files are managed per app.
+
+:::note
+When a visitor is signed out and the channel has a password, a password form comes first; the detail is shown after a correct password. With guest mode enabled, signed-out visitors can browse the detail, but some cards only appear when signed in or in guest mode.
+:::
+
+## Install and QR codes
+
+**Install** follows the install link; iOS uses `itms-services`, and Install is disabled when the provisioning profile or signature has expired. **Download** fetches the package directly. The QR code encodes the release detail URL. Its endpoint accepts sizes `xs`, `sm`, `md`, `lg` and `xl` and themes `light` and `dark`; the release page renders a `lg` SVG and switches between light and dark with the appearance setting.
+
+:::note
+After an app is archived, install, download and delete buttons are hidden. The release detail stays readable but is read-only. To publish again, [unarchive the app](/docs/next/user-guide/apps/archive).
+:::
+
+## Expected result
+
+You can locate a build by scheme or channel, understand a channel's slug and channel key, and pass the install link or QR code to a tester.

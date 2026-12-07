@@ -2,263 +2,46 @@
 sidebar_label: "Permissions"
 ---
 
-# User Permissions and roles
+# Permission matrix
 
-Zealot offers four types of user permissions.
+## When this applies
 
-- **Guest** can view and download public data when guest mode is enabled, but cannot make changes.
-- **Member** can view and download data for apps they belong to, but cannot make changes.
-- **Developer** can manage app services (e.g. create app/scheme/channel, upload app/debug file, manage devices and webhooks).
-- **Administrator** can manage system settings, backups, users, apple teams, app settings, collaborators etc.
+Use this table to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and elevated by any [application collaborator](/docs/next/user-guide/collaborators) grant.
 
 ## Roles
 
-These are all the roles in Zealot and the actions each can take:
+| Effective role | Meaning |
+| --- | --- |
+| Guest | Signed out; read-only when guest mode is enabled |
+| `member` | View apps and builds, download and install |
+| `developer` | Create apps, schemes and channels; upload builds and debug files |
+| `admin` | Manage apps, collaborators, webhooks and in-organization settings |
+| `owner` | `Pro` organization owner, or the creator of an app |
+| System admin | Global administrator with every permission |
 
-<table>
-  <thead>
-    <tr>
-      <th>Action</th>
-      <th>Guest (On/Off)</th>
-      <th>Member</th>
-      <th>Developer</th>
-      <th>Administrator</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="5"><h4>Dashboard</h4></td>
-    </tr>
-    <tr>
-      <td>View all data</td>
-      <td>✓/✕</td>
-      <td>✓</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View app list</td>
-      <td>✓/✕</td>
-      <td>✓ Only if you belong</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View app scheme(s) and channel(s) detail</td>
-      <td>✓/✕</td>
-      <td>✓ Only if you belong</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View the build (release) of app</td>
-      <td>✓</td>
-      <td>✓</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View webhook list</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Upload/Install/Download app</td>
-      <td>✓/✕ Except upload app</td>
-      <td>✓ Except upload app</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Create/Edit/Delete an app</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Archive/Unarchive app</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Create/Edit/Delete a scheme/channel of app</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Delete a given version of app</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Test a webhook network connection</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Enable/Disable webhook</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View app collaborators</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Edit/destroy app collaborators</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Manage device names</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td colspan="5"><h4>DebugFile</h4></td>
-    </tr>
-    <tr>
-      <td>View debug file list</td>
-      <td>✓/✕</td>
-      <td>✓ Only if you belong</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View debug file detail</td>
-      <td>✓/✕</td>
-      <td>✓ Only if you belong</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Download debug file</td>
-      <td>✓/✕</td>
-      <td>✓ Only if you belong</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Upload/Delete a debug file</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td colspan="5"><h4>Teardown</h4></td>
-    </tr>
-    <tr>
-      <td>View teardown list</td>
-      <td>✓/✕</td>
-      <td>✓</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View teardown detail</td>
-      <td>✓/✕</td>
-      <td>✓</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>Delete a teardown</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td colspan="5"><h4>Admin</h4></td>
-    </tr>
-    <tr>
-      <td>View and manage users</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View and manage webhooks</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View and manage Apple developer accounts</td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View and manage backups</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View and manage settings</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View system information</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View and manage background jobs</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-    <tr>
-      <td>View realtime logging</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>✓</td>
-    </tr>
-  </tbody>
-</table>
+## Actions
 
-## Collaborators
+| Action | Guest | `member` | `developer` | `admin` / `owner` | System admin |
+| --- | --- | --- | --- | --- | --- |
+| View the dashboard | When enabled | ✓ | ✓ | ✓ | ✓ |
+| View apps and builds | When enabled | Own apps | ✓ | ✓ | ✓ |
+| Download and install | When enabled | Own apps | ✓ | ✓ | ✓ |
+| Create apps, schemes and channels | ✕ | ✕ | ✓ | ✓ | ✓ |
+| Upload builds and debug files | ✕ | ✕ | ✓ | ✓ | ✓ |
+| Archive and unarchive apps | ✕ | ✕ | ✕ | ✓ | ✓ |
+| Manage app collaborators | ✕ | ✕ | ✕ | ✓ | ✓ |
+| Manage app and channel webhooks | ✕ | ✕ | ✓ | ✓ | ✓ |
+| View debug files | When enabled | Own apps | ✓ | ✓ | ✓ |
+| View teardowns | When enabled | ✓ | ✓ | ✓ | ✓ |
+| Manage users, settings and backups | ✕ | ✕ | ✕ | ✕ | ✓ |
+| View system information and logs | ✕ | ✕ | ✕ | ✕ | ✓ |
 
-Add permissions management for individual applications since [#1496](https://github.com/tryzealot/zealot/pull/1496).
-These are all the roles within an App and the actions each can take:
+"Own apps" means the action is allowed only for an app you have been granted access to.
 
-Roles | Create App | See all Apps | Add Collaborator | Manage App | Upload App | Archive/Unarchive App
-------|------------|--------------|------------------|------------|------------|----------------------
-Guest (On/Off) | ✕ | ✓/✕ | ✕ | ✕ | ✕ | ✕
-Member | ✕ | ✓ Only if you belong | ✕ | ✕ | ✕ | ✕
-Developer | ✓ | ✓ | ✓ | ✓ | ✓ | ✓
-Administrator | ✓ | ✓ | ✓ | ✓ | ✓ | ✓
+## Application collaborators
+
+A collaborator grant elevates one app only: a `member` can become a `developer` or `admin` on that app without gaining access to any other. See [Application collaborators](/docs/next/user-guide/collaborators).
+
+:::note
+An archived app is read-only. Uploads and webhook changes are refused even when the role would otherwise allow them.
+:::

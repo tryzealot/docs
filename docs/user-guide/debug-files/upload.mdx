@@ -1,12 +1,34 @@
-# Create a Debug File
+# Upload a debug file
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-upload-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-upload-dark.png'),
-  }}
-/>
+Upload a zipped dSYM to symbolicate iOS crash logs, or a zipped Proguard mapping file to restore obfuscated Android stacks. Debug files belong to an app, so pick the target app first.
+
+## Prerequisites
+
+- You are signed in and have manage permission on the app. That can come from an organization role or from being an application collaborator; see [Organizations and roles](/docs/next/user-guide/organizations) and [Permissions](/docs/next/user-guide/administrator/permissions).
+- The file is a `.zip`. Create the archive from dSYM files in Xcode or from the Proguard mapping files yourself.
+- The app is not archived. Archived apps are read-only.
+
+## Steps
+
+1. Open the app and choose Debug files in its sidebar. To upload for one platform only, use the upload button in that column's header. Starting from a platform card locks the platform in the form, so there is nothing to choose.
+2. If the platform is not locked, choose iOS or Android. A wrong platform leads to a parse failure.
+3. Fill in the fields for the platform:
+
+   | Field | iOS (dSYM) | Android (Proguard) |
+   | --- | --- | --- |
+   | File | Required, `.zip` | Required, `.zip` |
+   | Release version | Not needed, dSYM carries its own version | Required |
+   | Build version | Not needed | Required |
+
+4. Save the form. A checksum is generated from the file and must be unique across all debug files. Uploading the same file twice is rejected; the form then shows a disabled checksum field for reference.
+5. Saving enqueues a `DebugFileTeardownJob`. You return to the column you started from, `#dsym` or `#proguard`.
+
+## Expected result
+
+The file appears at the top of its platform's list, first as Processing, then with a version and a library or file count. A parse failure shows the error in both the list and the detail page. Field meanings are described in [Review a debug file](/docs/next/user-guide/debug-files/review).
+
+:::tip
+A dSYM archive already contains its version and UUID, so the iOS form has only the File field. Android versions come from the Release version and Build version you type.
+:::

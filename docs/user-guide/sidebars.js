@@ -1,16 +1,32 @@
 module.exports = [
   {
     label: "Getting Started",
-    type: "doc",
-    id: 'user-guide/index',
+    type: "category",
+    link: {
+      type: 'generated-index',
+    },
+    items: [
+      "user-guide/index",
+      "user-guide/interface-basics",
+      "user-guide/quickstart",
+      "user-guide/dashboard",
+    ],
   },
   {
-    label: "Dashboard",
-    type: "doc",
-    id: 'user-guide/dashboard',
+    label: "Organizations and Access",
+    type: "category",
+    link: {
+      type: 'generated-index',
+    },
+    items: [
+      "user-guide/organizations",
+      "user-guide/collaborators",
+      "user-guide/administrator/permissions",
+      "user-guide/administrator/users",
+      "user-guide/user_settings",
+    ],
   },
   {
-    collapsible: true,
     label: "Apps",
     type: "category",
     link: {
@@ -18,14 +34,15 @@ module.exports = [
     },
     items: [
       "user-guide/apps/create",
-      "user-guide/apps/index",
-      "user-guide/apps/detail",
+      "user-guide/apps/schemes-channels",
       "user-guide/apps/upload",
+      "user-guide/apps/supported-formats",
+      "user-guide/apps/detail",
+      "user-guide/apps/index",
       "user-guide/apps/archive",
     ],
   },
   {
-    collapsible: true,
     label: "Debug Files",
     type: "category",
     link: {
@@ -33,12 +50,11 @@ module.exports = [
     },
     items: [
       "user-guide/debug-files/index",
-      "user-guide/debug-files/review",
       "user-guide/debug-files/upload",
+      "user-guide/debug-files/review",
     ],
   },
   {
-    collapsible: true,
     label: "Webhooks",
     type: "category",
     link: {
@@ -53,9 +69,7 @@ module.exports = [
       "user-guide/webhooks/wecom",
     ],
   },
-  "user-guide/user_settings",
   {
-    collapsible: false,
     label: "Toolkits",
     type: "category",
     link: {
@@ -67,20 +81,16 @@ module.exports = [
     ],
   },
   {
-    collapsible: false,
-    label: "Administrator",
+    label: "Administration",
     type: "category",
     link: {
       type: 'generated-index',
     },
     items: [
-      "user-guide/administrator/users",
-      "user-guide/administrator/apple-team",
-      "user-guide/administrator/permissions",
-      "user-guide/administrator/backup",
       "user-guide/administrator/settings",
+      "user-guide/administrator/backup",
+      "user-guide/administrator/apple-team",
       {
-        collapsible: true,
         label: "Monitoring",
         type: "category",
         link: {
@@ -99,8 +109,17 @@ module.exports = [
     value: "<hr />",
     type: "html",
   },
-  "user-guide/best_practices",
-  "user-guide/changelog",
-  "user-guide/qa",
-  "user-guide/credits",
+  {
+    label: "Reference",
+    type: "category",
+    link: {
+      type: 'generated-index',
+    },
+    items: [
+      "user-guide/best_practices",
+      "user-guide/qa",
+      "user-guide/changelog",
+      "user-guide/credits",
+    ],
+  },
 ];
