@@ -16,6 +16,53 @@
 
 暂无
 
+## 7.0.0 (2026-12-?)
+
+详细[代码变更记录][7.0.0]。
+
+#### 安全
+
+- `CVE-2026-85396`（高危）修复应用包解析中的 Zip-Slip 路径穿越漏洞，可能将文件写到临时目录之外并导致远程代码执行。通过将包解析器升级到 `app-info` 3.4.1 修复。感谢 [hackchang](https://github.com/hackchang)。
+- `CVE-2026-144268`（高危）修复协作者接口缺失授权的问题，已认证用户可将自己添加为应用管理员。
+- `CVE-2026-144269`（中危）修复版本接口缺失授权的问题。
+- `CVE-2026-144270`（中危）修复方案接口的授权判断错误，导致可读取不属于自己应用的渠道密钥。
+- `CVE-2026-144271`（中危）修复应用接口的授权判断错误，导致 member 用户可创建本无权创建的应用。
+- `API` 在应用、方案、渠道、版本、协作者和调试文件上强制执行 fail-closed 授权（`verify_authorized`、`show?` 以及保存前校验）。
+- `API` GraphQL 查询现在要求有效的 Bearer Token，并通过 Pundit 授权。
+- `API` 修复下载接口密码绕过。
+- `Webhook` 通过用安全的载荷构建器与校验器替换内联 `jb` 渲染，修复模板 RCE。
+
+#### 新增
+
+- `Web/API` 新增组织功能。应用和调试元数据现在归属于组织，权限通过组织角色（`member`、`developer`、`admin`、`owner`）解析，并叠加在原有的应用协作者之上。社区版运行单个隐式默认组织。
+- `Web` 全新界面：应用感知的多级侧边栏、自动面包屑、亮/暗主题设置、响应式移动端表格、应用活动快捷筛选，以及本地化的确认弹窗。
+- `Web` 新增日语（`ja`）本地化。
+- `Web/API` 新增 Android APK v2/v3 签名校验。
+- `Web` 新增 macOS 拆解元数据，调试文件按平台分组，并实时推送拆解元数据更新。
+- `Web/API` 应用列表新增范围筛选（全部、活跃、已归档）。
+- `Web` 新增网络钩子重试与失败通知。
+- `API` 新增 `X-Accel-Buffering` 响应头，抑制下游代理缓冲。
+- `Docker` 迁移到 s6-overlay v3，使用原生 s6-rc 监管，并恢复 server 与 worker 服务日志。
+- `Docker` Caddy 现在保护存储路径并注入 `X-Accel-Mapping`，实现 sendfile 加速下载。
+- `Docker` 备份新增并发控制、实时监控和更快的查询。
+
+#### 修复
+
+- `Web` 修复版本变更日志被渲染为纯文本而非 Markdown 的问题。
+- `Web` 修复 macOS 拆解页面卡片局部变量以及已登录用户的拆解索引。
+- `API` 修复调试文件下载崩溃，并将调试文件上传改为异步。
+- `Docker` 修复多数据库 schema 备份。
+- `Docker` 修复 s6-rc oneshot 脚本执行以及 user-bundles 弃用问题。
+
+#### 变更
+
+- `Web` 网络钩子现在通过 `WebHookService` 门面执行。
+- `API` 版本上传现在通过统一的 `ReleaseUploadService` 解析上下文执行。
+- `Development` Ruby 升级到 4.0，Rails 升级到 8.1。
+- `Development` 前端迁移到 Vite、Tailwind CSS 和 daisyUI；移除旧的 AdminLTE 样式和未使用的 JavaScript。
+- `Development` 移除内置的数据库分析页面。
+- `Development` Docker 镜像改用 Alpine 的 musl 原生 gem 构建。
+
 ## 6.2.2 (2026-07-25)
 
 详细[代码变更记录][6.2.2]。
@@ -1578,7 +1625,8 @@
 
 之前多年一直是公司内部开发和运营并没有开源，曾经承担过很多的功能到现在脱离出来专注提供应用托管和分发的服务。
 
-[未发布]: https://github.com/tryzealot/zealot/compare/6.2.2...HEAD
+[未发布]: https://github.com/tryzealot/zealot/compare/7.0.0...HEAD
+[7.0.0]: https://github.com/tryzealot/zealot/compare/6.2.2...7.0.0
 [6.2.2]: https://github.com/tryzealot/zealot/compare/6.2.1...6.2.2
 [6.2.1]: https://github.com/tryzealot/zealot/compare/6.2.0...6.2.1
 [6.2.0]: https://github.com/tryzealot/zealot/compare/6.1.0...6.2.0

@@ -16,6 +16,53 @@ The following list of changes is the list that has not yet been released, code c
 
 No commit
 
+## 7.0.0 (2026-12-?)
+
+Full [commit changes][7.0.0].
+
+#### Security
+
+- `CVE-2026-85396` (High) Fixed a Zip-Slip path traversal in app-binary parsing that could write files outside the temporary directory and lead to remote code execution. Patched by upgrading the package parser to `app-info` 3.4.1. Thanks to [hackchang](https://github.com/hackchang).
+- `CVE-2026-144268` (High) Fixed missing authorization in the collaborators API that let an authenticated user add themselves as an app admin.
+- `CVE-2026-144269` (Medium) Fixed missing authorization in the releases API.
+- `CVE-2026-144270` (Medium) Fixed an incorrect authorization check in the scheme API that exposed the channel keys of apps the caller does not belong to.
+- `CVE-2026-144271` (Medium) Fixed an incorrect authorization check in the apps API that let a member create apps they were not allowed to create.
+- `API` Enforced fail-closed authorization (`verify_authorized`, `show?`, and pre-save checks) across apps, schemes, channels, releases, collaborators, and debug files.
+- `API` GraphQL queries now require a valid Bearer token and run through Pundit authorization.
+- `API` Fixed a download endpoint password bypass.
+- `Webhook` Prevented a template RCE by replacing inline `jb` rendering with a safe payload builder and validator.
+
+#### Added
+
+- `Web/API` Added organizations. Apps and debug metadata now belong to an organization, and permissions resolve through an organization role (`member`, `developer`, `admin`, `owner`) layered on top of per-app collaborators. Community Edition runs a single implicit default organization.
+- `Web` New interface: app-aware multi-level sidebar, automatic breadcrumbs, light/dark theme settings, responsive mobile tables, app activity quick filters, and localized confirmation dialogs.
+- `Web` Added Japanese (`ja`) localization.
+- `Web/API` Added Android APK signature scheme v2/v3 verification.
+- `Web` Added macOS teardown metadata, grouped debug files by platform, and streamed teardown metadata updates in real time.
+- `Web/API` Added app scope filters (all, active, archived) to the apps list.
+- `Web` Added web hook retry and failure notifications.
+- `API` Added the `X-Accel-Buffering` response header to inhibit downstream proxy buffering.
+- `Docker` Migrated to s6-overlay v3 with native s6-rc supervision and restored server and worker service logs.
+- `Docker` Caddy now protects storage paths and injects `X-Accel-Mapping` for sendfile-accelerated downloads.
+- `Docker` Backups gained concurrency control, live monitoring, and faster queries.
+
+#### Fixed
+
+- `Web` Fixed release changelogs rendering as plain text instead of Markdown.
+- `Web` Fixed the macOS teardown page card locals and the signed-in teardown index.
+- `API` Fixed a debug file download crash and made debug file upload asynchronous.
+- `Docker` Fixed the multi-database schema backup.
+- `Docker` Fixed s6-rc oneshot script execution and the user-bundles deprecation.
+
+#### Changed
+
+- `Web` Web hooks now go through a `WebHookService` facade.
+- `API` Release uploads now run through a single `ReleaseUploadService` parse context.
+- `Development` Ruby upgraded to 4.0 and Rails upgraded to 8.1.
+- `Development` Migrated the frontend to Vite, Tailwind CSS, and daisyUI; removed the legacy AdminLTE stylesheets and unused JavaScript.
+- `Development` Removed the built-in database analytics page.
+- `Development` Built Docker images from musl native gems for Alpine.
+
 ## 6.2.2 (2026-07-25)
 
 Full [commit changes][6.2.2].
@@ -835,7 +882,8 @@ For many years, it was developed and operated internally within the company and 
 It used to undertake many functions, but now it has been separated to focus on providing
 application hosting and distribution services
 
-[Unreleased]: https://github.com/tryzealot/zealot/compare/6.2.2...HEAD
+[Unreleased]: https://github.com/tryzealot/zealot/compare/7.0.0...HEAD
+[7.0.0]: https://github.com/tryzealot/zealot/compare/6.2.2...7.0.0
 [6.2.2]: https://github.com/tryzealot/zealot/compare/6.2.1...6.2.2
 [6.2.1]: https://github.com/tryzealot/zealot/compare/6.2.0...6.2.1
 [6.2.0]: https://github.com/tryzealot/zealot/compare/6.1.0...6.2.0
