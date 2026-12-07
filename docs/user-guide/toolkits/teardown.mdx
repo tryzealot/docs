@@ -2,31 +2,45 @@
 sidebar_label: "Teardown App"
 ---
 
-# Teardown App view itself metadata
+# Teardown
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-## Android
+Use Teardown when you need to inspect the contents of a package without installing it. Supported inputs include `.apk`, `.aab`, `.ipa`, `.mobileprovision` and macOS `.app.zip` archives; see [Supported app formats](/docs/next/user-guide/apps/supported-formats) for the full list. There are two entry points: Toolbox → Teardowns globally, and Teardowns in an app's sidebar.
 
-Retrieve `AndroidManifest.xml` metadata, v1 to v3 signatures informations.
+## Prerequisites
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/teardown-android-light.png'),
-    dark: useBaseUrl('/img/5.0.0/teardown-android-dark.png'),
-  }}
-/>
+- You have the package file to inspect.
+- To upload from inside an app, the app must not be archived. Archived apps hide the upload button.
+- Global Teardowns lists everything you are allowed to see. An app's sidebar lists teardowns uploaded under that app plus teardowns parsed from its releases.
 
-## iOS
+## Steps
 
-Retrieve `Info.plist` metadata, Frameworks and signatures informations.
+1. Open Teardowns from global Toolbox or from the app sidebar.
+2. Choose to create a teardown. The form has a single File field; select the package and submit.
+3. Parsing finishes immediately and opens the detail page. Files are deduplicated by SHA-1, so uploading the same file again opens the existing record instead of creating a new one.
+4. Select any row in the history list to inspect its fields. If the teardown is linked to a release, a banner at the top links to that release.
+5. The uploader or a manager can delete the record from its detail page.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/teardown-ios-light.png'),
-    dark: useBaseUrl('/img/5.0.0/teardown-ios-dark.png'),
-  }}
-/>
+## Fields by platform
+
+| Platform | Metadata and groups |
+| --- | --- |
+| iOS / Apple TV | App name, version, bundle id, release type, minimum iOS / tvOS version, device, file size, upload date, uploader; Capabilities, URL Schemes, Entitlements, mobileprovision, developer certificates, UDID device list |
+| Android | App name, version, package name, native codes, supported device, minimum / target SDK, file size, upload date, uploader; Activities, Deep Links, URL Schemes, Features, Permissions, Services, signatures (v1 / v2 / v3) |
+| macOS | App name, version, bundle id, minimum macOS version, device, file size, upload date, uploader; mobileprovision, certificates, devices, Capabilities, URL Schemes, Entitlements |
+| Windows | Product name, file description, architecture, file version, product version, assembly version, company name, original filename, file size, binary size, upload date, uploader, Imports |
+| HarmonyOS | App name, version, bundle id, device, file size, upload date, uploader |
+| Standalone `.mobileprovision` | Profile name and type, UUID, Team ID, created and expiry times, certificates, devices, Entitlements, Capabilities, URL Schemes |
+
+:::note
+Android signatures are shown scheme by scheme with a verification state, plus certificate serial, algorithm, digest, fingerprints and certificate lineage. The state is Verified, Verification failed or Verification unsupported.
+:::
+
+:::tip
+7.0 completes the macOS teardown metadata. Debug files remain grouped by platform inside the app, as described in [Debug files](/docs/next/user-guide/debug-files/).
+:::
+
+## Expected result
+
+You have the package's identifiers, version, signatures and permissions, and can match a teardown record to the release it came from.

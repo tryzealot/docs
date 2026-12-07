@@ -1,17 +1,21 @@
-# User Setting
+# User settings
 
-## Overview
+## When this applies
 
-Users can customize their personal information, including nickname, email, and password,
-and can also customize website personalization settings (including language, theme appearance, and time zone information).
+Use **User profile** in the avatar menu to change your own username, email, password, locale, timezone or appearance. No administrator is involved.
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## Prerequisites
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.3.0/user-edit-light.png'),
-    dark: useBaseUrl('/img/5.3.0/user-edit-dark.png'),
-  }}
-/>
+You are signed in.
+
+## Steps
+
+1. Select the initials in the top-right of the navigation bar and choose **User profile**.
+2. In the profile card change your username, email, locale and timezone. A pending email change waits for confirmation by email.
+3. In the appearance card choose light, dark or system-following, and select separate light and dark themes. The change applies immediately.
+4. In the password card enter the current password, the new password and its confirmation. This action is disabled in demo mode.
+5. In the API Token card copy your token for REST API and SDK access. Do not share it.
+
+## Expected result
+
+Your profile and appearance are saved on your account — locale and theme affect only this browser and device — and the API token is available for scripts.

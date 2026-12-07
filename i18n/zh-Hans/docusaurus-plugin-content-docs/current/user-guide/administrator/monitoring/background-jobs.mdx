@@ -1,12 +1,34 @@
 # 后台任务
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/admin-background-job-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/admin-background-job-dark.png'),
-  }}
-/>
+需要确认网络钩子是否投递成功、安装包解析任务是否卡住，或者某个定时任务为什么没有执行时，打开后台任务页。页面直接嵌入 GoodJob 面板。
+
+## 前提
+
+你必须是系统管理员。
+
+## 步骤
+
+1. 在侧边栏「系统监控」组选择 **后台任务**。
+2. 页面主体是嵌入的 GoodJob 面板，地址为 `/admin/jobs`，不是 Zealot 自己绘制的列表。面板语言在 GoodJob 支持时跟随界面语言。
+3. 按队列查看任务。Zealot 使用的队列有 `webhook`、`default`、`app_parse` 和 `schedule`。
+4. 在面板中查看任务状态、执行时间和失败原因，按 GoodJob 提供的操作重试或丢弃失败任务。
+5. 需要看某次备份的运行过程时，到[备份](/docs/next/user-guide/administrator/backup)详情查看该计划的任务阶段。
+
+## 队列说明
+
+| 队列 | 用途 |
+| --- | --- |
+| `webhook` | 向外部服务投递新版本通知 |
+| `default` | 通用异步工作 |
+| `app_parse` | 解析上传的安装包 |
+| `schedule` | 定时触发的工作 |
+
+:::note
+任务记录保留 14 天。超过保留期的记录会从面板中消失，这不代表任务没有执行过。
+:::
+
+## 结果
+
+你能从任务列表判断一项工作是等待执行、正在执行、成功还是失败，并知道失败发生在哪一步。

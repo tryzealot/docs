@@ -1,48 +1,47 @@
 # 查看调试文件详情
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-## Android
+上传完成后要确认解析结果、拿到 UUID、下载原文件，或者解析失败需要重新解析时，打开调试文件详情页。
 
-### 版本列表
+## 详情头部
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-android-versions-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-android-versions-dark.png'),
-  }}
-/>
+头部显示文件编号或解析出的版本号、平台、文件大小和上传时间。版本号在解析完成前是 `#` 加文件编号。
 
-### 详情信息
+- **下载**：原 `.zip` 文件始终可以下载。
+- **重新解析 / 删除**：只有对该应用有管理权限的成员能看到。重新解析会清掉错误并再次提交后台任务；删除会回到对应平台的锚点。
+- **解析中**：后台任务尚未产出元数据或错误，稍后刷新页面。
+- **解析失败**：显示具体错误；原文件遗失时下载按钮会变成不可用状态。
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-android-version-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-android-version-dark.png'),
-  }}
-/>
+:::note
+长时间停留在“解析中”或反复解析失败，请到管理员面板检查后台任务是否有异常。
+:::
 
-## iOS
+## iOS（dSYM）
 
-### 版本列表
+解析成功后按对象分组展示：
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-ios-versions-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-ios-versions-dark.png'),
-  }}
-/>
+| 分组 | 字段 |
+| --- | --- |
+| 主项目 | 名称、架构、UUID |
+| 库 | 名称（identifier）、架构、UUID |
 
-### 详情信息
+主项目表的标题旁会标出目标名称；库表按行列出每个库的 identifier、架构标签和 UUID。版本详情页的调试文件卡片同样展示这些 UUID 和对象类型，并且主目标会带星标。
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-ios-version-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-ios-version-dark.png'),
-  }}
-/>
+## Android（ProGuard）
+
+解析成功后展示映射文件列表，每行是文件名和文件大小。映射文件由 ProGuard 压缩包解析而来，数量和大小可以帮助确认上传的是正确的一次构建。
+
+## 版本详情里的调试文件卡片
+
+在[版本详情](/docs/next/user-guide/apps/detail)里，登录用户或游客模式下的访问者可以看到调试文件卡片：
+
+- 每个对象显示名称、对象类型徽标和 UUID；主目标带星标。
+- ProGuard 文件显示文件名和大小。
+- 卡片底部是下载按钮。
+
+这个卡片把符号文件和具体版本放在一起，方便排查该版本的崩溃日志。
+
+## 结果
+
+你能确认文件是否解析成功、拿到 iOS 对象的 UUID 或 Android 映射文件清单，并在需要时下载原文件或重新解析。

@@ -2,43 +2,50 @@
 sidebar_label: "Apple Team"
 ---
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+# Apple Developer
 
-# Apple Team (Developer)
+## When this applies
 
-One of the biggest challenges in distributing Ad-Hoc signed applications for iOS is the need to
-convey what a UDID is and how to obtain it to a large number of people who may not understand
-these concepts. After obtaining the UDID, it then needs to be provided to the developer,
-who must then re-sign the certificate, package it, and upload it for installation.
+iOS Ad-Hoc distribution requires registering each tester's device UDID against an app. A bare UDID says nothing about who owns the device, and device names often never make it into Zealot. The Apple Developer page uses the App Store Connect API to take over device registration and name sync, so test apps can show recognizable device names and devices can be registered before any app needs them.
 
-Zealot can automatically obtain the UDID of Ad-Hoc applications.
-Although the UDIDs are usually accompanied by device names during registration,
-sometimes it is difficult to understand which device belongs to whom when presented with a
-list of UDIDs. To solve this problem, Zealot has tried several solutions. In the early days,
-the fastlane plugin zealotsyncdevice was used to synchronize the names and models of testing devices.
-With the release of the AppStoreConnect API, Zealot can now completely automate the process,
-greatly simplifying the registration process and allowing testing applications to display
-recognizable and friendly device names.
+## Prerequisites
 
-<ThemedImage
-  alt="Register processing"
-  sources={{
-    light: useBaseUrl('/img/5.0.0/apple-team/flows-light.png'),
-    dark: useBaseUrl('/img/5.0.0/apple-team/flows-dark.png'),
-  }}
-/>
+- You must be a system administrator.
+- You have an App Store Connect API key for your Apple Developer team: an Issuer ID, a Key ID and the downloaded private key file.
 
-Although providing the UDID of a device confirms which applications can be installed,
-providing a feature to register a testing device that has not been registered with any application
-would greatly improve the efficiency of the team. This is the role of the Apple Developer feature.
+## Steps
 
-<ThemedImage
-  alt="Apple deveoper detail preview"
-  sources={{
-    light: useBaseUrl('/img/apple-team/apple-team-detail-light.png'),
-    dark: useBaseUrl('/img/apple-team/apple-team-detail-dark.png'),
-  }}
-/>
+1. Select **Apple Developer** in the **Admin** group of the sidebar.
+2. Select **New Apple Developer**, enter the Issuer ID and Key ID, upload the private key file and save.
+3. Zealot computes the key's SHA1 checksum and rejects duplicates, then validates the key through App Store Connect, discovers the team and queues a device sync.
+4. The list shows each key's team name, Team ID and creation time. Select a team name to open the key detail.
+5. The team card shows the display name and Team ID; select the display name to edit it in a modal. The key card shows the Issuer ID and Key ID.
+6. The devices card lists each device by UDID, name, platform, model, count of related apps and creation time. Select a UDID to edit device information.
+7. Select **Sync now** to refresh the device list. The card footer shows how long ago the last sync happened, or that the key has never been synced.
+8. The download button at the top right saves the private key as `<key_id>.key`. Deleting a key requires confirmation.
 
-The initial feature introduction: https://github.com/tryzealot/zealot/issues/723.
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| Issuer ID | App Store Connect API issuer UUID |
+| Key ID | Identifier matching the downloaded private key |
+| private key | Private key file downloaded from Apple Developer |
+| checksum | SHA1 checksum used by Zealot to reject duplicate uploads |
+| Team name, Team ID | Team discovered after validating the key |
+| UDID | Device unique identifier |
+| Name, Platform, Model | Device name, platform and model synced from App Store Connect |
+| Related Apps | Number of apps the device is registered against |
+| Last synced at | Time elapsed since the last sync |
+
+:::note
+The private key is used only to talk to Apple, but the download button hands the file contents to the browser. Store the exported `.key` file according to your team's security requirements.
+:::
+
+:::tip
+A device UDID can also be read from a tester's installed package; see [Fetch iOS Device UDID](/docs/next/user-guide/toolkits/fetch-udid). Registering a device up front avoids re-signing and re-uploading an app just to collect its UDID.
+:::
+
+## Expected result
+
+The team and device list appears on the Apple Developer page, new devices get their names filled in by sync, and testers do not have to re-sign a build just to register a device.

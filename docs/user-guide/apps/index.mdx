@@ -1,54 +1,36 @@
 # Manage apps
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-## Apps list
+Apps in global navigation is the app list. Browse by Active, Archived and All, search by name, sort, and open an app to keep working.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/apps-light.png'),
-    dark: useBaseUrl('/img/5.0.0/apps-dark.png'),
-  }}
-/>
+## Toolbar
 
-## Edit app
+Each scope button carries a count in parentheses:
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.3.0/app-edit-light.png'),
-    dark: useBaseUrl('/img/5.3.0/app-edit-dark.png'),
-  }}
-/>
+| Scope | Contents |
+| --- | --- |
+| Active | Apps that are not archived |
+| Archived | Archived apps, served by the dedicated `/apps/archived` page |
+| All | Active and archived apps together |
 
-## Create a new scheme
+The search box matches a substring of the app name; the two buttons on the right switch between A→Z and Z→A sorting. Counts describe the whole visible collection and do not change with the search term. The search term, sort order and scope travel together into the return address after archiving or unarchiving.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/app-new-scheme-light.png'),
-    dark: useBaseUrl('/img/5.0.0/app-new-scheme-dark.png'),
-  }}
-/>
+## App list
 
-## Create a new channel
+Each row shows the app name, relative creation time, scheme count, channel count and upload count. Select the name to open the app dashboard. Users with management permission also see an edit button and an archive/unarchive button. Editing opens a modal; archiving asks for confirmation first.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/app-new-channel-light.png'),
-    dark: useBaseUrl('/img/5.0.0/app-new-channel-dark.png'),
-  }}
-/>
+When you have management permission, **New app** appears at the top right of the page. It is hidden on the Archived page.
 
-## Edit channel
+## Related pages
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/app-edit-channel-light.png'),
-    dark: useBaseUrl('/img/5.0.0/app-edit-channel-dark.png'),
-  }}
-/>
+- [Create an app](/docs/next/user-guide/apps/create)
+- [Schemes and channels](/docs/next/user-guide/apps/schemes-channels)
+- [Upload a release](/docs/next/user-guide/apps/upload)
+- [App, channel and release details](/docs/next/user-guide/apps/detail)
+- [Archive and unarchive](/docs/next/user-guide/apps/archive)
+- For the shortest path from scratch, see [Publish your first build](/docs/next/user-guide/quickstart).
+
+## Expected result
+
+You can find an app by scope, search and sort, then move from the list into creating, uploading or archiving.

@@ -1,50 +1,46 @@
 # FAQ
 
-Below are some common questions and answers.
+## Why can't I deploy over HTTP
 
-## Why can't use HTTP deployment service
+iOS downloads depend on SSL/TLS certificates, so use a trusted certificate service. If your service does not need to install iOS or macOS apps, HTTP is workable. Free certificates from [Let's Encrypt](https://letsencrypt.org/) are a good option.
 
-Given that iOS download services depend on SSL/TLS certificates, it's recommended to use an authorized certificate service. If your service doesn't need to provide iOS or macOS installation services, you can consider using HTTPS for deployment.
-We recommend using free [Let's Encrypt](https://letsencrypt.org/) SSL certificates.
+## iOS apps will not install with a self-signed certificate
 
-## Unable to install iOS applications with self-signed certificates
+With a self-signed certificate, every iOS device must install the certificate before it can download and install an app. That is expensive to maintain across a test fleet. Unless you have a specific reason, use a trusted certificate instead.
 
-If you use self-signed certificates, each iOS device must install the self-signed certificate before downloading and installing applications. This needs to be done on every device, which is quite complicated. With free SSL certificate services available, it's not recommended to use self-signed certificates unless absolutely necessary.
+## Downloads switch from HTTPS to HTTP behind a load balancer
 
-## When using load balancer deployment, downloads always change from https to http
+A load balancer commonly terminates HTTPS and forwards HTTP internally. Set the forwarded protocol header to `X-Forwarded-Proto: https` so the service generates HTTPS links.
 
-When load balancers provide services, they deploy https at the frontend, but the internal distribution still uses http. The solution is to change the forwarded protocol header from http to https on the load balancer, so that the service will inherit the frontend protocol header (`X-Forwarded-Proto`).
+## Is an external PostgreSQL supported
 
-## Is external postgres connection supported
+Yes. See [environment variables](/docs/self-hosted/configuration/environment-variables#postgres) for the parameters.
 
-Yes, it is supported. Please check [environment variables](/docs/self-hosted/configuration/environment-variables#postgres) for detailed parameters.
+## Is Kubernetes deployment supported
 
-## Is Kubernetes (k8s) deployment supported
+[Kubernetes deployment is supported](/docs/self-hosted/deployment/kubernetes), but scaling out is not: uploads use local storage inside the container and are not backed by object storage such as Amazon S3.
 
-The service [supports K8S deployment](/docs/self-hosted/deployment/kubernetes) but doesn't support scaling features. This is because application uploads use local storage within the container and don't support third-party cloud storage like Amazon S3 or Aliyun.
+## Is there a shareable app page like FIR or pgyer
 
-## Is there a sharing page for applications similar to FIR or pgyer services
+There are two shareable addresses:
 
-The service provides two types of page addresses:
-
-**1 Application channel detail page**
+**1 Channel detail page**
 
 `https://YOUR_ZEALOT_URL/channels/SLUG`
 
-Where `YOUR_ZEALOT_URL` is your zealot service address, and `SLUG` is the unique address of your application channel.
+where `SLUG` is the channel's unique identifier.
 
-**2 Uploaded version detail page**
+**2 Build detail page**
 
 `https://YOUR_ZEALOT_URL/channels/SLUG/releases/ID`
 
-Where `YOUR_ZEALOT_URL` is your zealot service address, `SLUG` is the unique address of your application channel, and `ID` is the uploaded version ID. When ID is empty, it will automatically adjust to the latest version, so you can directly share:
+where `ID` is the build identifier. Leave `ID` empty to point at the latest build, so you can share:
 
 `https://YOUR_ZEALOT_URL/channels/SLUG/releases`
 
-## CPU or memory resources surge after running the service for a while, how to solve it?
+## CPU or memory spikes after running for a while
 
-According to user [Cleam](https://github.com/Cleam)'s [feedback](https://github.com/tryzealot/zealot/issues/768#issuecomment-1161097162), after deploying the service with few hosted applications, low upload frequency, and server hardware specifications that meet requirements, CPU or memory resources still surge causing server freezes.
-This is currently an individual case with unknown cause, but you can work around it by limiting CPU and memory. For Docker deployment, you can edit the `docker-compose.yml` file:
+User [Cleam](https://github.com/Cleam) [reported](https://github.com/tryzealot/zealot/issues/768#issuecomment-1161097162) CPU or memory spikes and server freezes even with few apps, infrequent uploads and adequate hardware. The cause is still unknown, but limiting resources is a workaround. For Docker, edit `docker-compose.yml`:
 
 ```diff
 zealot:

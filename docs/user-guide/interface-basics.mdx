@@ -1,0 +1,48 @@
+# 7.0 interface basics
+
+## When this applies
+
+Read this first if you are new to 7.0, or if you upgraded and can no longer find an entry point you remember. This page covers the conventions shared by all pages instead of illustrating each screen.
+
+## Drawer sidebar
+
+The left sidebar is a drawer. The hamburger button at the top expands and collapses it, and the collapsed state is remembered across pages.
+
+The sidebar has two shapes:
+
+- **Global navigation** shows Dashboard, Apps and Members, plus the Toolbox, Admin and Monitor groups.
+- **App context** replaces the global items with the selected app's tree: schemes and channels, debug files, teardowns, and — when you have management permission — Collaborators and Webhooks. Breadcrumbs or the organization entry at the top take you back to the global view.
+
+Members is a full page in Pro. In Community Edition it is an upgrade entry carrying a `PRO` badge.
+
+:::tip
+On narrow screens the drawer starts collapsed and shows icons only. Hover an icon to see its name.
+:::
+
+## Breadcrumbs
+
+Breadcrumbs above the page title show where you are: app, scheme, channel or page level. Select any crumb to go back. Following a breadcrumb closes the current dialog and opens the full page.
+
+## Modal forms
+
+Create and edit actions open a dialog over the current page instead of navigating away. Saving closes the dialog and updates the underlying list or detail automatically. Closing the dialog discards unsaved changes.
+
+## Confirmation dialog
+
+Destructive actions such as delete or archive ask for confirmation first: a centered dialog on desktop, a bottom sheet on mobile. The only choices are Cancel and Confirm; Cancel leaves everything unchanged.
+
+## Appearance
+
+In user settings you can choose light, dark or system-following appearance, and select separate light and dark themes. The choice is saved on your user account and does not follow you to another browser or device.
+
+## Interface language
+
+The interface language is resolved in this order: the `locale` query parameter, your saved language, the browser's `Accept-Language` header, the site language set by an administrator, and finally the default language. Change the language field in user settings to pin it.
+
+## Mobile layout
+
+Cards and tables reflow with the screen width. On narrow screens tables are hidden and quick filters take their place. If a desktop filter panel is missing, look for the quick filter entry on the page.
+
+## Expected result
+
+You should be able to tell global entries from app-scoped entries in the sidebar, distinguish modal forms from confirmation dialogs, and change your own theme and language.

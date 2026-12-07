@@ -1,7 +1,38 @@
-# Archived App
+# Archive and unarchive apps
 
-Since [#1886](https://github.com/tryzealot/zealot/pull/1886) version, a new feature allows archiving and unarchiving apps.
-All archived apps are moved to the **Archived Apps** page in the sidebar navigation menu.
+## When this applies
 
-Apps can switch between archived and active states, but archived apps can only be deleted.
-If you need to edit or change any state within the app, you must unarchive it first.
+Archive an app when it will receive no more releases but you want to keep its records and install page. Archiving is not deletion: the app moves to the dedicated `/apps/archived` page and can be switched back at any time.
+
+## Prerequisites
+
+- Archiving and unarchiving require `admin` or `owner` access: a system admin, an organization `admin`/`owner`, or the app's owner/admin. Developers can create and upload but cannot archive.
+- Confirm you will not need to upload or change a webhook soon; those operations are refused after archiving.
+
+## Steps
+
+1. Open the Apps list in the **Active** or **All** scope.
+2. Use the archive button on the target app's row and confirm in the dialog.
+3. The app leaves the current scope and appears on the sidebar's **Archived** page, where **New app** is hidden.
+4. To restore it, use the unarchive button on the **Archived** page or in the **All** scope and confirm.
+5. Ownership stays the same; in `Pro` the app is still filtered by the current organization.
+
+## Restrictions on archived apps
+
+An archived app keeps its data and detail pages, but these actions are refused:
+
+- Editing the app name or switching the owner.
+- Editing schemes and channels.
+- Uploading a new release or deleting an existing one.
+- Changing application collaborators or webhooks.
+- The matching API calls.
+
+Viewing, archiving and unarchiving remain available, as does deletion by an admin.
+
+:::tip
+In the **All** scope, archived apps carry an `Archived` badge so you can find them alongside active ones. Search and A→Z / Z→A sorting also work on the **Archived** page.
+:::
+
+## Expected result
+
+An archived app no longer appears in **Active** and refuses uploads. After unarchiving it returns to **Active** and can be published to again.

@@ -1,0 +1,53 @@
+# Organizations and roles
+
+## When this applies
+
+Read this when you need to know why an action is allowed or denied, or before granting access to teammates. In 7.0 the effective permission is the combination of an organization role and an application collaborator role.
+
+## The default organization in Community Edition
+
+Community Edition has one implicit `Default` organization. It is not an editable database record: apps and users all belong to that organization, and the Community Edition database has no organization table.
+
+The organization entry at the top of the sidebar always shows the default organization. `New Organization` carries a `PRO` badge and opens an upgrade note; it does not create anything. Community Edition users do not need to create an organization — create an app instead.
+
+## Multiple organizations in Pro
+
+`Pro` persists the same organization concept as database records. You can create several organizations, invite members, assign organization roles, and route by organization slug or subdomain. Pro also has a dedicated members page.
+
+:::note
+After switching organizations, the app list, debug files and dashboard statistics only show content from the current organization.
+:::
+
+## Organization roles
+
+An organization role sets the baseline inside the organization boundary:
+
+| Role | Capability |
+| --- | --- |
+| `member` | View apps and download builds; no changes |
+| `developer` | Create apps, schemes and channels; upload builds and debug files |
+| `admin` | Manage every app, member and setting in the organization |
+| `owner` | `Pro` organization owner, with ownership transfer and billing management |
+
+Organization roles are database records in Pro. Community Edition has no such records, so permissions fall back to the user's global role.
+
+## Application collaborators
+
+[Application collaborators](/docs/next/user-guide/collaborators) are the second layer: a direct grant on one app, useful for exposing a single project to an outside contributor. Collaborator roles are `member`, `developer` and `admin`, and the creator also carries an owner flag.
+
+## How permissions are resolved
+
+Each action computes the effective role in this order:
+
+1. Signed out with guest mode enabled: treated as `guest`, read-only.
+2. System administrator: full access immediately.
+3. Organization role or application collaborator role present: take the higher of the two.
+4. No organization role in Community Edition: fall back to the user's global role.
+
+The rank is `owner` > `admin` > `developer` > `member` > `guest`. `admin` and above can perform management actions; `developer` and above can create and upload.
+
+See the [permission matrix](/docs/next/user-guide/administrator/permissions) for the full action-by-action reference.
+
+## Expected result
+
+You should be able to tell whether a permission comes from an organization role or an application collaborator, and why Community Edition offers no organization switching.

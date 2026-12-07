@@ -2,37 +2,49 @@
 sidebar_label: "Backup"
 ---
 
-# Backup Schedule
+# Backups
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-## Backup list
+Use Backups to archive the database and uploaded files on a schedule, run a one-off backup, or download and verify an existing archive. Each backup is managed as a schedule with its own key, scope and cron expression.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/backups-light.png'),
-    dark: useBaseUrl('/img/5.0.0/backups-dark.png'),
-  }}
-/>
+## Prerequisites
 
-## Backup detail
+- You must be a system administrator.
+- The backup directory in the deployment is writable and the database connection works.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/backup-detail-light.png'),
-    dark: useBaseUrl('/img/5.0.0/backup-detail-dark.png'),
-  }}
-/>
+## Steps
 
-## Create a backup
+1. Select **Backups** in the **Admin** group of the sidebar.
+2. Select **New Schedule** and fill in the plan. Required values are a unique key, a schedule expression, a maximum number of keeps and the apps to include.
+3. The schedule accepts a Fugit-compatible cron expression or natural language, for example `12 0 * * *` or `every day at noon`. The page parses it as you type and previews the next run.
+4. Save, and the schedule appears in the list with its key, scopes, schedule, next run and enabled state. The row actions run a backup, edit the plan or delete it.
+5. Select a key to open its detail. The detail separates jobs in progress from completed backup files; progress and stage update automatically while a job runs.
+6. A job moves through Starting, Preparing, Dumping database, Dumping apps, Packing, Remove old backups and Clean up. A failed job shows its error.
+7. Each archive row shows a file name, size, creation time and SHA256. Select the file name to download the archive, or delete the file after confirmation.
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/backups-create-light.png'),
-    dark: useBaseUrl('/img/5.0.0/backups-create-dark.png'),
-  }}
-/>
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| Key | Unique identifier of the schedule |
+| Enabled | Whether the schedule runs automatically |
+| Max keeps | Number of archives to retain; `-1` means unlimited and `0` means no backups are produced |
+| Schedule | Cron or natural-language schedule expression |
+| Next schedule at | Next run calculated from the expression |
+| Backup database | Whether to include a database dump in the archive |
+| Backup Apps | Apps whose uploads are included |
+| Scopes | Shown in the list as the database and the count of selected apps |
+| SHA256 | Checksum used to verify a downloaded archive |
+
+:::note
+An archive is a `.tar` file containing `backup_information.yml`, an optional `database.sql.gz` dump and an optional `uploads.tar.gz` of app uploads, with a `.sha256` file alongside it. The list treats a pair as a complete backup only when both the archive and its checksum file are present.
+:::
+
+:::tip
+Running a backup manually does not change the schedule. To pause automatic runs, edit the schedule and turn off Enabled instead of deleting the plan.
+:::
+
+## Expected result
+
+The schedule appears in the backup list, and running it produces a downloadable, verifiable archive.

@@ -1,12 +1,35 @@
 # Users
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.3.0/admin-users-light.png'),
-    dark: useBaseUrl('/img/5.3.0/admin-users-dark.png'),
-  }}
-/>
+Use the Users page in the administration area to create accounts, change roles, disable or unlock an account. There is no admin home page in 7.0: the **Admin** group in the sidebar links directly to each page.
+
+## Prerequisites
+
+You must be a system administrator.
+
+## Steps
+
+1. Select **Users** in the **Admin** group of the sidebar.
+2. Create a user with a username, email, password, locale, appearance, timezone and role. The role sets the global baseline described in [Organizations and roles](/docs/next/user-guide/organizations).
+3. Review each account's email, nickname, role, status and last sign-in time. On narrow screens the table headers are hidden but the row content remains visible.
+4. Lock an account to suspend sign-in, or unlock it to restore access. The edit page also carries an activation link and the user's API token.
+5. Row links open the user's profile, collaborators and API token.
+
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| Username | Display name |
+| Email | Sign-in name and notification address |
+| Role | Global role, combined with organization roles and collaborators to produce the effective role |
+| Status | Whether the account can sign in |
+| Last sign-in | Most recent successful sign-in |
+
+:::note
+Demo mode blocks changes to the default administrator and some other actions. That is a protection on the demo site, not a permission error.
+:::
+
+## Expected result
+
+The user can sign in with the new credentials, and permissions follow the saved role.

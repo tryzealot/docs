@@ -1,12 +1,50 @@
 # Settings
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/admin-settings-light.png'),
-    dark: useBaseUrl('/img/5.0.0/admin-settings-dark.png'),
-  }}
-/>
+Use Settings to change site-wide configuration: the site name, language, appearance, registration and login switches, third-party authentication and SMTP. In 7.0 there is no admin home page: the **Admin** group in the sidebar links directly to Users, Webhooks, Apple Developer, Backups and Settings.
+
+## Prerequisites
+
+- You must be a system administrator.
+- Some values come from deployment environment variables or from demo mode and are shown read-only.
+- Some changes take effect only after the service is restarted.
+
+## Steps
+
+1. Select **Settings** in the **Admin** group of the sidebar. Settings is a grid of cards: General, Presets, Switch mode, Third-party Auth, Email SMTP and Misc.
+2. Select any editable value to open a modal. Booleans use a switch, themes use a selector, and hash and array values are edited as JSON text. Fields with format rules show the rule below the input.
+3. Save to close the modal and update the value on the card. To undo a change, choose Reset to default in the modal and confirm.
+4. The default sender, reply-to address and SMTP options are read-only. Select **Test** to check the current SMTP configuration.
+5. When **Restart to apply** appears at the top of the page, select it. The button changes to Restarting and then Applying before the new configuration takes effect.
+
+## Fields
+
+| Card | Field | Meaning |
+| --- | --- | --- |
+| General | Site title | Site name, 3 to 16 characters |
+| General | Enable HTTPS | Determined by the deployment environment, read-only |
+| General | Site domain | Domain used to build install links; requires a restart |
+| General | Site locale | Site's default language |
+| General | Site appearance, light theme, dark theme | Global appearance and the two theme choices |
+| Presets | Default schemes | Scheme names created with a new app |
+| Presets | Default user role | Global role given to new accounts |
+| Presets | Per page, max per page | List pagination limits |
+| Presets | In-App install limited | User-agent keywords that prompt opening the browser to install; defaults include MicroMessenger and DingTalk |
+| Switch mode | User registrations, User login | Registration and login switches for built-in authentication |
+| Switch mode | Passwordless login | Email-link login, configured as JSON with a token expiry; requires a restart |
+| Switch mode | Guest mode | Allows unauthenticated access; requires a restart |
+| Switch mode | Demo mode | Set by the environment, read-only; resets data daily and restricts changes to the default admin |
+| Switch mode | Keep all builds | Controls whether all uploaded versions are retained; requires a restart |
+| Third-party Auth | Feishu, GitLab, GitHub, Gitea, Google OAuth, LDAP, OpenID Connect | Each is configured as JSON with an enable flag, app ID, secret and site URL; requires a restart |
+| Email SMTP | Default send from, Default reply to, Options | From environment variables, read-only, with a Test action |
+| Misc | Show Zealot version information in the footer | Shows the version at the bottom of the page |
+| Misc | Show OpenAPI documentation endpoints in the footer | Shows the API documentation link at the bottom of the page; requires a restart |
+
+:::note
+The version, VCS ref and build date are read-only information and are not edited here. See [System information](/docs/next/user-guide/administrator/monitoring/system-info). Analytics fields appear only when the matching environment variables are set at deployment time.
+:::
+
+## Expected result
+
+The new global configuration is in effect immediately or after the restart prompt is completed. To manage accounts, go to [Users](/docs/next/user-guide/administrator/users); to schedule archives, go to [Backups](/docs/next/user-guide/administrator/backup).

@@ -1,30 +1,51 @@
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+---
+sidebar_label: "苹果开发者"
+---
 
 # 苹果开发者
 
-iOS Ad-Hoc 签发的应用分发最大的困难是需要给大量不懂这些概念的人传递什么是 UDID、学习如何获取、获取后再提供给开发者，再通过重新签发证书、打包、上传才能安装。
+## 适用场景
 
-Zealot 可以自动获取 Ad-Hoc 应用的 UDID，面对一串串的 UDID 没人能够看懂这都是谁的设备，明明这些设备在注册的时候都已经备注或自动获取了设备名，但它有不能够自动同步过来。
+iOS 的 Ad-Hoc 分发需要先把测试设备的 UDID 注册到应用上。UDID 本身看不出设备属于谁，设备名也常常没同步过来。苹果开发者页用 App Store Connect API 接管设备注册和名称同步，让测试应用显示可识别的设备名，也能在没有对应应用时提前登记设备。
 
-为了解决以上两个重大难题，Zealot 分别尝试了几种方案来解决这个困难，早期使用 fastlane 插件 [zealot_sync_device](/docs/developer-guide/fastlane/zealot_sync_devices) 调用时会同步测试设备的名称和机型，直到苹果开发者推出 [AppStoreConnect API](https://developer.apple.com/documentation/appstoreconnectapi) 后完全可以托管到 Zealot 来自动化处理，通过常规流程大大简化注册流程的同时，也能过让测试应用能够显示可识别且友好的测试设备名称。
+## 前提
 
-<ThemedImage
-  alt="注册流程"
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/apple-team/flows-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/apple-team/flows-dark.png'),
-  }}
-/>
+- 你必须是系统管理员。
+- 你有苹果开发者团队的 App Store Connect API 密钥，也就是 Issuer ID、Key ID 和下载得到的私钥文件。
 
-虽然提供的设备 UDID 功能确认哪些应用可以安装，假如设备没有注册到任何一个应用这个时候提供一个测试设备注册的功能岂不是大大提升团队的效率？这也就是苹果开发者的作用。
+## 步骤
 
-<ThemedImage
-  alt="苹果开发者详情预览"
-  sources={{
-    light: useBaseUrl('/img/zh-Hans/apple-team/apple-team-detail-light.png'),
-    dark: useBaseUrl('/img/zh-Hans/apple-team/apple-team-detail-dark.png'),
-  }}
-/>
+1. 在侧边栏「系统管理」组选择 **苹果开发者**。
+2. 点击 **新建苹果开发者密钥**，填写 Issuer ID 和 Key ID，上传私钥文件后保存。
+3. 系统计算私钥的 SHA1 校验值并拒绝重复密钥，再通过 App Store Connect 验证密钥、识别团队，并把设备同步排入后台任务。
+4. 列表显示每个密钥的团队名称、Team ID 和创建时间。点击团队名称进入密钥详情。
+5. 详情页的团队卡片显示团队显示名和 Team ID；点击显示名可以在弹窗里修改。密钥卡片显示 Issuer ID 和 Key ID。
+6. 设备卡片按 UDID、名称、平台、机型、关联应用数和创建时间列出设备。点击 UDID 可以编辑设备信息。
+7. 需要刷新设备列表时点击 **Sync now**，卡片底部会显示上次同步距今多久；从未同步时显示从未同步。
+8. 点击页面右上角的下载按钮，可以把私钥保存为 `<key_id>.key`。删除密钥需要先确认。
 
-最初功能介绍：https://github.com/tryzealot/zealot/issues/723 后续在做更全面的不全
+## 字段说明
+
+| 字段 | 含义 |
+| --- | --- |
+| Issuer ID | App Store Connect API 的发行者 UUID |
+| Key ID | 与私钥文件配套的密钥标识 |
+| 私钥 | 从 苹果开发者 下载的私钥文件 |
+| checksum | 私钥的 SHA1 校验值，系统据此拒绝重复上传 |
+| Team name、Team ID | 密钥验证后识别出的团队 |
+| UDID | 设备唯一标识 |
+| 名称、平台、机型 | 从 App Store Connect 同步的设备名、平台与机型 |
+| 相关应用 | 该设备已注册到的应用数量 |
+| Last synced at | 上次同步距今的时间 |
+
+:::note
+私钥只用于与 Apple 通信，下载按钮会把文件内容交到浏览器。请按团队的安全要求保管导出的 `.key` 文件。
+:::
+
+:::tip
+设备 UDID 也可以从测试者的安装包里获取，见[获取 iOS 设备 UDID](/docs/next/user-guide/toolkits/fetch-udid)。先登记设备可以省去重新签名和重传应用的步骤。
+:::
+
+## 结果
+
+团队和设备列表出现在苹果开发者页，新设备可以通过同步自动补全名称，测试者无需为了登记 UDID 反复重签安装包。

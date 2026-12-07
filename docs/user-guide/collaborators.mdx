@@ -1,0 +1,33 @@
+# Application collaborators
+
+## When this applies
+
+Use application collaborators when one person should work on one app only, or when an outside contractor needs temporary access without changing their organization role.
+
+## Prerequisites
+
+- You can manage the target app: your effective role is `admin` or `owner`.
+- The person you are adding has registered and signed in at least once.
+
+## Steps
+
+1. Open the app from the sidebar, expand **Management** and select **Collaborators**.
+2. Add the user and choose a collaborator role:
+   - `member`: view and download this app only.
+   - `developer`: manage schemes, channels and build uploads.
+   - `admin`: manage app settings, collaborators and webhooks.
+3. Save. The new effective role applies on the next request; no permission cache needs refreshing.
+
+## How roles combine
+
+A collaborator role coexists with the [organization role](/docs/next/user-guide/organizations); the higher of the two wins. An organization `member` can therefore become a `developer` on one app through a collaborator grant.
+
+The person who created the app becomes its owner and appears with an `Owner` badge; your own entry also shows `You`.
+
+:::note
+`Pro` can use collaborators to bring people from outside the organization into a single app. In Community Edition, collaborators are the main way to grant project-level access.
+:::
+
+## Expected result
+
+The invited user sees this app in the list and can act only within the granted scope; other apps are unaffected.

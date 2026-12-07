@@ -27,10 +27,6 @@
     "message": "准备开始",
     "description": "The label for the doc item 'Getting Started' in sidebar 'selfHosted', linking to the doc self-hosted/index"
   },
-  "sidebar.userGuide.doc.Getting Started": {
-    "message": "准备开始",
-    "description": "The label for the doc item 'Getting Started' in sidebar 'userGuide', linking to the doc user-guide/index"
-  },
   "sidebar.developerGuide.doc.Getting Started": {
     "message": "准备开始",
     "description": "The label for the doc item 'Getting Started' in sidebar 'developerGuide', linking to the doc developer-guide/index"
@@ -43,6 +39,22 @@
     "message": "应用",
     "description": "The label for category 'Apps' in sidebar 'userGuide'"
   },
+  "sidebar.userGuide.category.Getting Started": {
+    "message": "入门指南",
+    "description": "The label for category 'Getting Started' in sidebar 'userGuide'"
+  },
+  "sidebar.userGuide.category.Organizations and Access": {
+    "message": "组织与权限",
+    "description": "The label for category 'Organizations and Access' in sidebar 'userGuide'"
+  },
+  "sidebar.userGuide.category.Administration": {
+    "message": "管理后台",
+    "description": "The label for category 'Administration' in sidebar 'userGuide'"
+  },
+  "sidebar.userGuide.category.Reference": {
+    "message": "参考文档",
+    "description": "The label for category 'Reference' in sidebar 'userGuide'"
+  },
   "sidebar.userGuide.category.Debug Files": {
     "message": "调试文件",
     "description": "The label for category 'Debug Files' in sidebar 'userGuide'"
@@ -54,10 +66,6 @@
   "sidebar.userGuide.category.Webhooks": {
     "message": "网络钩子",
     "description": "The label for category 'Webhooks' in sidebar 'userGuide'"
-  },
-  "sidebar.userGuide.category.Administrator": {
-    "message": "管理面板",
-    "description": "The label for category 'Administrator' in sidebar 'userGuide'"
   },
   "sidebar.userGuide.category.Monitoring": {
     "message": "监控",

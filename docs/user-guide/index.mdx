@@ -1,52 +1,25 @@
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # User Guide
 
-[![GitHub release](https://img.shields.io/github/v/release/tryzealot/zealot?include_prereleases)](https://github.com/tryzealot/zealot/releases)
-[![Docker Pulls](https://img.shields.io/docker/pulls/tryzealot/zealot.svg)](https://hub.docker.com/r/tryzealot/zealot/)
-[![Chat on Telegram](https://img.shields.io/badge/chat-on%20telegram-important.svg)](https://img.shields.io/badge/chat-on%20telegram-important.svg)
-[![Maintainability](https://codeclimate.com/github/tryzealot/zealot/badges/gpa.svg)](https://codeclimate.com/github/tryzealot/zealot)
-[![License](https://img.shields.io/github/license/tryzealot/zealot)](https://github.com/tryzealot/zealot/blob/develop/LICENSE)
+Zealot is a self-hosted app distribution service for Android, iOS, macOS, Windows and Linux packages. You upload builds here, organize test channels, let testers install them, and connect the release flow to CI and notifications.
 
-**Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.**
+## Start here
 
-Continuous everything. Automate the lifecycle of your apps. Connect your CI to build in the cloud, test on thousands of real devices, distribute to beta testers and app stores. All in one place.
+- [7.0 interface basics](/docs/next/user-guide/interface-basics) describes the sidebar, breadcrumbs, dialogs, themes and mobile layout in words.
+- [Publish your first build](/docs/next/user-guide/quickstart) is the shortest path from creating an app to getting an install link.
+- [Organizations and roles](/docs/next/user-guide/organizations) explains the default organization, organization roles and application collaborators.
 
-<ThemedImage
-  alt="Preview"
-  sources={{
-    light: useBaseUrl('/img/showcase-light.png'),
-    dark: useBaseUrl('/img/showcase-dark.png'),
-  }}
-/>
+## Find a task
 
-## Features
+- [Apps](/docs/next/user-guide/apps/): create apps, schemes and channels, upload builds and archive apps.
+- [Debug files](/docs/next/user-guide/debug-files/): upload and inspect dSYM and Proguard files.
+- [Webhooks](/docs/next/user-guide/webhooks): notify external services about new builds.
+- [Toolkits](/docs/next/user-guide/toolkits/teardown): tear down packages and fetch a device UDID.
+- [Administration](/docs/next/user-guide/administrator/settings): settings, backups, users and monitoring.
 
-- 🌏 **Cross-platform hosting**: supports macOS, iOS, Android (apk/**aab**), Windows, Linux extensive platforms.
-- 📱 **iOS device in control**: automatically synchronizes iOS test device information and allows for one-click registration of new devices with Apple developers.
-- 🧑‍💻 **Full developer toolkit**: provides REST API, [iOS][zealot-ios-sdk], [Android][android-android-sdk] SDKs and [fastlane][fastlane-plugin-zealot] automation plugins for building.
-- 💥 **Analyze secrets within applications**: interpret metadata for iOS or Android applications or describe files.
-- 🚨 **Multiple notification built-in**: customizable data income WebHook to any notification service.
-- 🗄 **Multi-channel classification management**: freely divide application channel management into different scenarios and product forms.
-- 🎳 **Multiple Architectures** amd86/arm64 architectures deployment ready.
-- 🔑 **Third-party Auth**: Google, Gitlab, Github, LDAP, OIDC and Lark suppotted.
-- 🌑 **Dark mode**: Feel free to switch between day and night.
+## Documentation version
 
-## Demo
+This page describes 7.0. Older versions have different interfaces and capabilities; use the version selector at the top of the page to switch to the matching documentation.
 
-- URL：https://tryzealot.ews.im/
-- English account: `en_admin@zealot.com`
-- Chinese account: `cn_admin@zealot.com`
-- Password: `ze@l0t`
+## Community Edition and Pro
 
-> **Notification**: Demo service will RESET ALL DATA daily.
-
-## About the translation
-
-The translation powered by [DeepL](https://www.deepl.com/translator), [ChatGPT](https://chat.openai.com/) and [Github Copilot](https://github.com/features/copilot) which it inevitably have some defects, please provide feedback in time, thanks!
-
-[zealot-ios-sdk]: https://github.com/tryzealot/zealot-ios
-[android-android-sdk]: https://github.com/tryzealot/zealot-android
-[fastlane-plugin-zealot]: https://github.com/tryzealot/fastlane-plugin-zealot
-[mit-link]: https://github.com/tryzealot/zealot/blob/develop/LICENSE
+Community Edition uses one implicit `Default` organization. Every app and user belongs to that organization, and the Community Edition database has no organization records. Multiple organizations, the members page, organization roles and organization slug routing are Pro features and are labelled `Pro` throughout this guide.

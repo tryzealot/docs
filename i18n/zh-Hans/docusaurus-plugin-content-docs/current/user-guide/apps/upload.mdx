@@ -1,19 +1,50 @@
-# 上传应用包
+# 上传版本
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-支持任意二进制文件的上传，针对如下应用类型是支持解析应用的数据信息：
+构建已经产出，准备把它交到某个测试渠道时，用上传页面。每个版本都属于一个应用下的一个渠道，安装链接、二维码和通知都围绕这个版本展开。
 
-- 任意 iPhone、iPad、iPadOS、Apple Watch 等 iOS 的 ipa 文件
-- Android 应用是 apk 或 aab 文件
-- macOS 应用是放在应用程序（`/Application`）内使用 zip 打包后的文件
-- Windows 的应用程序是 exe 文件
+## 前提
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/app-upload-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/app-upload-dark.png'),
-  }}
-/>
+- 应用未归档。归档应用拒绝上传，先[恢复归档](/docs/next/user-guide/apps/archive)。
+- 目标渠道已经存在。网页上传从渠道页进入；API 上传用 `channel_key` 指定渠道。
+- 你的有效角色至少是 `developer`；`guest` 只能读。
+- 构建包已经生成。
+
+## 步骤
+
+1. 从侧边栏进入应用，在方案树中选择目标渠道。
+2. 点击 **上传** 打开发布表单。
+3. 选择 **应用文件**。解析器读取安装包并自动填好应用名称、bundle id/包名、设备类型、版本、打包类型、图标，以及 iOS 的描述文件 UDID。自动版本是渠道内递增的整数。
+4. 核对或补充 **产品版本**、**构建版本**、**打包类型**、**Git 分支名称**、**Git 最后提交 SHA** 和 **CI URL**。
+5. 在 **变更日志** 里写更新日志，支持 GitHub Flavored Markdown，详情页会按 GFM 渲染。
+6. 保存后进入版本详情页。
+
+## 可解析的包
+
+任意二进制文件都能上传。[支持解析的应用类型](/docs/next/user-guide/apps/supported-formats)列出了能自动填充元数据的格式，包括 HarmonyOS、Windows，以及单独的 dSYM / ProGuard 调试文件流程。
+
+## 字段
+
+| 字段 | 含义 |
+| --- | --- |
+| 应用文件 | 待上传的安装包；唯一真正必填的字段 |
+| 产品版本 | 对外发布的主版本号，解析器会尝试填充 |
+| 构建版本 | 内部构建号 |
+| 打包类型 | 打包类型，可从包中读取，也可手动修改 |
+| Git 分支名称 | 构建来源分支，详情页会链接到该分支的筛选列表 |
+| Git 最后提交 SHA | 构建对应的提交哈希，配置 Git 仓库地址后会链接到提交 |
+| CI URL | 构建任务地址，用于回溯上传来源 |
+| 变更日志 | 更新日志，按 GitHub Flavored Markdown 渲染 |
+
+:::note
+只有 **应用文件** 是真正必填。保存前可以在表单里修改解析器填出的值；自动版本号按渠道独立递增，不跨渠道共用。保存后没有编辑界面，API 也只能更新版本、打包类型和变更日志等字段，改不了包名和设备类型。
+:::
+
+:::tip
+崩溃日志要符号化时，到应用内的[调试文件](/docs/next/user-guide/debug-files/upload)上传 dSYM 或 ProGuard 文件；调试文件是按应用隔离的。要让团队知道新版本，配置 [网络钩子](/docs/next/user-guide/webhooks)。
+:::
+
+## 结果
+
+版本详情页出现新记录，应用控制台的时间线出现上传事件，测试者可以拿到安装链接。

@@ -1,12 +1,38 @@
-# Create an App
+# Create an app
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/apps-create-light.png'),
-    dark: useBaseUrl('/img/5.0.0/apps-create-dark.png'),
-  }}
-/>
+Create an app when you onboard a new project. The app is the container for schemes, channels, releases, debug files and webhooks. The form opens in a modal, so you stay on the current page.
+
+## Prerequisites
+
+- Your effective role is at least `developer`; `guest` is read-only, and a system admin or `admin`/`owner` can also create apps. See [Organizations and roles](/docs/next/user-guide/organizations) and the [permission matrix](/docs/next/user-guide/administrator/permissions).
+- In `Pro`, switch to the target organization first. Community Edition has one implicit `Default` organization and no organization switching.
+
+## Steps
+
+1. In global Apps, select **New app**.
+2. Fill in **App name**. It is required.
+3. Under **Preset schemes**, check the schemes you need. The choices are Beta, AdHoc and Production.
+4. Under **Preset channels**, check the platforms you need. The choices are iOS, Android, HarmonyOS, macOS, Windows and Linux. Each checked platform is created once inside every checked scheme.
+5. Save. The modal closes and the list updates automatically. You become the app's owner with `admin` permission.
+
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| App name | Display name of the app; required |
+| Preset schemes | Schemes created with the app; choices are Beta, AdHoc and Production |
+| Preset channels | Channels created with the app; choices are iOS, Android, HarmonyOS, macOS, Windows and Linux; each platform is created once in every checked scheme |
+
+## Configure later
+
+Schemes and channels do not have to be complete on day one. In [Schemes and channels](/docs/next/user-guide/apps/schemes-channels) you can set a scheme's retained builds (`0` keeps all builds) and new build callout, or adjust a channel's device type, download filename type, bundle id, Git URL, slug and password. The channel key is read-only on edit; API uploads use it to select the channel.
+
+:::note
+The edit modal contains only **App name**. An archived app cannot be edited; [unarchive it](/docs/next/user-guide/apps/archive) first. Ownership transfer is described in [Application collaborators](/docs/next/user-guide/collaborators).
+:::
+
+## Expected result
+
+The app appears under Apps, the sidebar switches to the app context, the scheme tree matches your checkbox choices, and the creator holds owner/admin permission.

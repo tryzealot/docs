@@ -1,12 +1,31 @@
-# Logging
+# Service logs
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/admin-logging-light.png'),
-    dark: useBaseUrl('/img/5.0.0/admin-logging-dark.png'),
-  }}
-/>
+Open Service logs to watch live output or find the cause of a failed upload or notification. The page shows the tail of each log file in its own tab and refreshes automatically.
+
+## Prerequisites
+
+- You must be a system administrator.
+- Log files live in the application's `log` directory and are readable.
+
+## Steps
+
+1. Select **Service logs** in the **Monitor** group of the sidebar.
+2. Tabs at the top correspond to readable, non-`.gz` files in `log`, sorted by modification time. The default file is `development.log` in development and `zealot.log` in other environments.
+3. The content area shows the last 500 lines of the selected file. Switch tabs to read another file.
+4. The footer select controls the refresh interval: 1, 2, 5 or 10 seconds, defaulting to 2. The time of the last refresh is shown next to it.
+5. When new output arrives, the view scrolls to the bottom only if you were already at the bottom. If you have scrolled up to read history, the position is kept.
+6. If a fetch fails, the page reports the error and keeps the previously loaded content.
+
+:::note
+Rotated `.gz` logs are not listed here. To read older records, open the archived log files on the server.
+:::
+
+:::tip
+Logs can contain request parameters or user data. Check them for sensitive information before sharing them with someone else.
+:::
+
+## Expected result
+
+You can watch service output while working, and pause scrolling, switch files or change the refresh rate at your own pace.

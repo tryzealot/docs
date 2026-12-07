@@ -1,12 +1,34 @@
 # 上传调试文件
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-upload-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-upload-dark.png'),
-  }}
-/>
+要让 iOS 崩溃日志符号化，需要上传 dSYM 压缩包；要让 Android 混淆堆栈还原，需要上传 ProGuard 映射文件压缩包。调试文件归属于应用，上传前先确定目标应用。
+
+## 前提
+
+- 你是登录用户，并且对该应用有管理权限。权限来源可以是组织角色或应用协作者，见[组织与角色](/docs/next/user-guide/organizations)和[权限说明](/docs/next/user-guide/administrator/permissions)。
+- 待上传文件是 `.zip`。dSYM 需要先在 Xcode 里打包成 zip，Android 的 ProGuard 映射文件同样要压缩后上传。
+- 归档后的应用是只读的，不能继续上传。
+
+## 步骤
+
+1. 打开目标应用，从侧边栏进入「调试文件」。要只上传某一平台的文件，直接点对应栏标题里的上传按钮；从平台卡片进入时，表单里的平台会被锁定，不用再选。
+2. 如果平台未锁定，选择 iOS 或 Android。选错平台会导致解析失败。
+3. 按平台填写字段：
+
+   | 字段 | iOS（dSYM） | Android（ProGuard） |
+   | --- | --- | --- |
+   | 应用文件 | 必填，`.zip` | 必填，`.zip` |
+   | 产品版本 | 不用填，dSYM 自带版本 | 必填 |
+   | 构建版本 | 不用填 | 必填 |
+
+4. 保存表单。校验和会从文件内容自动生成，并且在所有调试文件中必须唯一；重复上传同一个文件会被拒绝，表单里会显示一个禁用的校验和字段供核对。
+5. 保存后提交 `DebugFileTeardownJob` 后台解析任务，页面回到刚才那一栏：`#dsym` 或 `#proguard`。
+
+## 结果
+
+文件出现在对应平台的列表顶部，先显示“解析中”，完成后显示版本号和库或文件数量。解析失败时列表和详情会给出错误原因。详情里的字段含义见[查看调试文件详情](/docs/next/user-guide/debug-files/review)。
+
+:::tip
+dSYM 压缩包里已经带有版本和 UUID，所以 iOS 表单只有「调试文件」一个输入项；Android 的版本号来自你填的 发布版本 和 构建版本。
+:::

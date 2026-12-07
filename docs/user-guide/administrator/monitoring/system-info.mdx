@@ -1,12 +1,31 @@
-# System informations
+# System information
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## When this applies
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/admin-system-info-light.png'),
-    dark: useBaseUrl('/img/5.0.0/admin-system-info-dark.png'),
-  }}
-/>
+Open System information when you need to confirm the running version, check the deployment's disk space and directory permissions, or gather details for a bug report. The page only reads and displays the state of the instance.
+
+## Prerequisites
+
+You must be a system administrator.
+
+## Information cards
+
+| Card | Contents | Meaning |
+| --- | --- | --- |
+| Server info | Version, VCS ref, build date, OS, PostgreSQL version, Ruby version, CPU cores, memory used, disk used and time since launch | Overview of the running Zealot instance and its host; an available update is shown next to the version |
+| File permissions | `log`, `public/backup`, `public/uploads`, `tmp`, `/tmp` | Each path is checked for existence, write and read access; a warning icon marks a path that is not writable, with the reason on hover |
+| Volume mounted | Mount paths, used and total space | Disks detected on the system and their usage |
+| System environment | Environment variable names and values | Runtime configuration for the deployment; secret values are masked |
+| Ruby Gems | Names and versions | Dependencies loaded by the current process, useful when reproducing a problem |
+
+:::note
+If CPU, memory or disk detection fails, the corresponding field says the information could not be detected instead of showing an error page. A warning in the file permissions card means uploads or backups may fail; check the ownership and permissions of the container volumes.
+:::
+
+:::tip
+This page shows the state of the instance. For output from the running service, use [Service logs](/docs/next/user-guide/administrator/monitoring/logging). For scheduled and failed work, use [Background jobs](/docs/next/user-guide/administrator/monitoring/background-jobs). Configuration field names are covered in [Settings](/docs/next/user-guide/administrator/settings).
+:::
+
+## Expected result
+
+You can confirm the version, resources and directory permissions, and point a problem at the specific logs or jobs page.

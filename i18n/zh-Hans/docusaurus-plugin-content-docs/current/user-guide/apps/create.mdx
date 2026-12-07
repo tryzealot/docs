@@ -1,12 +1,38 @@
 # 创建应用
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 适用场景
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/apps-create-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/apps-create-dark.png'),
-  }}
-/>
+接入一个新项目时，先创建应用。应用是方案、渠道、版本、调试文件和网络钩子的容器；表单在弹窗中打开，不会离开当前页面。
+
+## 前提
+
+- 你的有效角色至少是 `developer`；`guest` 只能读，系统管理员和 `admin`/`owner` 也可以创建。权限规则见[组织与角色](/docs/next/user-guide/organizations)和[权限矩阵](/docs/next/user-guide/administrator/permissions)。
+- 在 `Pro` 中先切到目标组织；社区版只有一个隐式的 `Default` 组织，不需要也不存在组织切换。
+
+## 步骤
+
+1. 在全局导航的「应用」 中点击 **新建应用**。
+2. 填写 **应用名称**，必填。
+3. 在 **应用类型模板** 中勾选需要的方案。候选项是 Beta、AdHoc、Production。
+4. 在 **预设渠道** 中勾选需要的平台。候选项是 iOS、Android、HarmonyOS、macOS、Windows、Linux。每个选中的平台会在每个选中的方案下各创建一个渠道。
+5. 保存。弹窗关闭，列表自动更新；你成为该应用的 owner，并具备 `admin` 权限。
+
+## 字段
+
+| 字段 | 含义 |
+| --- | --- |
+| 应用名称 | 应用显示名称，必填 |
+| 应用类型模板 | 创建时一起生成的方案；候选项为 Beta、AdHoc、Production |
+| 预设渠道 | 创建时一起生成的渠道；候选项为 iOS、Android、HarmonyOS、macOS、Windows、Linux；每个平台在每个选中方案下创建一次 |
+
+## 后续配置
+
+方案和渠道不必一次建完。之后可以在[方案与渠道](/docs/next/user-guide/apps/schemes-channels)里设置方案的保留版本数（`0` 表示全部保留）和新版本提示，也可以调整渠道的设备类型、下载文件名规则、bundle id、Git 仓库地址、slug 和访问密码。channel key 在编辑时只读，API 上传用它指定渠道。
+
+:::note
+编辑应用时弹窗里只有 **应用名称**。已归档应用不能编辑；先[恢复归档](/docs/next/user-guide/apps/archive)。所有权转移见[应用协作者](/docs/next/user-guide/collaborators)。
+:::
+
+## 结果
+
+应用出现在 应用列表，侧边栏切换到该应用上下文，方案树按勾选结果生成，创建者作为 owner/admin 拥有管理权限。

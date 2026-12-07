@@ -31,12 +31,12 @@ lane :upload_app do
   )
 end
 
-# 构建 android 的 apk 文件并生成 progguard 包后上传 zealot 服务器
+# 构建 android 的 apk 文件并生成 ProGuard 包后上传 zealot 服务器
 lane :upload_debug_file do
   # 打包，比如 iOS 的 gym 或 Android 的 gradle
   gradle
 
-  # 自动化搜索 Android Proguard（混淆）并打包 Zip 文件
+  # 自动化搜索 Android ProGuard（混淆）并打包 Zip 文件
   debug_file
 
   # 上传应用到 Zealot
@@ -46,7 +46,7 @@ lane :upload_debug_file do
     channel_key: '...'
   )
 
-  # 上传 Android 的 Proguard
+  # 上传 Android 的 ProGuard
   zealot_debug_file(
     build_type: 'release',
     flavor: 'googleplay'

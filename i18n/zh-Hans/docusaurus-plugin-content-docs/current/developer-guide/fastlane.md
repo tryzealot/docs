@@ -22,4 +22,3 @@ $ fastlane add_plugin zealot
 - `zealot`: 上传 iOS 或 Android 应用
 - `zealot_debug_file`: 上传调试文件（iOS 是 dSYM，Android 是 Proguard）
 - `zealot_version_check`: 检查当前版本是否已存在
-- `zealot_sync_devices`: 同步 Apple 开发者账号的设备列表信息到 Zealot 用于关联 AdHoc 证书应用的设备名称

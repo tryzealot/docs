@@ -1,14 +1,30 @@
-# 应用列表
+# 调试文件
 
-按照归属的应用划分显示所有调试文件的数量和详情入口。
+## 适用场景
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+崩溃日志里的地址要换成可读的符号，需要对应的调试文件。7.0 把调试文件放在应用下面，入口在应用侧边栏的「调试文件」，地址是 `/apps/:app_id/debug_files`。旧的全局调试文件地址现在只做跳转，打开旧链接会进入对应应用。
 
-<ThemedImage
-  alt="应用列表"
-  sources={{
-    light: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-index-light.png'),
-    dark: useBaseUrl('/img/5.0.0/zh-Hans/debug-file-index-dark.png'),
-  }}
-/>
+## 两栏列表
+
+页面按平台分成两栏，各自独立分页：
+
+| 栏 | 锚点 | 内容 |
+| --- | --- | --- |
+| iOS | `#dsym` | dSYM 文件 |
+| Android | `#proguard` | ProGuard 映射文件 |
+
+每栏标题里有一个上传按钮，只有对该应用有管理权限的成员能看到。上传和删除结束后会回到刚才那一栏的锚点，不会跳到另一栏。旧的分平台列表地址也只跳转到这里的锚点。
+
+## 列表项
+
+每一行显示版本号（解析完成前显示文件编号）、上传时间、文件大小和解析结果：
+
+- **解析中**：后台任务还在解析，稍后刷新页面。
+- **解析失败**：显示错误原因，可以进详情页或重新解析。
+- **已解析**：iOS 显示库的数量，Android 显示映射文件的数量。
+
+点击整行进入详情，见[查看调试文件详情](/docs/next/user-guide/debug-files/review)。要上传新文件，见[上传调试文件](/docs/next/user-guide/debug-files/upload)。
+
+## 结果
+
+你能找到某个应用下的两类调试文件，知道 `#dsym` 和 `#proguard` 分别对应哪一栏，也能判断一个文件是否已经解析完成。

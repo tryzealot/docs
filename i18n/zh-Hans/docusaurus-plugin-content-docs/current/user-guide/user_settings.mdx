@@ -1,16 +1,21 @@
 # 用户设置
 
-## 概述
+## 适用场景
 
-用户可以自定义个人信息，包括昵称、邮箱、密码，还可以自定义网站个性化设置（包括语言、主题外观和时区信息）。
+修改自己的用户名、邮箱、密码、语言、时区或主题外观时，用头像菜单里的 **用户详情**，不需要管理员介入。
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+## 前提
 
-<ThemedImage
-  alt=""
-  sources={{
-    light: useBaseUrl('/img/5.3.0/zh-Hans/user-edit-light.png'),
-    dark: useBaseUrl('/img/5.3.0/zh-Hans/user-edit-dark.png'),
-  }}
-/>
+你已经登录。
+
+## 步骤
+
+1. 点击导航栏右上角的头像缩写，选择 **用户详情**。
+2. 在基本信息卡片里修改用户名、邮箱、语言和时区。带确认标记的邮箱变更会先发确认邮件。
+3. 在外观卡片里选择浅色、深色或跟随系统，并分别挑选浅色主题和深色主题。保存后立即生效。
+4. 在修改密码卡片里填写当前密码、新密码和确认密码。演示模式下这项操作会被禁用。
+5. 在 API Token 卡片里复制自己的 token，用于 REST API 和 SDK 接入。不要把它分享给他人。
+
+## 结果
+
+个人信息和外观保存在你的账号上，语言与主题只影响当前浏览器和设备；API Token 可以用于脚本调用。
