@@ -2,7 +2,7 @@
 
 :::danger
 
-All users must upgrade to `6.2.1` or later immediately. Previous versions contain high-severity GraphQL security issues affecting authentication and Pundit authorization, including unauthenticated query execution, sensitive `User` fields exposure, and missing resource authorization checks.
+All users must upgrade to `7.0.0` or later immediately. Versions from `5.3.0` through `6.2.2` contain high and medium severity issues: a Zip-Slip path traversal in app-binary parsing that can lead to remote code execution, missing or incorrect authorization checks in the collaborators, releases, scheme, and apps APIs, a download endpoint password bypass, and GraphQL authentication and Pundit authorization gaps. See the security entries under `7.0.0` below.
 
 :::
 
