@@ -39,29 +39,39 @@ Restart the service to apply the change:
 docker compose up -d
 ```
 
-## 3. Activation, Instance Binding, and Automatic Refresh
+## 3. Activation and Automatic Renewal
 
-- **Automatic activation**: On first boot with `ZEALOT_PRO_LICENSE`, Zealot verifies the signed License Token and binds it to your instance automatically.
-- **Single-instance binding**: Each Pro License Token binds to one active Zealot instance at a time. By default, the instance identity is derived deterministically from `SECRET_KEY_BASE`, so routine container upgrades and recreations keep the same identity.
-- **Offline lease & background refresh**: Once activated, Zealot caches a short-lived signed lease locally and refreshes it automatically in the background (default daily schedule). Brief network outages will not interrupt Pro features.
+- **Automatic activation**: On first boot, Zealot activates the License Token and binds it to this deployment.
+- **One deployment per token**: A License Token can be active on one Zealot deployment at a time.
+- **Automatic renewal**: After activation, Zealot renews the license in the background. Short network interruptions do not affect Pro features.
 
-## 4. Optional Environment Variables
+You do not need to configure anything else for normal use.
 
-Most deployments only need `ZEALOT_PRO_LICENSE`. You can optionally fine-tune Pro license behavior with:
+## 4. Subscription Expiry and Downgrade
 
-| Variable                    | Description                                                                                                                                                                                        | Default                                 |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `ZEALOT_PRO_LICENSE`        | Signed License Token from checkout or your purchase confirmation email.                                                                                                                         | Required for Pro                        |
-| `ZEALOT_PRO_INSTANCE_NAME`  | Human-readable name for this deployment (for example, `prod-ap-northeast`).                                                                                                                     | —                                       |
-| `ZEALOT_PRO_SUB_GRACE_DAYS` | Number of grace days after subscription expiration before Pro features fall back to Community behavior.                                                                                         | `14`                                    |
-| `ZEALOT_PRO_REFRESH_CRON`   | Cron expression for automatic background lease refresh.                                                                                                                                         | `0 3 * * *`                             |
+If the subscription expires, Pro features keep working for a 14-day grace period. After the grace period ends, Zealot falls back to Community behavior:
 
-## 5. Server Migration & Expiration
+- Only the default organization is shown. Other organizations are hidden, not deleted.
+- Pro-only actions, such as creating an organization, are unavailable.
+- Your apps, releases, users, and other data remain intact.
 
-### Migrating to a New Server
+## 5. Renewal
 
-If you migrate Zealot to a new server with a different `SECRET_KEY_BASE`, activation on the second instance will be rejected until the previous binding is cleared. Contact [support](/contact) from your purchase email to unbind the old deployment and receive a fresh License Token.
+Renew the subscription from the [License & Orders](/claim) page or the link in your purchase email. After the payment succeeds, Pro features return automatically; you do not need a new License Token or a new activation.
 
-### Subscription Expiration & Downgrade
+If Pro does not return within a day, restart the Zealot service. If it still does not return, contact [support](/contact) with your purchase email.
 
-If a Pro subscription expires, Zealot continues operating normally during the 14-day grace period. After the grace period ends, Pro-only features gracefully fall back to Community Plan behavior without deleting your existing apps, releases, or user data.
+## 6. Moving to a New Server
+
+A License Token is tied to one deployment. If you move Zealot to a new server or change the deployment identity, the new deployment is rejected until the old binding is cleared.
+
+Contact [support](/contact) from your purchase email to unbind the old deployment and receive a fresh License Token. The old deployment stops using Pro at its next license check.
+
+## 7. Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Pro stopped working after a payment failure | Check the subscription status on the [License & Orders](/claim) page. Pro resumes after the payment succeeds. |
+| Pro did not return after renewal | Restart the Zealot service. If it still does not return, contact support. |
+| Pro stopped working after moving servers | The License Token is still bound to the old deployment. Contact support to unbind it and get a new token. |
+| Two deployments share one token | Only one deployment can use a token at a time. Request a separate token for each deployment. |
