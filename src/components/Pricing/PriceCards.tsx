@@ -245,11 +245,11 @@ export function PriceCards(): JSX.Element {
       switch (data.name) {
         case "checkout.completed": {
           const transactionData = {
-            transactionId: data.data.transaction_id || "",
-            checkoutId: data.data.id,
-            customerEmail: data.data.customer?.email || "",
-            priceId: data.data.items?.[0]?.price_id || "",
-            amount: data.data.totals?.total,
+            transactionId: data.data?.transaction_id || "",
+            checkoutId: data.data?.id || "",
+            customerEmail: data.data?.customer?.email || "",
+            priceId: data.data?.items?.[0]?.price_id || "",
+            amount: data.data?.totals?.total,
           };
           sessionStorage.setItem(
             "paddleTransaction",
@@ -274,8 +274,8 @@ export function PriceCards(): JSX.Element {
     },
   };
 
-  const { paddle } = usePaddleClient(checkoutOptions);
-  const { prices, error: previewError } = usePaddlePrices(paddle, items);
+  const { paddle, unavailable } = usePaddleClient(checkoutOptions);
+  const { prices, error: previewError } = usePaddlePrices(paddle, items, unavailable);
 
   // Paddle's preview is country-localized, so it is the primary display path.
   // A failed preview is shown as unavailable rather than silently replaced by

@@ -11,7 +11,7 @@
     "test:pricing-source": "node scripts/check-pricing-source.mjs",
     "test:pricing-plans": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-pricing-plans.mjs",
     "test:paddle": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-paddle-integration.mjs",
-    "test:pricing": "node scripts/check-pricing-source.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-pricing-plans.mjs && node scripts/check-paddle-integration.mjs && node scripts/check-pricing-enterprise.mjs && node scripts/check-pro-landing.mjs",
+    "test:pricing": "node scripts/check-pricing-source.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-pricing-plans.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-paddle-integration.mjs && node scripts/check-pricing-enterprise.mjs && node scripts/check-pro-landing.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

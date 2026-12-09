@@ -4,6 +4,15 @@ import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import { parsePaddleEnvironment } from "./src/lib/paddle";
 
+// docusaurus2-dotenv injects .env into the client bundle during webpack, which
+// runs after this config is evaluated. Load it here too so build-time checks
+// see local values; real environment variables (CI) keep precedence.
+try {
+  process.loadEnvFile(".env");
+} catch {
+  // No .env file (CI / deploy previews): rely on the shell environment.
+}
+
 const isDev = process.env.NODE_ENV === "development";
 
 const isDeployPreview =

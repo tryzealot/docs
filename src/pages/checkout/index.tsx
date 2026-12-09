@@ -82,11 +82,11 @@ function CheckoutClient(): ReactNode {
       switch (data.name) {
         case "checkout.completed": {
           const transactionData = {
-            transactionId: data.data.transaction_id || "",
-            checkoutId: data.data.id,
-            customerEmail: data.data.customer?.email || "",
-            priceId: data.data.items?.[0]?.price_id || priceId,
-            amount: data.data.totals?.total,
+            transactionId: data.data?.transaction_id || "",
+            checkoutId: data.data?.id || "",
+            customerEmail: data.data?.customer?.email || "",
+            priceId: data.data?.items?.[0]?.price_id || priceId,
+            amount: data.data?.totals?.total,
           };
           sessionStorage.setItem(
             "paddleTransaction",

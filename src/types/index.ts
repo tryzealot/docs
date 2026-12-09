@@ -151,16 +151,12 @@ export interface PaddleEventData {
   totals?: {
     total: number;
   };
-  error?: {
-    code: string;
-    message: string;
-  };
 }
 
 export interface PaddleEvent {
   name: 'checkout.completed' | 'checkout.payment.failed' | 'checkout.error' | 'checkout.payment.error' | 'checkout.closed' | 'checkout.customer.updated' | string;
-  data: PaddleEventData;
-  /** Error events have no `data`; these fields are top-level on the event. */
+  /** Error events have no `data`; their fields are top-level on the event. */
+  data?: PaddleEventData;
   code?: string;
   detail?: string;
   type?: string;

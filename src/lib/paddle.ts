@@ -2,6 +2,10 @@
  * Pure helpers for Paddle requests. They intentionally avoid Docusaurus and
  * React imports so the pricing guard can exercise them with plain Node.
  */
+import type {
+  PaddleEvent,
+  PaddlePricePreviewResponse,
+} from "@site/src/types";
 
 export interface PricePreviewItem {
   priceId: string;
@@ -29,7 +33,9 @@ export function buildPricePreviewRequest(
 }
 
 /** Read formatted display amounts exactly as Paddle returned them. */
-export function extractPriceAmounts(response: any): Record<string, string> {
+export function extractPriceAmounts(
+  response: PaddlePricePreviewResponse,
+): Record<string, string> {
   const lineItems = response?.data?.details?.lineItems;
   if (!Array.isArray(lineItems)) {
     throw new Error("Invalid PricePreview response");
@@ -63,7 +69,7 @@ export function parsePaddleEnvironment(
  * page show its generic, safe copy.
  */
 export function checkoutFailure(
-  event: any,
+  event: PaddleEvent,
   fallbackPriceId?: string,
 ): { errorCode: string; errorMessage?: string; priceId?: string } {
   const priceId = event?.data?.items?.[0]?.price_id || fallbackPriceId;
