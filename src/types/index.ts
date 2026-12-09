@@ -151,15 +151,16 @@ export interface PaddleEventData {
   totals?: {
     total: number;
   };
-  error?: {
-    code: string;
-    message: string;
-  };
 }
 
 export interface PaddleEvent {
-  name: 'checkout.completed' | 'checkout.payment.failed' | 'checkout.closed' | 'checkout.customer.updated' | string;
-  data: PaddleEventData;
+  name: 'checkout.completed' | 'checkout.payment.failed' | 'checkout.error' | 'checkout.payment.error' | 'checkout.closed' | 'checkout.customer.updated' | string;
+  /** Error events have no `data`; their fields are top-level on the event. */
+  data?: PaddleEventData;
+  code?: string;
+  detail?: string;
+  type?: string;
+  documentation_url?: string;
 }
 
 export interface PaddleCheckoutItem {
@@ -180,6 +181,7 @@ export interface PaddleCheckoutOpenOptions {
   customData?: {
     customerEmail?: string;
     priceId: string;
+    userId?: string;
   };
   settings?: Partial<PaddleCheckoutSettings>;
 }
@@ -193,7 +195,10 @@ export interface PaddleInstance {
     show: () => void;
     hide?: () => void;
   };
-  PricePreview: (request: { items: PaddleCheckoutItem[]; country: string }) => Promise<PaddlePricePreviewResponse>;
+  PricePreview: (request: {
+    items: PaddleCheckoutItem[];
+    address?: { countryCode: string; postalCode?: string };
+  }) => Promise<PaddlePricePreviewResponse>;
 }
 
 export interface PaddlePricePreviewItem {

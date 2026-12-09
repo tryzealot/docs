@@ -8,6 +8,7 @@ import {
   usePaddlePrices,
 } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
+import { checkoutFailure } from "@site/src/lib/paddle";
 import { formatPlanAmount } from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
 import {
@@ -244,11 +245,11 @@ export function PriceCards(): JSX.Element {
       switch (data.name) {
         case "checkout.completed": {
           const transactionData = {
-            transactionId: data.data.transaction_id || "",
-            checkoutId: data.data.id,
-            customerEmail: data.data.customer?.email || "",
-            priceId: data.data.items?.[0]?.price_id || "",
-            amount: data.data.totals?.total,
+            transactionId: data.data?.transaction_id || "",
+            checkoutId: data.data?.id || "",
+            customerEmail: data.data?.customer?.email || "",
+            priceId: data.data?.items?.[0]?.price_id || "",
+            amount: data.data?.totals?.total,
           };
           sessionStorage.setItem(
             "paddleTransaction",
@@ -257,13 +258,13 @@ export function PriceCards(): JSX.Element {
           history.push(`${basePath}/checkout/success`);
           break;
         }
-        case "checkout.payment.failed": {
-          const errorData = {
-            errorCode: data.data?.error?.code || "unknown",
-            errorMessage: data.data?.error?.message || "Payment failed",
-            priceId: data.data?.items?.[0]?.price_id,
-          };
-          sessionStorage.setItem("paddleError", JSON.stringify(errorData));
+        case "checkout.payment.failed":
+        case "checkout.error":
+        case "checkout.payment.error": {
+          sessionStorage.setItem(
+            "paddleError",
+            JSON.stringify(checkoutFailure(data, priceId)),
+          );
           history.push(`${basePath}/checkout/failed`);
           break;
         }
@@ -273,25 +274,24 @@ export function PriceCards(): JSX.Element {
     },
   };
 
-  const { paddle } = usePaddleClient(checkoutOptions);
-  const { prices, loading: previewLoading } = usePaddlePrices(paddle, items);
+  const { paddle, unavailable } = usePaddleClient(checkoutOptions);
+  const { prices, error: previewError } = usePaddlePrices(paddle, items, unavailable);
 
   // Paddle's preview is country-localized, so it is the primary display path.
-  // The gateway amount only appears once the preview has settled without a
-  // result, which covers a failed preview and an unconfigured Paddle token.
+  // A failed preview is shown as unavailable rather than silently replaced by
+  // the unlocalized gateway amount.
   const previewPrice = priceId ? prices[priceId] : undefined;
-  const previewSettled = Boolean(previewPrice) || !previewLoading;
   const displayPrice = previewPrice
-    ? previewPrice.replace(/\.00$/, "")
+    ? previewPrice
     : plan
       ? formatPlanAmount(plan, i18n.currentLocale)
       : null;
 
   const proPrice: CardPrice = plansLoading
     ? { state: "loading" }
-    : plansFailed || !plan || !priceId
+    : plansFailed || !plan || !priceId || previewError
       ? { state: "unavailable" }
-      : previewSettled
+      : previewPrice
         ? { state: "amount", text: displayPrice }
         : { state: "loading" };
 

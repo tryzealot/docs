@@ -13,6 +13,12 @@ const I18N_DIR = join(process.cwd(), "i18n");
 const SOURCE_FILE = /\.(tsx?|jsx?)$/;
 const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
 const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
+const FORBIDDEN_PATTERNS = [
+  { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
+  { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
+  { pattern: /\bdata\.data\?\.error\b/, message: "reads a nonexistent error object from checkout.payment.failed" },
+  { pattern: /as\s+"sandbox"\s*\|\s*"production"/, message: "casts PADDLE_ENV instead of validating it" },
+];
 
 function walk(dir, matches) {
   const files = [];
@@ -45,6 +51,12 @@ for (const file of files) {
     }
     if (PRICE_AMOUNT.test(line)) {
       problems.push(`${where} hardcodes a price amount; read it from /pricing.`);
+    }
+    if (line.includes('.replace(/\\.00$/')) {
+      problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
+    }
+    for (const { pattern, message } of FORBIDDEN_PATTERNS) {
+      if (pattern.test(line)) problems.push(`${where} ${message}.`);
     }
   });
 }

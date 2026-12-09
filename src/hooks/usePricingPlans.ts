@@ -5,6 +5,8 @@ import { findFeaturedPlan } from "@site/src/lib/pricing";
 import type { GatewayPlan } from "@site/src/types";
 
 export interface PricingPlansState {
+  /** All active plans in this environment's catalog. */
+  plans: GatewayPlan[];
   /** The featured plan, once the gateway responded with one. */
   plan: GatewayPlan | undefined;
   loading: boolean;
@@ -20,6 +22,7 @@ export interface PricingPlansState {
  * stale hardcoded amount, because a wrong price is worse than a blank one.
  */
 export function usePricingPlans(): PricingPlansState {
+  const [plans, setPlans] = useState<GatewayPlan[]>([]);
   const [plan, setPlan] = useState<GatewayPlan | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -38,11 +41,14 @@ export function usePricingPlans(): PricingPlansState {
         const response = await client.pricing();
         if (cancelled) return;
 
-        const featured = findFeaturedPlan(response.plans ?? []);
+        const activePlans = response.plans ?? [];
+        setPlans(activePlans);
+        const featured = findFeaturedPlan(activePlans);
         if (!featured) {
           console.error(
             "Gateway pricing response has no featured plan; the pricing page will show no price.",
           );
+          setPlans([]);
           setPlan(undefined);
           setFailed(true);
           return;
@@ -52,6 +58,7 @@ export function usePricingPlans(): PricingPlansState {
       } catch (error) {
         if (cancelled) return;
         console.error("Failed to load gateway pricing:", error);
+        setPlans([]);
         setPlan(undefined);
         setFailed(true);
       } finally {
@@ -66,5 +73,5 @@ export function usePricingPlans(): PricingPlansState {
     };
   }, [attempt]);
 
-  return { plan, loading, failed, retry };
+  return { plans, plan, loading, failed, retry };
 }
