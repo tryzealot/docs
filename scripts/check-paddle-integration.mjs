@@ -2,6 +2,7 @@
 // Imports are type-stripped by Node; the helpers have no runtime dependencies.
 import {
   buildPricePreviewRequest,
+  checkoutFailure,
   checkoutIdentity,
   extractPriceAmounts,
   parsePaddleEnvironment,
@@ -73,6 +74,45 @@ expect(identity.userId === "user-123", "customData.userId is populated from the 
 expect(
   checkoutIdentity(new URLSearchParams()).email === undefined,
   "checkout identity is omitted when the link has none",
+);
+
+const errorEvent = checkoutFailure(
+  {
+    name: "checkout.error",
+    code: "no_payment_methods_available",
+    detail: "No payment methods available",
+  },
+  "price-for-pro_yearly",
+);
+expect(
+  errorEvent.errorCode === "no_payment_methods_available" &&
+    errorEvent.errorMessage === "No payment methods available" &&
+    errorEvent.priceId === "price-for-pro_yearly",
+  "checkout.error reads top-level code and detail and keeps the fallback price",
+);
+
+const paymentError = checkoutFailure({
+  name: "checkout.payment.error",
+  code: "card_declined",
+  detail: "Card declined",
+});
+expect(
+  paymentError.errorCode === "card_declined" && paymentError.errorMessage === "Card declined",
+  "checkout.payment.error is handled with the same top-level shape",
+);
+
+const failedPayment = checkoutFailure(
+  {
+    name: "checkout.payment.failed",
+    data: { items: [{ price_id: "price-from-event" }], status: "canceled" },
+  },
+  "price-for-pro_yearly",
+);
+expect(
+  failedPayment.errorCode === "payment_failed" &&
+    failedPayment.errorMessage === undefined &&
+    failedPayment.priceId === "price-from-event",
+  "checkout.payment.failed never reads a nonexistent data.error object",
 );
 
 if (problems.length) {

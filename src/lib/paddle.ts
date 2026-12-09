@@ -54,6 +54,34 @@ export function parsePaddleEnvironment(
   throw new Error("PADDLE_ENV must be sandbox or production");
 }
 
+/**
+ * Normalize Paddle's three checkout failure event shapes.
+ *
+ * `checkout.error` and `checkout.payment.error` have no `data`: their fields
+ * are top-level. `checkout.payment.failed` has transaction `data` but no error
+ * object, so we deliberately leave the message undefined and let the failed
+ * page show its generic, safe copy.
+ */
+export function checkoutFailure(
+  event: any,
+  fallbackPriceId?: string,
+): { errorCode: string; errorMessage?: string; priceId?: string } {
+  const priceId = event?.data?.items?.[0]?.price_id || fallbackPriceId;
+  switch (event?.name) {
+    case "checkout.error":
+    case "checkout.payment.error":
+      return {
+        errorCode: event.code || "unknown",
+        errorMessage: event.detail,
+        priceId,
+      };
+    case "checkout.payment.failed":
+      return { errorCode: "payment_failed", priceId };
+    default:
+      return { errorCode: "unknown", priceId };
+  }
+}
+
 /** Optional checkout identity passed by a pre-filled checkout link. */
 export function checkoutIdentity(params: URLSearchParams): {
   email?: string;

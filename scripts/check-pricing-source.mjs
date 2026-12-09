@@ -16,6 +16,7 @@ const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
 const FORBIDDEN_PATTERNS = [
   { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
   { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
+  { pattern: /\bdata\.data\?\.error\b/, message: "reads a nonexistent error object from checkout.payment.failed" },
   { pattern: /as\s+"sandbox"\s*\|\s*"production"/, message: "casts PADDLE_ENV instead of validating it" },
 ];
 

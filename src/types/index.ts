@@ -158,8 +158,13 @@ export interface PaddleEventData {
 }
 
 export interface PaddleEvent {
-  name: 'checkout.completed' | 'checkout.payment.failed' | 'checkout.closed' | 'checkout.customer.updated' | string;
+  name: 'checkout.completed' | 'checkout.payment.failed' | 'checkout.error' | 'checkout.payment.error' | 'checkout.closed' | 'checkout.customer.updated' | string;
   data: PaddleEventData;
+  /** Error events have no `data`; these fields are top-level on the event. */
+  code?: string;
+  detail?: string;
+  type?: string;
+  documentation_url?: string;
 }
 
 export interface PaddleCheckoutItem {

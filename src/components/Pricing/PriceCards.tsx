@@ -8,6 +8,7 @@ import {
   usePaddlePrices,
 } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
+import { checkoutFailure } from "@site/src/lib/paddle";
 import { formatPlanAmount } from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
 import {
@@ -257,13 +258,13 @@ export function PriceCards(): JSX.Element {
           history.push(`${basePath}/checkout/success`);
           break;
         }
-        case "checkout.payment.failed": {
-          const errorData = {
-            errorCode: data.data?.error?.code || "unknown",
-            errorMessage: data.data?.error?.message || "Payment failed",
-            priceId: data.data?.items?.[0]?.price_id,
-          };
-          sessionStorage.setItem("paddleError", JSON.stringify(errorData));
+        case "checkout.payment.failed":
+        case "checkout.error":
+        case "checkout.payment.error": {
+          sessionStorage.setItem(
+            "paddleError",
+            JSON.stringify(checkoutFailure(data, priceId)),
+          );
           history.push(`${basePath}/checkout/failed`);
           break;
         }

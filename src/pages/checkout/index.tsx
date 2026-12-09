@@ -8,7 +8,7 @@ import { useHistory } from "@docusaurus/router";
 import Translate, { translate } from "@docusaurus/Translate";
 import { usePaddleClient } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
-import { checkoutIdentity } from "@site/src/lib/paddle";
+import { checkoutFailure, checkoutIdentity } from "@site/src/lib/paddle";
 import { isCatalogPriceId } from "@site/src/lib/pricing";
 import {
   OutlineButton,
@@ -96,13 +96,13 @@ function CheckoutClient(): ReactNode {
           break;
         }
 
-        case "checkout.payment.failed": {
-          const errorData = {
-            errorCode: data.data?.error?.code || "unknown",
-            errorMessage: data.data?.error?.message || "Payment failed",
-            priceId: data.data?.items?.[0]?.price_id || priceId,
-          };
-          sessionStorage.setItem("paddleError", JSON.stringify(errorData));
+        case "checkout.payment.failed":
+        case "checkout.error":
+        case "checkout.payment.error": {
+          sessionStorage.setItem(
+            "paddleError",
+            JSON.stringify(checkoutFailure(data, priceId)),
+          );
           history.push(`${basePath}/checkout/failed`);
           break;
         }
