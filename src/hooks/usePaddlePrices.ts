@@ -3,7 +3,7 @@ import { initializePaddle } from "@paddle/paddle-js";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import {
   buildPricePreviewRequest,
-  extractPriceAmounts,
+  extractPricePreview,
   parsePaddleEnvironment,
 } from "@site/src/lib/paddle";
 import type {
@@ -15,6 +15,8 @@ import type {
 
 export interface PaddlePricesState {
   prices: Record<string, string>;
+  /** Localized transaction currency, shown so ¥ cannot be confused across CNY/JPY. */
+  currencyCode: string | null;
   loading: boolean;
   /** Set when Paddle cannot produce a localized price; never fall back silently. */
   error: string | null;
@@ -78,6 +80,7 @@ export function usePaddlePrices(
   unavailable = false,
 ): PaddlePricesState {
   const [prices, setPrices] = useState<Record<string, string>>({});
+  const [currencyCode, setCurrencyCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -86,6 +89,7 @@ export function usePaddlePrices(
       // Fail closed: an unconfigured client must not silently show the
       // unlocalized gateway amount as if it were a Paddle-localized price.
       setPrices({});
+      setCurrencyCode(null);
       setError("Localized pricing is unavailable");
       setLoading(false);
       return;
@@ -102,12 +106,17 @@ export function usePaddlePrices(
     paddle
       .PricePreview(buildPricePreviewRequest(items))
       .then((response) => {
-        setPrices(extractPriceAmounts(response as PaddlePricePreviewResponse));
+        const preview = extractPricePreview(
+          response as PaddlePricePreviewResponse,
+        );
+        setPrices(preview.amounts);
+        setCurrencyCode(preview.currencyCode ?? null);
         setLoading(false);
       })
       .catch((cause: unknown) => {
         console.error("Paddle PricePreview error:", cause);
         setPrices({});
+        setCurrencyCode(null);
         setError(
           cause instanceof Error
             ? cause.message
@@ -117,5 +126,5 @@ export function usePaddlePrices(
       });
   }, [paddle, items, unavailable]);
 
-  return { prices, loading, error };
+  return { prices, currencyCode, loading, error };
 }

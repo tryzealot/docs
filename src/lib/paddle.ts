@@ -32,24 +32,39 @@ export function buildPricePreviewRequest(
   };
 }
 
+export interface PricePreviewResult {
+  amounts: Record<string, string>;
+  /** Localized transaction currency from Paddle, when present. */
+  currencyCode?: string;
+}
+
 /** Read formatted display amounts exactly as Paddle returned them. */
-export function extractPriceAmounts(
+export function extractPricePreview(
   response: PaddlePricePreviewResponse,
-): Record<string, string> {
-  const lineItems = response?.data?.details?.lineItems;
+): PricePreviewResult {
+  const data = response?.data;
+  const lineItems = data?.details?.lineItems;
   if (!Array.isArray(lineItems)) {
     throw new Error("Invalid PricePreview response");
   }
 
-  return lineItems.reduce<Record<string, string>>((amounts, item) => {
+  const amounts = lineItems.reduce<Record<string, string>>((prices, item) => {
     const priceId = item?.price?.id;
     const total = item?.formattedTotals?.total;
     if (!priceId || typeof total !== "string") {
       throw new Error("Invalid PricePreview line item");
     }
-    amounts[priceId] = total;
-    return amounts;
+    prices[priceId] = total;
+    return prices;
   }, {});
+
+  const rawCurrency = data?.currencyCode;
+  const currencyCode =
+    typeof rawCurrency === "string" && /^[A-Z]{3}$/.test(rawCurrency)
+      ? rawCurrency
+      : undefined;
+
+  return { amounts, currencyCode };
 }
 
 /** Validate the build-time Paddle environment instead of trusting a cast. */
