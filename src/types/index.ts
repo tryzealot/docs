@@ -208,6 +208,8 @@ export interface PaddlePricePreviewItem {
 
 export interface PaddlePricePreviewResponse {
   data: {
+    /** Transaction currency after Paddle localization, e.g. "JPY" or "CNY". */
+    currencyCode?: string;
     details: {
       lineItems: PaddlePricePreviewItem[];
     };

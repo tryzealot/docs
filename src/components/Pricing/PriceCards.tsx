@@ -38,7 +38,7 @@ type CardPrice =
   | { state: "static"; text: string | undefined }
   | { state: "loading" }
   | { state: "unavailable" }
-  | { state: "amount"; text: string | null };
+  | { state: "amount"; text: string | null; currency?: string | null };
 
 interface PriceCardProps {
   tier: PricingTierItem;
@@ -125,6 +125,11 @@ function PriceCard({
               <span className="text-4xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
                 {price.text ?? tier.price}
               </span>
+              {price.state === "amount" && price.currency && (
+                <span className="text-xs font-semibold tracking-wider text-[var(--zealot-text-muted)]">
+                  {price.currency}
+                </span>
+              )}
               {tier.frequency && (
                 <span className="text-sm text-[var(--zealot-text-muted)]">
                   / {tier.frequency}
@@ -275,7 +280,11 @@ export function PriceCards(): JSX.Element {
   };
 
   const { paddle, unavailable } = usePaddleClient(checkoutOptions);
-  const { prices, error: previewError } = usePaddlePrices(paddle, items, unavailable);
+  const { prices, currencyCode, error: previewError } = usePaddlePrices(
+    paddle,
+    items,
+    unavailable,
+  );
 
   // Paddle's preview is country-localized, so it is the primary display path.
   // A failed preview is shown as unavailable rather than silently replaced by
@@ -292,7 +301,7 @@ export function PriceCards(): JSX.Element {
     : plansFailed || !plan || !priceId || previewError
       ? { state: "unavailable" }
       : previewPrice
-        ? { state: "amount", text: displayPrice }
+        ? { state: "amount", text: displayPrice, currency: currencyCode }
         : { state: "loading" };
 
   const handleCheckout = useCallback(

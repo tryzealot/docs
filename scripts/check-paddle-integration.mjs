@@ -4,7 +4,7 @@ import {
   buildPricePreviewRequest,
   checkoutFailure,
   checkoutIdentity,
-  extractPriceAmounts,
+  extractPricePreview,
   parsePaddleEnvironment,
 } from "../src/lib/paddle.ts";
 import { isCatalogPriceId } from "../src/lib/pricing.ts";
@@ -43,6 +43,7 @@ throws(() => parsePaddleEnvironment("staging"), "unknown PADDLE_ENV must fail");
 
 const preview = {
   data: {
+    currencyCode: "EUR",
     details: {
       lineItems: [
         {
@@ -54,10 +55,19 @@ const preview = {
   },
 };
 expect(
-  extractPriceAmounts(preview)["price-for-pro_yearly"] === "€399.00",
+  extractPricePreview(preview).amounts["price-for-pro_yearly"] === "€399.00",
   "formatted totals are returned verbatim, including trailing decimals",
 );
-throws(() => extractPriceAmounts({}), "a malformed preview is an error, not an empty price map");
+expect(
+  extractPricePreview(preview).currencyCode === "EUR",
+  "the localized currency code is exposed alongside the formatted totals",
+);
+expect(
+  extractPricePreview({ data: { details: { lineItems: [] } } }).currencyCode ===
+    undefined,
+  "a preview without a currency code omits the label instead of guessing",
+);
+throws(() => extractPricePreview({}), "a malformed preview is an error, not an empty price map");
 
 const catalog = [
   { code: "pro_yearly", paddlePriceId: "price-for-pro_yearly", amount: 39900, currency: "USD", billingCycle: "yearly" },
