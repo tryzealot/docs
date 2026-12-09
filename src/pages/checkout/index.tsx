@@ -7,6 +7,9 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { useHistory } from "@docusaurus/router";
 import Translate, { translate } from "@docusaurus/Translate";
 import { usePaddleClient } from "@site/src/hooks/usePaddlePrices";
+import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
+import { checkoutIdentity } from "@site/src/lib/paddle";
+import { isCatalogPriceId } from "@site/src/lib/pricing";
 import {
   OutlineButton,
   PrimaryButton,
@@ -48,6 +51,10 @@ function CheckoutClient(): ReactNode {
 
   const priceId = urlParams?.get("id")?.trim() || "";
   const discountCode = urlParams?.get("code")?.trim() || "";
+  const identity = useMemo(
+    () => (urlParams ? checkoutIdentity(urlParams) : {}),
+    [urlParams],
+  );
   const quantity = Math.max(
     1,
     parseInt(urlParams?.get("quantity") || "1", 10) || 1,
@@ -111,9 +118,16 @@ function CheckoutClient(): ReactNode {
   };
 
   const { paddle } = usePaddleClient(checkoutOptions);
+  const {
+    plans,
+    loading: catalogLoading,
+    failed: catalogFailed,
+  } = usePricingPlans();
+  const catalogReady = !catalogLoading && !catalogFailed;
+  const validPriceId = catalogReady && isCatalogPriceId(plans, priceId);
 
   const openCheckout = useCallback(() => {
-    if (!paddle?.Initialized || !priceId) {
+    if (!paddle?.Initialized || !validPriceId) {
       return;
     }
 
@@ -121,7 +135,11 @@ function CheckoutClient(): ReactNode {
     const options: PaddleCheckoutOpenOptions = {
       discountCode: discountCode || undefined,
       items: [{ priceId, quantity }],
-      customData: { priceId },
+      ...(identity.email && { customer: { email: identity.email } }),
+      customData: {
+        priceId,
+        ...(identity.userId && { userId: identity.userId }),
+      },
       settings: {
         variant: "multi-page",
         displayMode: "overlay",
@@ -136,22 +154,24 @@ function CheckoutClient(): ReactNode {
     paddle.Checkout.open(options);
   }, [
     paddle,
+    validPriceId,
     priceId,
     discountCode,
     quantity,
+    identity,
     i18n.currentLocale,
     successUrl,
   ]);
 
   useEffect(() => {
-    if (!paddle?.Initialized || !priceId || checkoutOpenedRef.current) {
+    if (!paddle?.Initialized || !validPriceId || checkoutOpenedRef.current) {
       return;
     }
     checkoutOpenedRef.current = true;
     openCheckout();
-  }, [paddle, priceId, openCheckout]);
+  }, [paddle, validPriceId, openCheckout]);
 
-  if (!priceId) {
+  if (!priceId || (catalogReady && !validPriceId)) {
     return (
       <main className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16">
         <div className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-8 text-center space-y-4">
@@ -164,10 +184,17 @@ function CheckoutClient(): ReactNode {
             </Translate>
           </h1>
           <p className="m-0 text-sm leading-relaxed text-[var(--zealot-text-muted)]">
-            <Translate id="checkout.error.invalidCheckoutDesc">
-              No plan was specified for this checkout session. Please choose a
-              plan on the pricing page.
-            </Translate>
+            {priceId ? (
+              <Translate id="checkout.error.unknownPlan">
+                This plan is not available in this store. Please choose a plan
+                on the pricing page.
+              </Translate>
+            ) : (
+              <Translate id="checkout.error.invalidCheckoutDesc">
+                No plan was specified for this checkout session. Please choose a
+                plan on the pricing page.
+              </Translate>
+            )}
           </p>
           <div className="pt-2">
             <Link

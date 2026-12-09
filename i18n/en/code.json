@@ -490,5 +490,14 @@
   },
   "contact.error.failed": {
     "message": "We could not send your inquiry. Please try again."
+  },
+  "checkout.error.unknownPlan": {
+    "message": "This plan is not available in this store. Please choose a plan on the pricing page."
+  },
+  "checkout.success.loadingTitle": {
+    "message": "Confirming your payment..."
+  },
+  "checkout.success.emailOnly": {
+    "message": "Your payment succeeded. Your License Token and delivery link have been emailed to you and are ready to use."
   }
 }

@@ -274,24 +274,23 @@ export function PriceCards(): JSX.Element {
   };
 
   const { paddle } = usePaddleClient(checkoutOptions);
-  const { prices, loading: previewLoading } = usePaddlePrices(paddle, items);
+  const { prices, error: previewError } = usePaddlePrices(paddle, items);
 
   // Paddle's preview is country-localized, so it is the primary display path.
-  // The gateway amount only appears once the preview has settled without a
-  // result, which covers a failed preview and an unconfigured Paddle token.
+  // A failed preview is shown as unavailable rather than silently replaced by
+  // the unlocalized gateway amount.
   const previewPrice = priceId ? prices[priceId] : undefined;
-  const previewSettled = Boolean(previewPrice) || !previewLoading;
   const displayPrice = previewPrice
-    ? previewPrice.replace(/\.00$/, "")
+    ? previewPrice
     : plan
       ? formatPlanAmount(plan, i18n.currentLocale)
       : null;
 
   const proPrice: CardPrice = plansLoading
     ? { state: "loading" }
-    : plansFailed || !plan || !priceId
+    : plansFailed || !plan || !priceId || previewError
       ? { state: "unavailable" }
-      : previewSettled
+      : previewPrice
         ? { state: "amount", text: displayPrice }
         : { state: "loading" };
 

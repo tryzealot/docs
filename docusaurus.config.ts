@@ -2,6 +2,7 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import { parsePaddleEnvironment } from "./src/lib/paddle";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -44,6 +45,9 @@ const config: Config = {
   // never enters this bundle; it lives only in the gateway Worker.
   customFields: {
     turnstileSiteKey: process.env.TURNSTILE_SITE_KEY ?? "",
+    // Validated at config time so a build with a missing or wrong environment
+    // fails before it can ship a checkout wired to the wrong Paddle account.
+    paddleEnvironment: parsePaddleEnvironment(process.env.PADDLE_ENV),
   },
   onBrokenLinks: "throw",
   favicon: "img/zealot.png",

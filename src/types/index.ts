@@ -180,6 +180,7 @@ export interface PaddleCheckoutOpenOptions {
   customData?: {
     customerEmail?: string;
     priceId: string;
+    userId?: string;
   };
   settings?: Partial<PaddleCheckoutSettings>;
 }
@@ -193,7 +194,10 @@ export interface PaddleInstance {
     show: () => void;
     hide?: () => void;
   };
-  PricePreview: (request: { items: PaddleCheckoutItem[]; country: string }) => Promise<PaddlePricePreviewResponse>;
+  PricePreview: (request: {
+    items: PaddleCheckoutItem[];
+    address?: { countryCode: string; postalCode?: string };
+  }) => Promise<PaddlePricePreviewResponse>;
 }
 
 export interface PaddlePricePreviewItem {

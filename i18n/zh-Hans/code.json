@@ -950,7 +950,7 @@
     "message": "正在查找你的 License Token？"
   },
   "checkout.success.noSession.desc": {
-    "message": "此确认页仅在同浏览器会话完成支付后立即可见。如果你已完成购买，请打开购买确认邮件中的专属链接查看 License Token 与订单记录。"
+    "message": "交付链接只通过邮件发送。如果你已完成购买，请打开购买确认邮件中的专属链接查看 License Token 与订单记录。"
   },
   "checkout.success.noSession.manageLicense": {
     "message": "查看 License 与订单"
@@ -1089,5 +1089,14 @@
   },
   "pro.benchmark.tested": {
     "message": "测试时间 2026-12-01 02:41 UTC。"
+  },
+  "checkout.error.unknownPlan": {
+    "message": "该套餐在当前商店不可用，请从定价页面选择套餐。"
+  },
+  "checkout.success.loadingTitle": {
+    "message": "正在确认付款..."
+  },
+  "checkout.success.emailOnly": {
+    "message": "付款已成功。License Token 和交付链接已经发送到你的邮箱，可以直接使用。"
   }
 }

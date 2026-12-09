@@ -36,6 +36,14 @@ export function findFeaturedPlan(plans: GatewayPlan[]): GatewayPlan | undefined 
   return plans.find((plan) => plan.code === FEATURED_PLAN_CODE);
 }
 
+/** Whether a price ID belongs to this environment's gateway catalog. */
+export function isCatalogPriceId(
+  plans: GatewayPlan[],
+  priceId: string | undefined | null,
+): boolean {
+  return Boolean(priceId && plans.some((plan) => plan.paddlePriceId === priceId));
+}
+
 /**
  * Format a gateway amount for display. This is the fallback when Paddle's
  * `PricePreview` has not resolved, and it is deliberately unlocalized for
