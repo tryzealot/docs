@@ -122,14 +122,14 @@ function PriceCard({
 
           {(price.state === "amount" || price.state === "static") && (
             <>
-              <span className="text-4xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
-                {price.text ?? tier.price}
-              </span>
               {price.state === "amount" && price.currency && (
-                <span className="text-xs font-semibold tracking-wider text-[var(--zealot-text-muted)]">
+                <span className="text-sm font-semibold tracking-wider text-[var(--zealot-text-muted)]">
                   {price.currency}
                 </span>
               )}
+              <span className="text-4xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
+                {price.text ?? tier.price}
+              </span>
               {tier.frequency && (
                 <span className="text-sm text-[var(--zealot-text-muted)]">
                   / {tier.frequency}
