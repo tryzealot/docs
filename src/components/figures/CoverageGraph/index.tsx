@@ -1,6 +1,7 @@
 import { useCallback, useRef } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 
+import { useNarrow } from "../useNarrow";
 import { useTimeline } from "../useTimeline";
 import styles from "./styles.module.css";
 
@@ -59,6 +60,33 @@ const LEGS = PLATFORMS.map((_, i) => {
   return `M${from.toFixed(1)} ${CHANNELS[i % 3].y + 20}C${from.toFixed(1)} 258 ${x1.toFixed(1)} 262 ${x1.toFixed(1)} 290`;
 });
 
+// Narrow layout: the same story stacked vertically inside a 360-wide viewBox.
+const NARROW_HUB = { x: 180, y: 370 };
+const NARROW_APPS = Array.from({ length: 11 }, (_, i) => ({
+  x: 44 + (i % 4) * 76 + ((i * 13) % 16),
+  y: 262 + Math.floor(i / 4) * 30,
+}));
+const NARROW_CHANNEL_X = [80, 180, 280];
+const NARROW_PLATFORM_POS = [
+  [100, 560],
+  [260, 560],
+  [100, 630],
+  [260, 630],
+  [100, 700],
+  [260, 700],
+];
+
+const NARROW_WIRES = NARROW_APPS.map((app) =>
+  `M${app.x} ${app.y}C${app.x} ${app.y + 24} ${NARROW_HUB.x} ${NARROW_HUB.y - 24} ${NARROW_HUB.x} ${NARROW_HUB.y}`,
+);
+const NARROW_BRANCHES = NARROW_CHANNEL_X.map((x) =>
+  `M${NARROW_HUB.x} ${NARROW_HUB.y}C${NARROW_HUB.x} ${NARROW_HUB.y + 22} ${x} ${NARROW_HUB.y + 26} ${x} 410`,
+);
+const NARROW_LEGS = NARROW_PLATFORM_POS.map(([px, py], i) => {
+  const from = NARROW_CHANNEL_X[i % 3];
+  return `M${from} 450C${from} 500 ${px} ${py - 40} ${px} ${py - 20}`;
+});
+
 const CAPTIONS = [
   {
     id: "homepage.coverage.caption.0",
@@ -85,7 +113,8 @@ const out = (p: number) => 1 - Math.pow(1 - p, 3);
 /**
  * A small-panel / distributed-panel figure in the same grammar as Shopify's
  * "A different shape of rewrite": scattered app dots, wires into one routing
- * point, then split into channels and out to platforms.
+ * point, then split into channels and out to platforms. Wide and narrow share
+ * the timeline and swap coordinate sets, so the animation also runs on phones.
  */
 export default function CoverageGraph() {
   const host = useRef<HTMLDivElement>(null);
@@ -98,9 +127,9 @@ export default function CoverageGraph() {
   const legs = useRef<(SVGPathElement | null)[]>([]);
   const flowDots = useRef<(SVGCircleElement | null)[]>([]);
   const captions = useRef<(HTMLSpanElement | null)[]>([]);
+  const narrow = useNarrow(host);
 
   const render = useCallback((t: number) => {
-    const miniIn = out(seg(t, 200, 700));
     miniRows.current.forEach((node, i) => {
       if (!node) return;
       node.setAttribute(
@@ -180,6 +209,13 @@ export default function CoverageGraph() {
 
   const { playing, toggle } = useTimeline({ duration: DURATION, render }, host);
 
+  const apps = narrow ? NARROW_APPS : APPS;
+  const appWires = narrow ? NARROW_WIRES : APP_WIRES;
+  const channelX = narrow ? NARROW_CHANNEL_X : CHANNEL_X;
+  const branchesPaths = narrow ? NARROW_BRANCHES : BRANCHES;
+  const legsPaths = narrow ? NARROW_LEGS : LEGS;
+  const hub = narrow ? NARROW_HUB : { x: CX, y: MY };
+
   return (
     <figure className={styles.figure} ref={host}>
       <div className={styles.header}>
@@ -218,7 +254,7 @@ export default function CoverageGraph() {
 
       <div className={styles.stage}>
         <svg
-          viewBox="0 0 1000 360"
+          viewBox={narrow ? "0 0 360 800" : "0 0 1000 360"}
           role="img"
           className={styles.svg}
           aria-label={translate({
@@ -227,22 +263,22 @@ export default function CoverageGraph() {
               "Many apps run on one Zealot instance. Their requests flow into channels and out to Android, iOS, macOS, Windows, Linux and HarmonyOS testers.",
           })}
         >
-          <text className={styles.head} x="0" y="22">
+          <text className={styles.head} x={narrow ? 16 : 0} y={narrow ? 30 : 22}>
             <Translate id="homepage.coverage.intro">
               Simple distribution
             </Translate>
           </text>
-          <text className={styles.sub} x="0" y="42">
+          <text className={styles.sub} x={narrow ? 16 : 0} y={narrow ? 48 : 42}>
             <Translate id="homepage.coverage.introSub">
               one app · one channel
             </Translate>
           </text>
           <rect
             className={styles.mini}
-            x="0.5"
-            y="54.5"
-            width="131"
-            height="110"
+            x={narrow ? 16 : 0.5}
+            y={narrow ? 58 : 54.5}
+            width={narrow ? 328 : 131}
+            height={narrow ? 104 : 110}
             rx="8"
           />
           {[
@@ -257,7 +293,11 @@ export default function CoverageGraph() {
               }}
               opacity="1"
             >
-              <text className={styles.row} x="12" y={77 + i * 28}>
+              <text
+                className={styles.row}
+                x={narrow ? 32 : 12}
+                y={narrow ? 86 + i * 30 : 77 + i * 28}
+              >
                 <Translate id={id}>
                   {["One app", "One channel", "One platform"][i]}
                 </Translate>
@@ -271,7 +311,11 @@ export default function CoverageGraph() {
                 miniLinks.current[i] = node;
               }}
               className={styles.miniLink}
-              d={`M20 ${87 + i * 28}v14`}
+              d={
+                narrow
+                  ? `M40 ${94 + i * 30}v14`
+                  : `M20 ${87 + i * 28}v14`
+              }
               pathLength="1"
               strokeDasharray="1 1"
               strokeDashoffset="0"
@@ -281,50 +325,67 @@ export default function CoverageGraph() {
             ref={miniRunner}
             className={styles.runner}
             r="3"
-            cx="20"
-            cy="87"
+            cx={narrow ? 40 : 20}
+            cy={narrow ? 94 : 87}
             opacity="0"
           />
 
           <g style={{ opacity: "var(--world-out, 1)" }}>
             <rect
               className={styles.panel}
-              x="150.5"
-              y="0.5"
-              width="849"
-              height="359"
+              x={narrow ? 16 : 150.5}
+              y={narrow ? 178 : 0.5}
+              width={narrow ? 328 : 849}
+              height={narrow ? 606 : 359}
               rx="10"
             />
-            <text className={styles.head} x="162" y="24">
+            <text className={styles.head} x={narrow ? 32 : 162} y={narrow ? 206 : 24}>
               <Translate id="homepage.coverage.panelTitle">
                 Zealot — scenario coverage
               </Translate>
             </text>
-            <text className={styles.tag} x="162" y="45">
+            <text className={styles.tag} x={narrow ? 32 : 162} y={narrow ? 228 : 45}>
               <Translate id="homepage.coverage.tag.apps">Many apps</Translate>
             </text>
-            <text className={styles.tag} x="270" y="45">
+            <text
+              className={styles.tag}
+              x={narrow ? 130 : 270}
+              y={narrow ? 228 : 45}
+            >
               <Translate id="homepage.coverage.tag.channels">
                 Many channels
               </Translate>
             </text>
 
-            <path
-              className={styles.dome}
-              d={`M${IX0} ${BASE}A${(IX1 - IX0) / 2} ${BASE - TOP} 0 0 1 ${IX1} ${BASE}Z`}
-            />
-            {[0.2, 0.44, 0.58, 0.8].map((u, i) => (
+            {!narrow && (
+              <>
+                <path
+                  className={styles.dome}
+                  d={`M${IX0} ${BASE}A${(IX1 - IX0) / 2} ${BASE - TOP} 0 0 1 ${IX1} ${BASE}Z`}
+                />
+                {[0.2, 0.44, 0.58, 0.8].map((u, i) => (
+                  <ellipse
+                    key={i}
+                    className={styles.land}
+                    cx={U(u)}
+                    cy={V(0.18 + (i % 2) * 0.2)}
+                    rx="46"
+                    ry="15"
+                  />
+                ))}
+              </>
+            )}
+            {narrow && (
               <ellipse
-                key={i}
-                className={styles.land}
-                cx={U(u)}
-                cy={V(0.18 + (i % 2) * 0.2)}
-                rx="46"
-                ry="15"
+                className={styles.dome}
+                cx="180"
+                cy="292"
+                rx="150"
+                ry="52"
               />
-            ))}
+            )}
 
-            {APP_WIRES.map((d, i) => (
+            {appWires.map((d, i) => (
               <path
                 key={d}
                 ref={(node) => {
@@ -337,7 +398,7 @@ export default function CoverageGraph() {
                 strokeDashoffset="0"
               />
             ))}
-            {BRANCHES.map((d, i) => (
+            {branchesPaths.map((d, i) => (
               <path
                 key={d}
                 ref={(node) => {
@@ -350,7 +411,7 @@ export default function CoverageGraph() {
                 strokeDashoffset="0"
               />
             ))}
-            {LEGS.map((d, i) => (
+            {legsPaths.map((d, i) => (
               <path
                 key={i}
                 ref={(node) => {
@@ -364,7 +425,7 @@ export default function CoverageGraph() {
               />
             ))}
 
-            {APPS.map((app, i) => (
+            {apps.map((app, i) => (
               <circle
                 key={i}
                 ref={(node) => {
@@ -377,47 +438,48 @@ export default function CoverageGraph() {
                 opacity="1"
               />
             ))}
-            <circle className={styles.hub} cx={CX} cy={MY} r="5" />
+            <circle className={styles.hub} cx={hub.x} cy={hub.y} r="5" />
 
-            {CHANNEL_X.map((x, i) => (
-              <g key={CHANNELS[i].en}>
+            {CHANNELS.map((channel, i) => (
+              <g key={channel.en}>
                 <rect
                   className={styles.node}
-                  x={x - 42}
-                  y={CHANNELS[i].y - 20}
-                  width="84"
+                  x={channelX[i] - (narrow ? 44 : 42)}
+                  y={narrow ? 410 : channel.y - 20}
+                  width={narrow ? 88 : 84}
                   height="40"
                   rx="7"
                 />
                 <text
                   className={styles.nodeText}
-                  x={x}
-                  y={CHANNELS[i].y + 5}
+                  x={channelX[i]}
+                  y={narrow ? 435 : channel.y + 5}
                   textAnchor="middle"
                 >
                   <Translate id={`homepage.coverage.node.${i}`}>
-                    {CHANNELS[i].en}
+                    {channel.en}
                   </Translate>
                 </text>
               </g>
             ))}
 
             {PLATFORMS.map((name, i) => {
-              const x = U(0.08 + i * 0.168);
+              const x = narrow ? NARROW_PLATFORM_POS[i][0] : U(0.08 + i * 0.168);
+              const y = narrow ? NARROW_PLATFORM_POS[i][1] : 290;
               return (
                 <g key={name}>
                   <rect
                     className={styles.node}
-                    x={x - 48}
-                    y="290"
-                    width="96"
+                    x={x - (narrow ? 50 : 48)}
+                    y={narrow ? y - 20 : 290}
+                    width={narrow ? 100 : 96}
                     height="42"
                     rx="7"
                   />
                   <text
                     className={styles.nodeText}
                     x={x}
-                    y={316}
+                    y={narrow ? y + 6 : 316}
                     textAnchor="middle"
                   >
                     {name}
@@ -434,8 +496,8 @@ export default function CoverageGraph() {
                 }}
                 className={styles.flowDot}
                 r="2.6"
-                cx={CX}
-                cy={MY}
+                cx={hub.x}
+                cy={hub.y}
                 opacity="0"
               />
             ))}

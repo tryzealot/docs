@@ -1194,15 +1194,6 @@
   "homepage.flow.caption.3": {
     "message": "反馈回到开发者，再回到 CI 构建下一个版本。"
   },
-  "homepage.flow.mobile.0": {
-    "message": "CI 为目标渠道产出一个构建。"
-  },
-  "homepage.flow.mobile.1": {
-    "message": "一个应用管理多个渠道，每个渠道有独立的 key。"
-  },
-  "homepage.flow.mobile.2": {
-    "message": "测试者从版本详情安装，反馈回到 CI。"
-  },
   "homepage.features.kicker": {
     "message": "功能"
   },

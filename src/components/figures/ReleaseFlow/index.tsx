@@ -1,6 +1,7 @@
 import { useCallback, useRef } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 
+import { useNarrow } from "../useNarrow";
 import { useTimeline } from "../useTimeline";
 import styles from "./styles.module.css";
 
@@ -8,11 +9,20 @@ const DURATION = 9800;
 
 // One line from CI to the App, one line from the App to the channel container.
 // The three builds live inside that container; the feedback leg closes the loop.
-const PATHS = [
+const WIDE_PATHS = [
   "M204 180 C230 180, 235 180, 260 180",
   "M500 200 C550 200, 580 200, 610 200",
   "M760 330 L760 430",
   "M114 430 L114 238",
+];
+
+// The narrow figure stacks the same four stops vertically and runs the feedback
+// leg up the left edge, so the diagram stays readable on a phone.
+const NARROW_PATHS = [
+  "M180 104 L180 140",
+  "M180 350 L180 386",
+  "M180 586 L180 622",
+  "M16 660 C0 660, 0 58, 16 58",
 ];
 
 const WINDOWS = [
@@ -34,6 +44,8 @@ const CHANNELS = [
   { id: "homepage.flow.channel.2", en: "macOS · Stable", y: 274 },
 ];
 
+const NARROW_ROWS = [446, 496, 546];
+
 const CAPTIONS = [
   {
     id: "homepage.flow.caption.0",
@@ -54,28 +66,15 @@ const CAPTIONS = [
   },
 ];
 
-const MOBILE = [
-  {
-    id: "homepage.flow.mobile.0",
-    message: "CI produces a build for the target channel.",
-  },
-  {
-    id: "homepage.flow.mobile.1",
-    message: "One App manages channels, each with its own key.",
-  },
-  {
-    id: "homepage.flow.mobile.2",
-    message: "Testers install from the release detail; feedback returns to CI.",
-  },
-];
-
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 const out = (p: number) => 1 - Math.pow(1 - p, 3);
 
 /**
  * One App, a container of channels, and a feedback loop. A pure function of
- * time: the server-rendered markup is the finished picture.
+ * time: the server-rendered markup is the finished picture. Wide screens get
+ * the horizontal flow; narrow screens get a stacked version of the same
+ * animation instead of a static card list.
  */
 export default function ReleaseFlow() {
   const host = useRef<HTMLDivElement>(null);
@@ -84,6 +83,7 @@ export default function ReleaseFlow() {
   const pulses = useRef<(SVGPathElement | null)[]>([]);
   const checks = useRef<(SVGPathElement | null)[]>([]);
   const captions = useRef<(HTMLSpanElement | null)[]>([]);
+  const narrow = useNarrow(host);
 
   const render = useCallback((t: number) => {
     const cardsIn = out(seg(t, 0, 800));
@@ -127,6 +127,8 @@ export default function ReleaseFlow() {
 
   const { playing, toggle } = useTimeline({ duration: DURATION, render }, host);
 
+  const paths = narrow ? NARROW_PATHS : WIDE_PATHS;
+
   return (
     <figure className={styles.figure} ref={host}>
       <div className={styles.header}>
@@ -163,7 +165,7 @@ export default function ReleaseFlow() {
 
       <div className={styles.stage}>
         <svg
-          viewBox="0 0 1000 510"
+          viewBox={narrow ? "0 0 360 720" : "0 0 1000 510"}
           role="img"
           className={styles.svg}
           aria-label={translate({
@@ -172,7 +174,7 @@ export default function ReleaseFlow() {
               "Builds move from CI into one App, then into a container of channels for testers. Feedback travels from testers to the developer and back to CI.",
           })}
         >
-          {PATHS.map((d, i) => (
+          {paths.map((d, i) => (
             <g key={d}>
               <path
                 ref={(node) => {
@@ -198,154 +200,297 @@ export default function ReleaseFlow() {
             </g>
           ))}
 
-          <g
-            ref={(node) => {
-              cards.current[0] = node;
-            }}
-          >
-            <rect
-              className={styles.card}
-              x="24"
-              y="122"
-              width="180"
-              height="116"
-              rx="12"
-            />
-            <text className={styles.cardKicker} x="42" y="154">
-              <Translate id="homepage.flow.ci.kicker">CI / BUILD</Translate>
-            </text>
-            <text className={styles.cardTitle} x="42" y="184">
-              <Translate id="homepage.flow.ci.title">Your pipeline</Translate>
-            </text>
-            <text className={styles.cardMono} x="42" y="216">
-              <Translate id="homepage.flow.artifact">release build</Translate>
-            </text>
-          </g>
-
-          <g
-            ref={(node) => {
-              cards.current[1] = node;
-            }}
-          >
-            <rect
-              className={styles.cardMain}
-              x="260"
-              y="70"
-              width="240"
-              height="268"
-              rx="14"
-            />
-            <text className={styles.cardKickerMain} x="282" y="104">
-              <Translate id="homepage.flow.app.kicker">ZEALOT · APP</Translate>
-            </text>
-            <text className={styles.cardTitleMain} x="282" y="138">
-              <Translate id="homepage.flow.app.title">One App</Translate>
-            </text>
-            <rect
-              className={styles.chip}
-              x="282"
-              y="156"
-              width="196"
-              height="44"
-              rx="8"
-            />
-            <text className={styles.chipText} x="294" y="184">
-              <Translate id="homepage.flow.app.chip">
-                schemes · channels · releases
-              </Translate>
-            </text>
-            <text className={styles.cardMonoMain} x="282" y="244">
-              <Translate id="homepage.flow.app.meta">
-                channel key · retained builds
-              </Translate>
-            </text>
-            <text className={styles.cardMonoMain} x="282" y="270">
-              <Translate id="homepage.flow.app.install">
-                install link · QR code
-              </Translate>
-            </text>
-            <text className={styles.cardMonoMain} x="282" y="296">
-              <Translate id="homepage.flow.app.hooks">
-                webhook · debug files
-              </Translate>
-            </text>
-          </g>
-
-          <g
-            ref={(node) => {
-              cards.current[2] = node;
-            }}
-          >
-            <rect
-              className={styles.card}
-              x="610"
-              y="70"
-              width="300"
-              height="260"
-              rx="14"
-            />
-            <text className={styles.cardKicker} x="628" y="104">
-              <Translate id="homepage.flow.builds.kicker">CHANNELS</Translate>
-            </text>
-            {CHANNELS.map((channel, index) => (
-              <g key={channel.id}>
+          {narrow ? (
+            <>
+              <g
+                ref={(node) => {
+                  cards.current[0] = node;
+                }}
+              >
                 <rect
-                  className={styles.inner}
-                  x="628"
-                  y={channel.y - 26}
-                  width="264"
-                  height="52"
+                  className={styles.card}
+                  x="16"
+                  y="12"
+                  width="328"
+                  height="92"
+                  rx="12"
+                />
+                <text className={styles.cardKicker} x="32" y="40">
+                  <Translate id="homepage.flow.ci.kicker">CI / BUILD</Translate>
+                </text>
+                <text className={styles.cardTitle} x="32" y="66">
+                  <Translate id="homepage.flow.ci.title">
+                    Your pipeline
+                  </Translate>
+                </text>
+                <text className={styles.cardMono} x="32" y="88">
+                  <Translate id="homepage.flow.artifact">
+                    release build
+                  </Translate>
+                </text>
+              </g>
+
+              <g
+                ref={(node) => {
+                  cards.current[1] = node;
+                }}
+              >
+                <rect
+                  className={styles.cardMain}
+                  x="16"
+                  y="140"
+                  width="328"
+                  height="210"
+                  rx="14"
+                />
+                <text className={styles.cardKickerMain} x="32" y="168">
+                  <Translate id="homepage.flow.app.kicker">ZEALOT · APP</Translate>
+                </text>
+                <text className={styles.cardTitleMain} x="32" y="198">
+                  <Translate id="homepage.flow.app.title">One App</Translate>
+                </text>
+                <rect
+                  className={styles.chip}
+                  x="32"
+                  y="214"
+                  width="296"
+                  height="40"
                   rx="8"
                 />
-                <text className={styles.cardTitle} x="642" y={channel.y + 2}>
-                  <Translate id={channel.id}>{channel.en}</Translate>
+                <text className={styles.chipText} x="44" y="239">
+                  <Translate id="homepage.flow.app.chip">
+                    schemes · channels · releases
+                  </Translate>
                 </text>
-                <path
-                  ref={(node) => {
-                    checks.current[index] = node;
-                  }}
-                  className={styles.check}
-                  d={`M860 ${channel.y - 2} l3 3 l7 -8`}
-                  opacity="1"
-                />
+                <text className={styles.cardMonoMain} x="32" y="284">
+                  <Translate id="homepage.flow.app.meta">
+                    channel key · retained builds
+                  </Translate>
+                </text>
+                <text className={styles.cardMonoMain} x="32" y="310">
+                  <Translate id="homepage.flow.app.install">
+                    install link · QR code
+                  </Translate>
+                </text>
+                <text className={styles.cardMonoMain} x="32" y="336">
+                  <Translate id="homepage.flow.app.hooks">
+                    webhook · debug files
+                  </Translate>
+                </text>
               </g>
-            ))}
-          </g>
 
-          <g
-            ref={(node) => {
-              cards.current[3] = node;
-            }}
-          >
-            <rect
-              className={styles.card}
-              x="24"
-              y="430"
-              width="892"
-              height="64"
-              rx="10"
-            />
-            <text className={styles.cardKicker} x="42" y="466">
-              <Translate id="homepage.flow.dev.kicker">DEVELOPER</Translate>
-            </text>
-            <text className={styles.cardMono} x="170" y="466">
-              <Translate id="homepage.flow.dev.body">
-                reads feedback · changes code
-              </Translate>
-            </text>
-          </g>
+              <g
+                ref={(node) => {
+                  cards.current[2] = node;
+                }}
+              >
+                <rect
+                  className={styles.card}
+                  x="16"
+                  y="386"
+                  width="328"
+                  height="200"
+                  rx="14"
+                />
+                <text className={styles.cardKicker} x="32" y="414">
+                  <Translate id="homepage.flow.builds.kicker">CHANNELS</Translate>
+                </text>
+                {CHANNELS.map((channel, index) => {
+                  const y = NARROW_ROWS[index];
+                  return (
+                    <g key={channel.id}>
+                      <rect
+                        className={styles.inner}
+                        x="32"
+                        y={y - 26}
+                        width="296"
+                        height="48"
+                        rx="8"
+                      />
+                      <text className={styles.cardTitle} x="46" y={y + 2}>
+                        <Translate id={channel.id}>{channel.en}</Translate>
+                      </text>
+                      <path
+                        ref={(node) => {
+                          checks.current[index] = node;
+                        }}
+                        className={styles.check}
+                        d={`M300 ${y - 2} l3 3 l7 -8`}
+                        opacity="1"
+                      />
+                    </g>
+                  );
+                })}
+              </g>
+
+              <g
+                ref={(node) => {
+                  cards.current[3] = node;
+                }}
+              >
+                <rect
+                  className={styles.card}
+                  x="16"
+                  y="622"
+                  width="328"
+                  height="76"
+                  rx="10"
+                />
+                <text className={styles.cardKicker} x="32" y="650">
+                  <Translate id="homepage.flow.dev.kicker">DEVELOPER</Translate>
+                </text>
+                <text className={styles.cardMono} x="32" y="676">
+                  <Translate id="homepage.flow.dev.body">
+                    reads feedback · changes code
+                  </Translate>
+                </text>
+              </g>
+            </>
+          ) : (
+            <>
+              <g
+                ref={(node) => {
+                  cards.current[0] = node;
+                }}
+              >
+                <rect
+                  className={styles.card}
+                  x="24"
+                  y="122"
+                  width="180"
+                  height="116"
+                  rx="12"
+                />
+                <text className={styles.cardKicker} x="42" y="154">
+                  <Translate id="homepage.flow.ci.kicker">CI / BUILD</Translate>
+                </text>
+                <text className={styles.cardTitle} x="42" y="184">
+                  <Translate id="homepage.flow.ci.title">
+                    Your pipeline
+                  </Translate>
+                </text>
+                <text className={styles.cardMono} x="42" y="216">
+                  <Translate id="homepage.flow.artifact">
+                    release build
+                  </Translate>
+                </text>
+              </g>
+
+              <g
+                ref={(node) => {
+                  cards.current[1] = node;
+                }}
+              >
+                <rect
+                  className={styles.cardMain}
+                  x="260"
+                  y="70"
+                  width="240"
+                  height="268"
+                  rx="14"
+                />
+                <text className={styles.cardKickerMain} x="282" y="104">
+                  <Translate id="homepage.flow.app.kicker">ZEALOT · APP</Translate>
+                </text>
+                <text className={styles.cardTitleMain} x="282" y="138">
+                  <Translate id="homepage.flow.app.title">One App</Translate>
+                </text>
+                <rect
+                  className={styles.chip}
+                  x="282"
+                  y="156"
+                  width="196"
+                  height="44"
+                  rx="8"
+                />
+                <text className={styles.chipText} x="294" y="184">
+                  <Translate id="homepage.flow.app.chip">
+                    schemes · channels · releases
+                  </Translate>
+                </text>
+                <text className={styles.cardMonoMain} x="282" y="244">
+                  <Translate id="homepage.flow.app.meta">
+                    channel key · retained builds
+                  </Translate>
+                </text>
+                <text className={styles.cardMonoMain} x="282" y="270">
+                  <Translate id="homepage.flow.app.install">
+                    install link · QR code
+                  </Translate>
+                </text>
+                <text className={styles.cardMonoMain} x="282" y="296">
+                  <Translate id="homepage.flow.app.hooks">
+                    webhook · debug files
+                  </Translate>
+                </text>
+              </g>
+
+              <g
+                ref={(node) => {
+                  cards.current[2] = node;
+                }}
+              >
+                <rect
+                  className={styles.card}
+                  x="610"
+                  y="70"
+                  width="300"
+                  height="260"
+                  rx="14"
+                />
+                <text className={styles.cardKicker} x="628" y="104">
+                  <Translate id="homepage.flow.builds.kicker">CHANNELS</Translate>
+                </text>
+                {CHANNELS.map((channel, index) => (
+                  <g key={channel.id}>
+                    <rect
+                      className={styles.inner}
+                      x="628"
+                      y={channel.y - 26}
+                      width="264"
+                      height="52"
+                      rx="8"
+                    />
+                    <text className={styles.cardTitle} x="642" y={channel.y + 2}>
+                      <Translate id={channel.id}>{channel.en}</Translate>
+                    </text>
+                    <path
+                      ref={(node) => {
+                        checks.current[index] = node;
+                      }}
+                      className={styles.check}
+                      d={`M860 ${channel.y - 2} l3 3 l7 -8`}
+                      opacity="1"
+                    />
+                  </g>
+                ))}
+              </g>
+
+              <g
+                ref={(node) => {
+                  cards.current[3] = node;
+                }}
+              >
+                <rect
+                  className={styles.card}
+                  x="24"
+                  y="430"
+                  width="892"
+                  height="64"
+                  rx="10"
+                />
+                <text className={styles.cardKicker} x="42" y="466">
+                  <Translate id="homepage.flow.dev.kicker">DEVELOPER</Translate>
+                </text>
+                <text className={styles.cardMono} x="170" y="466">
+                  <Translate id="homepage.flow.dev.body">
+                    reads feedback · changes code
+                  </Translate>
+                </text>
+              </g>
+            </>
+          )}
         </svg>
-      </div>
-
-      <div className={styles.mobileFlow}>
-        {MOBILE.map((item, i) => (
-          <div className={styles.mobileStep} key={item.id}>
-            <span className={styles.mobileNumber}>0{i + 1}</span>
-            <span className={styles.mobileText}>
-              <Translate id={item.id}>{item.message}</Translate>
-            </span>
-          </div>
-        ))}
       </div>
 
       <figcaption className={styles.caption}>

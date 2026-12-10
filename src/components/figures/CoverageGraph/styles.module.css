@@ -201,42 +201,8 @@
   grid-area: 1 / 1;
 }
 
-.mobileFlow {
-  display: none;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.mobileStep {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  padding: 12px 14px;
-  border: 1px solid var(--fig-rule);
-  border-radius: 8px;
-}
-
-.mobileNumber {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 11px;
-  color: var(--fig-b);
-}
-
-.mobileText {
-  font-size: 14px;
-  color: var(--ifm-font-color-base);
-}
-
 @media (max-width: 640px) {
   .figure {
     padding: 18px;
-  }
-
-  .stage {
-    display: none;
-  }
-
-  .mobileFlow {
-    display: flex;
   }
 }
