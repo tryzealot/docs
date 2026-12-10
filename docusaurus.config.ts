@@ -47,7 +47,7 @@ function getNextVersionName() {
 const config: Config = {
   title: "Zealot",
   tagline:
-    "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
+    "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows, Linux and HarmonyOS apps.",
   url: "https://zealot.ews.im",
   baseUrl: "/",
   // Public Turnstile site key for /contact, injected at build time. The secret
@@ -209,6 +209,10 @@ const config: Config = {
                 to: "/pricing",
               },
               {
+                label: "Compare",
+                to: "/compare",
+              },
+              {
                 label: "Manage License",
                 to: "/claim",
               },
@@ -216,13 +220,26 @@ const config: Config = {
                 label: "Demo",
                 href: "https://tryzealot.ews.im",
               },
+            ],
+          },
+          {
+            title: "Developers",
+            items: [
               {
-                label: "Changelog",
-                to: "/docs/user-guide/changelog",
+                label: "Self Hosted",
+                to: "/docs/self-hosted",
+              },
+              {
+                label: "Developer Guide",
+                to: "/docs/developer-guide",
               },
               {
                 label: "API",
                 to: "/docs/developer-guide/api",
+              },
+              {
+                label: "Changelog",
+                to: "/docs/user-guide/changelog",
               },
             ],
           },

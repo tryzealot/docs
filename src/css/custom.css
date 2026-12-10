@@ -39,6 +39,7 @@
   --zealot-primary-contrast: #ffffff;
   --zealot-primary-soft: rgba(74, 83, 135, 0.08);
   --zealot-primary-border: rgba(74, 83, 135, 0.35);
+  --zealot-advantage-bg: #e4e9ff;
 
   /*
    * Figure tokens. `a` is the baseline (what we compare against), `b` is the
@@ -72,6 +73,7 @@
   --zealot-primary-contrast: #161824;
   --zealot-primary-soft: rgba(163, 173, 231, 0.12);
   --zealot-primary-border: rgba(163, 173, 231, 0.4);
+  --zealot-advantage-bg: rgba(163, 173, 231, 0.22);
 
   --fig-a: #666e99;
   --fig-b: #a3ade7;

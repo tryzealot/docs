@@ -1460,5 +1460,815 @@
   },
   "homepage.coverage.caption.3": {
     "message": "每一次安装都命中所对应平台的构建。"
+  },
+  "compare.z.deployment": {
+    "message": "自托管：Docker、Kubernetes、Nomad"
+  },
+  "compare.z.license": {
+    "message": "开源 CE；Pro 为商业版"
+  },
+  "compare.z.channels": {
+    "message": "应用 → Scheme → Channel → Release"
+  },
+  "compare.z.install": {
+    "message": "安装链接、二维码、渠道密码"
+  },
+  "compare.z.devices": {
+    "message": "获取 UDID 并注册到 Apple Developer"
+  },
+  "compare.z.api": {
+    "message": "REST v1、GraphQL v2、Channel Key"
+  },
+  "compare.z.ci": {
+    "message": "fastlane 插件、Webhook、REST 上传"
+  },
+  "compare.z.sdk": {
+    "message": "iOS 与 Android SDK，支持应用内版本检查"
+  },
+  "compare.z.teams": {
+    "message": "CE 提供角色与访客；Pro 提供多组织隔离"
+  },
+  "compare.z.data": {
+    "message": "构建产物与数据库都在你自己的基础设施上"
+  },
+  "compare.z.diagnostics": {
+    "message": "不内置崩溃诊断"
+  },
+  "compare.z.teardown": {
+    "message": "包解析、dSYM 与 ProGuard 映射解析"
+  },
+  "compare.z.limits": {
+    "message": "CE 不限用户、应用与安装次数"
+  },
+  "compare.z.pricing": {
+    "message": "免费自托管 CE；可选商业版 Pro"
+  },
+  "compare.type.appcircle": {
+    "message": "SaaS、私有云或自托管"
+  },
+  "compare.appcircle.deployment": {
+    "message": "SaaS、私有云或自托管（Corporate）"
+  },
+  "compare.appcircle.license": {
+    "message": "专有商业软件；未文档化开源许可证"
+  },
+  "compare.appcircle.platforms": {
+    "message": "iOS、Android、React Native、Flutter；未文档化桌面平台"
+  },
+  "compare.appcircle.channels": {
+    "message": "企业应用商店，每个配置档有 Beta 与 Live 渠道"
+  },
+  "compare.appcircle.install": {
+    "message": "分发链接与二维码；商店直链"
+  },
+  "compare.appcircle.devices": {
+    "message": "UDID 收集、设备注册、签名证书管理"
+  },
+  "compare.appcircle.api": {
+    "message": "REST API 与统一 CLI；未文档化 GraphQL"
+  },
+  "compare.appcircle.ci": {
+    "message": "fastlane 步骤、Git 触发与托管 macOS 构建机"
+  },
+  "compare.appcircle.webhooks": {
+    "message": "带签名的 Webhook、Slack、Teams 与邮件"
+  },
+  "compare.appcircle.sdk": {
+    "message": "应用内更新；CodePush OTA 仅支持 React Native"
+  },
+  "compare.appcircle.teams": {
+    "message": "SSO、LDAP、双因素、自定义角色、子组织、审计日志（Corporate）"
+  },
+  "compare.appcircle.data": {
+    "message": "自托管把产物留在你的网络；SaaS 区域未文档化"
+  },
+  "compare.appcircle.diagnostics": {
+    "message": "不内置崩溃分析；提供上传 dSYM 到 Crashlytics 的流程步骤"
+  },
+  "compare.appcircle.teardown": {
+    "message": "未文档化包解析"
+  },
+  "compare.appcircle.limits": {
+    "message": "Starter：每月 20 次构建、100 次分发下载"
+  },
+  "compare.appcircle.pricing": {
+    "message": "Starter 免费但有限额；Corporate 按需报价，无公开价格"
+  },
+  "compare.appcircle.z1": {
+    "message": "你想要免费、开源、没有构建或下载配额的分发服务。"
+  },
+  "compare.appcircle.z2": {
+    "message": "除移动构建外，你还要分发桌面包，包括 HarmonyOS。"
+  },
+  "compare.appcircle.z3": {
+    "message": "你希望内置包解析、dSYM 解析和定时备份。"
+  },
+  "compare.appcircle.o1": {
+    "message": "你需要平台负责构建和签名，而不只是分发。"
+  },
+  "compare.appcircle.o2": {
+    "message": "你需要在商业方案里获得 SSO、LDAP、自定义角色和审计日志。"
+  },
+  "compare.appcircle.o3": {
+    "message": "你想要 React Native CodePush OTA 和分阶段商店发布。"
+  },
+  "compare.type.pgyer": {
+    "message": "托管 SaaS"
+  },
+  "compare.pgyer.deployment": {
+    "message": "仅 SaaS"
+  },
+  "compare.pgyer.license": {
+    "message": "专有软件"
+  },
+  "compare.pgyer.platforms": {
+    "message": "iOS IPA、Android APK、HarmonyOS HAP；未文档化桌面平台"
+  },
+  "compare.pgyer.channels": {
+    "message": "分发渠道，支持短链接与默认构建"
+  },
+  "compare.pgyer.install": {
+    "message": "短链接、美化二维码与可定制安装页"
+  },
+  "compare.pgyer.devices": {
+    "message": "收集 UDID；注册到 Apple 与重新签名由开发者完成"
+  },
+  "compare.pgyer.api": {
+    "message": "API 2.0 与官方 CLI；无 GraphQL"
+  },
+  "compare.pgyer.ci": {
+    "message": "fastlane、Jenkins、Gradle、GitHub Action 与 MCP"
+  },
+  "compare.pgyer.webhooks": {
+    "message": "原始 JSON、企业微信、钉钉或飞书机器人；每个应用最多 3 个"
+  },
+  "compare.pgyer.sdk": {
+    "message": "旧版 SDK 已归档；当前路径是 API 2.0 加更新检查示例"
+  },
+  "compare.pgyer.teams": {
+    "message": "密码、密保问题、授权码与成员访问；开发者和测试者角色"
+  },
+  "compare.pgyer.data": {
+    "message": "仅蒲公英云端；没有自托管选项"
+  },
+  "compare.pgyer.diagnostics": {
+    "message": "当前产品不内置崩溃分析"
+  },
+  "compare.pgyer.teardown": {
+    "message": "未文档化包解析"
+  },
+  "compare.pgyer.limits": {
+    "message": "单个安装包最大 2 GB；每天 200 次免费安装 API 下载"
+  },
+  "compare.pgyer.pricing": {
+    "message": "分发免费；当前不售卖付费套餐；存储空间与 API 用量另计"
+  },
+  "compare.pgyer.z1": {
+    "message": "你需要把构建产物和数据留在自己可控的基础设施上。"
+  },
+  "compare.pgyer.z2": {
+    "message": "你希望安装次数不限，不按次收取 API 费用。"
+  },
+  "compare.pgyer.z3": {
+    "message": "你想要 GraphQL、包解析和定时备份。"
+  },
+  "compare.pgyer.o1": {
+    "message": "你想要托管 CDN 分发和二维码页面，无需自己维护服务器。"
+  },
+  "compare.pgyer.o2": {
+    "message": "你需要 ICP 备案或应用上架等中国市场服务。"
+  },
+  "compare.pgyer.o3": {
+    "message": "你想要按渠道和版本拆分的下载统计。"
+  },
+  "compare.type.app-space": {
+    "message": "自托管开源"
+  },
+  "compare.app-space.deployment": {
+    "message": "自托管：Docker Compose、源码部署或 Railway 演示"
+  },
+  "compare.app-space.license": {
+    "message": "Apache-2.0"
+  },
+  "compare.app-space.platforms": {
+    "message": "iOS 与 Android；Flutter 和 RN SDK；无桌面平台"
+  },
+  "compare.app-space.channels": {
+    "message": "有版本管理和上传模式；没有具名的渠道模型"
+  },
+  "compare.app-space.install": {
+    "message": "上传接口返回安装链接与二维码"
+  },
+  "compare.app-space.devices": {
+    "message": "未文档化"
+  },
+  "compare.app-space.api": {
+    "message": "文档化了上传接口；没有正式的 API 参考或 CLI"
+  },
+  "compare.app-space.ci": {
+    "message": "有 fastlane 示例；提到 Jenkins 但没有指南"
+  },
+  "compare.app-space.webhooks": {
+    "message": "仅钉钉机器人；没有通用 Webhook 事件"
+  },
+  "compare.app-space.sdk": {
+    "message": "iOS、Android、Flutter 与 RN SDK，含增量更新文档"
+  },
+  "compare.app-space.teams": {
+    "message": "有团队管理界面和 LDAP 配置项；角色未文档化"
+  },
+  "compare.app-space.data": {
+    "message": "自托管；数据留在你的基础设施上"
+  },
+  "compare.app-space.diagnostics": {
+    "message": "无崩溃分析；提供摇一摇截图的 Bug 反馈"
+  },
+  "compare.app-space.teardown": {
+    "message": "未文档化"
+  },
+  "compare.app-space.limits": {
+    "message": "演示环境限制 50 MB；示例 nginx 允许 208 MB；真实限制未文档化"
+  },
+  "compare.app-space.pricing": {
+    "message": "免费开源（Apache-2.0）"
+  },
+  "compare.app-space.z1": {
+    "message": "你希望项目持续维护；App Space 最后一次代码提交在 2024 年 8 月。"
+  },
+  "compare.app-space.z2": {
+    "message": "除移动构建外，你还需要桌面或 HarmonyOS 包。"
+  },
+  "compare.app-space.z3": {
+    "message": "你想要 GraphQL、丰富的 Webhook 目标、包解析和定时备份。"
+  },
+  "compare.app-space.o1": {
+    "message": "你想要内置的摇一摇上报 Bug 反馈 SDK。"
+  },
+  "compare.app-space.o2": {
+    "message": "你想要 Android、Flutter 和 React Native 的增量热更新 SDK。"
+  },
+  "compare.app-space.o3": {
+    "message": "你想要一个小巧的自托管容器镜像，能快速试用。"
+  },
+  "compare.type.firebase": {
+    "message": "托管 SaaS，免费"
+  },
+  "compare.firebase.deployment": {
+    "message": "仅 SaaS；未文档化自托管部署"
+  },
+  "compare.firebase.license": {
+    "message": "专有托管服务"
+  },
+  "compare.firebase.platforms": {
+    "message": "iOS 与 Android（IPA、APK、AAB）；无桌面平台"
+  },
+  "compare.firebase.channels": {
+    "message": "Release 与测试群组；每个应用最多 1,000 个 Release"
+  },
+  "compare.firebase.install": {
+    "message": "测试者网页与直链；未文档化二维码"
+  },
+  "compare.firebase.devices": {
+    "message": "收集并导出 UDID；开发者在 Apple Developer 注册"
+  },
+  "compare.firebase.api": {
+    "message": "Firebase CLI 与 REST API v1"
+  },
+  "compare.firebase.ci": {
+    "message": "fastlane、Gradle 插件、使用服务账号的 CLI"
+  },
+  "compare.firebase.webhooks": {
+    "message": "邮件提醒；未文档化通用 Webhook，需要 Cloud Functions"
+  },
+  "compare.firebase.sdk": {
+    "message": "iOS 与 Android 应用内提醒，处于 Beta"
+  },
+  "compare.firebase.teams": {
+    "message": "测试群组与邀请链接；每项目 500 人、每组 200 人"
+  },
+  "compare.firebase.data": {
+    "message": "Google 托管云端；未文档化区域选择"
+  },
+  "compare.firebase.diagnostics": {
+    "message": "集成 Crashlytics，提供实时崩溃报告"
+  },
+  "compare.firebase.teardown": {
+    "message": "未文档化"
+  },
+  "compare.firebase.limits": {
+    "message": "单个二进制最大 2 GiB；构建保留 150 天；每项目 500 名测试者"
+  },
+  "compare.firebase.pricing": {
+    "message": "Spark 与 Blaze 均免费；Blaze 对其他 Firebase 服务按量计费"
+  },
+  "compare.firebase.z1": {
+    "message": "你需要自托管，或需要不限制测试人数的开源服务。"
+  },
+  "compare.firebase.z2": {
+    "message": "你要分发 macOS、Windows、Linux 或 HarmonyOS 包。"
+  },
+  "compare.firebase.z3": {
+    "message": "你想要二维码安装页、渠道层级和包解析。"
+  },
+  "compare.firebase.o1": {
+    "message": "你想要免费的托管分发，并内置 Crashlytics 崩溃报告。"
+  },
+  "compare.firebase.o2": {
+    "message": "你已经在使用 Firebase，测试者用 Google 账号登录。"
+  },
+  "compare.firebase.o3": {
+    "message": "你想要 Gemini 驱动的 Android App Testing 智能体。"
+  },
+  "compare.type.deploygate": {
+    "message": "托管 SaaS"
+  },
+  "compare.deploygate.deployment": {
+    "message": "SaaS，数据存放在东京；未文档化自托管服务器"
+  },
+  "compare.deploygate.license": {
+    "message": "专有服务；Agent Plugin 是开源的"
+  },
+  "compare.deploygate.platforms": {
+    "message": "Android 与 iOS；未文档化桌面平台"
+  },
+  "compare.deploygate.channels": {
+    "message": "项目 → 应用 → 版本；每个链接页只暴露一个版本"
+  },
+  "compare.deploygate.install": {
+    "message": "分发链接与二维码；链接分发无需账号"
+  },
+  "compare.deploygate.devices": {
+    "message": "UDID 列表；开发者在 Apple Developer 注册"
+  },
+  "compare.deploygate.api": {
+    "message": "REST API；旧版 dg CLI 已不再支持"
+  },
+  "compare.deploygate.ci": {
+    "message": "fastlane action、Gradle 插件与 GitHub Action"
+  },
+  "compare.deploygate.webhooks": {
+    "message": "Slack、ChatWork 与 Teams；未文档化通用 Webhook"
+  },
+  "compare.deploygate.sdk": {
+    "message": "iOS 更新检查能力有限；Android SDK 覆盖崩溃报告"
+  },
+  "compare.deploygate.teams": {
+    "message": "Owner、Administrator、Developer 与 Tester 角色；Enterprise 提供 SAML SSO"
+  },
+  "compare.deploygate.data": {
+    "message": "东京云端；没有自托管选项"
+  },
+  "compare.deploygate.diagnostics": {
+    "message": "崩溃报告，以及带截图和 30 秒回放的 Capture"
+  },
+  "compare.deploygate.teardown": {
+    "message": "未文档化"
+  },
+  "compare.deploygate.limits": {
+    "message": "免费版：2 个应用、1 GB 存储、90 天版本记录；每个页面 100 台设备"
+  },
+  "compare.deploygate.pricing": {
+    "message": "免费 0 美元；Flexible 每 4 名成员 150 美元，加一人 20 美元；Enterprise 询价"
+  },
+  "compare.deploygate.z1": {
+    "message": "你需要自托管、开源，并且不限制用户和安装次数。"
+  },
+  "compare.deploygate.z2": {
+    "message": "除移动构建外，你还要分发桌面或 HarmonyOS 包。"
+  },
+  "compare.deploygate.z3": {
+    "message": "你想要 GraphQL、渠道层级、包解析和定时备份。"
+  },
+  "compare.deploygate.o1": {
+    "message": "你想要托管服务，并内置崩溃报告和 Capture 视频反馈。"
+  },
+  "compare.deploygate.o2": {
+    "message": "你希望外部测试者无需账号，直接通过链接或二维码安装。"
+  },
+  "compare.deploygate.o3": {
+    "message": "你需要 Enterprise 上的 SAML SSO、审计日志和自定义权限。"
+  },
+  "compare.appcircle.faq1q": {
+    "message": "Appcircle 可以自托管吗？"
+  },
+  "compare.appcircle.faq2q": {
+    "message": "免费的 Starter 方案包含什么？"
+  },
+  "compare.appcircle.faq3q": {
+    "message": "Appcircle 包含崩溃分析吗？"
+  },
+  "compare.pgyer.faq1q": {
+    "message": "蒲公英现在还售卖付费套餐吗？"
+  },
+  "compare.pgyer.faq2q": {
+    "message": "还有在维护的应用内更新 SDK 吗？"
+  },
+  "compare.pgyer.faq3q": {
+    "message": "蒲公英能收集 iOS 测试设备 UDID 吗？"
+  },
+  "compare.app-space.faq1q": {
+    "message": "App Space 使用什么许可证？"
+  },
+  "compare.app-space.faq2q": {
+    "message": "App Space 还在积极维护吗？"
+  },
+  "compare.app-space.faq3q": {
+    "message": "App Space 支持崩溃分析吗？"
+  },
+  "compare.firebase.faq1q": {
+    "message": "Firebase App Distribution 收费吗？"
+  },
+  "compare.firebase.faq2q": {
+    "message": "Firebase App Distribution 可以自托管吗？"
+  },
+  "compare.firebase.faq3q": {
+    "message": "构建会保留多久？"
+  },
+  "compare.deploygate.faq1q": {
+    "message": "外部测试者没有 DeployGate 账号也能安装吗？"
+  },
+  "compare.deploygate.faq2q": {
+    "message": "DeployGate 是开源或可自托管的吗？"
+  },
+  "compare.deploygate.faq3q": {
+    "message": "包含哪些崩溃与反馈工具？"
+  },
+  "compare.appcircle.faq1a": {
+    "message": "可以。Corporate 方案支持 Docker、Podman、Kubernetes 或 OpenShift。源码、签名证书和构建产物都留在你自己的网络里。"
+  },
+  "compare.appcircle.faq2a": {
+    "message": "应用和测试者数量不限，但每月 20 次构建、单次最长 30 分钟、同时只能 1 个构建、每月 100 次测试分发下载和 100 次企业商店下载。"
+  },
+  "compare.appcircle.faq3a": {
+    "message": "官方文档没有说明内置崩溃分析。它展示的是把 dSYM 上传到 Firebase Crashlytics 的流程步骤。"
+  },
+  "compare.pgyer.faq1a": {
+    "message": "没有。官方价格页说明当前不售卖付费套餐，所有账号都可免费分发。存储空间和安装 API 下载另行收费。"
+  },
+  "compare.pgyer.faq2a": {
+    "message": "旧版 iOS 和 Android SDK 已归档。当前文档化的路径是调用 API 2.0，并使用 AppUpdateChecker 示例。"
+  },
+  "compare.pgyer.faq3a": {
+    "message": "可以。测试者通过链接或二维码打开 Safari 描述文件，账号也可手动管理 UDID。在 Apple Developer 注册设备并重新签名 IPA 仍由开发者完成。"
+  },
+  "compare.app-space.faq1a": {
+    "message": "它的 LICENSE 文件是 Apache License 2.0。README 页脚出现的 MIT 文字指向变更日志，并不是许可证文件。"
+  },
+  "compare.app-space.faq2a": {
+    "message": "维护缓慢。默认 develop 分支最后一次代码提交在 2024 年 8 月，变更日志只有一条没有日期的记录。仓库公开且未归档。"
+  },
+  "compare.app-space.faq3a": {
+    "message": "未文档化。它描述的是带摇一摇截图反馈 SDK 的 Bug 管理，没有崩溃分析、符号化或 dSYM 解析。"
+  },
+  "compare.firebase.faq1a": {
+    "message": "Firebase 官方价格页把 App Distribution 列为 Spark 和 Blaze 均免费。Blaze 只对其他 Firebase 服务按量计费。"
+  },
+  "compare.firebase.faq2a": {
+    "message": "未文档化。支持的工作流是 Firebase 控制台、CLI、REST API、fastlane 和 Gradle，测试者体验由 Google 托管。"
+  },
+  "compare.firebase.faq3a": {
+    "message": "Release 保留 150 天，每个应用最多 1,000 个。超过上限后最早的 Release 会自动删除。"
+  },
+  "compare.deploygate.faq1a": {
+    "message": "可以。链接分发使用分发页面 URL 或二维码，无需注册。每个页面只暴露一个版本。"
+  },
+  "compare.deploygate.faq2a": {
+    "message": "该服务是专有 SaaS，云存储位于东京。Agent Plugin 是开源的，但那不是服务本身。"
+  },
+  "compare.deploygate.faq3a": {
+    "message": "SDK 提供崩溃报告和远程日志。Capture 增加截图、30 秒回放、设备信息和日志。崩溃日志免费版保留一周，付费版不限。"
+  },
+  "compare.appcircle.tagline": {
+    "message": "集移动 CI/CD、私有应用商店与签名管理于一体的平台。自托管需要 Corporate 方案。"
+  },
+  "compare.pgyer.tagline": {
+    "message": "托管的二维码构建分发服务，在中国有大量用户。上传免费，存储空间和安装 API 用量另行收费。"
+  },
+  "compare.app-space.tagline": {
+    "message": "Apache-2.0 自托管应用商店，提供 iOS 与 Android SDK、增量更新和摇一摇上报 Bug 流程。代码提交在 2024 年放缓。"
+  },
+  "compare.firebase.tagline": {
+    "message": "Google 托管的 Beta 分发服务，在 Firebase 两个方案中均列为免费，并集成 Crashlytics。"
+  },
+  "compare.deploygate.tagline": {
+    "message": "老牌托管 iOS 与 Android 分发服务，支持链接安装、设备管理和内置崩溃采集。"
+  },
+  "compare.appcircle.shortAnswer": {
+    "message": "Appcircle 不止于分发：它能构建应用、管理签名证书并发布到商店，也支持完全自托管，但该选项属于商业方案，公开的免费层每月限制 20 次构建和 100 次分发下载。Zealot CE 免费开源，专注六个平台的分发。"
+  },
+  "compare.pgyer.shortAnswer": {
+    "message": "蒲公英是托管 SaaS，提供短链接、美化二维码、渠道页和 CDN 分发，没有自托管选项，也没有开源许可证。Zealot CE 自托管、开源且不限安装次数；蒲公英对额外安装 API 下载和存储空间收费。"
+  },
+  "compare.app-space.shortAnswer": {
+    "message": "App Space 与 Zealot 重叠度很高：自托管、开源、安装页与二维码、fastlane 上传和移动 SDK。差别在广度和维护状态。Zealot 覆盖六个平台，提供 REST v1 与 GraphQL v2 API、包解析和定时备份，而 App Space 最后一次代码提交在 2024 年 8 月。"
+  },
+  "compare.firebase.shortAnswer": {
+    "message": "Firebase App Distribution 免费使用，集成 Crashlytics，CLI、Gradle 和 fastlane 工作流成熟。它仅支持 SaaS，文档化平台只有 iOS 与 Android，测试者上限为每项目 500 人，构建保留 150 天。Zealot CE 自托管、开源，不限用户和安装次数。"
+  },
+  "compare.deploygate.shortAnswer": {
+    "message": "DeployGate 是最接近 Zealot 的托管方案之一：上传构建、分享二维码安装页、收集 UDID、查看崩溃报告。它是专有 SaaS，数据存放在东京，免费层只适合很小的团队。Zealot CE 免费开源、自托管，不限用户和安装次数。"
+  },
+  "compare.index.seo.title": {
+    "message": "Zealot 与替代方案对比"
+  },
+  "compare.index.seo.description": {
+    "message": "对比自托管 Zealot、托管应用分发服务、平台自带 Beta 渠道与企业应用商店。"
+  },
+  "compare.index.title": {
+    "message": "将 Zealot 与替代方案对比"
+  },
+  "compare.index.intro": {
+    "message": "自托管开源应用分发，对比托管服务与平台自带的 Beta 渠道。事实来自各产品官方页面，每篇对比都标注核对日期。"
+  },
+  "compare.index.checked": {
+    "message": "核对日期：{date}"
+  },
+  "compare.index.col.comparison": {
+    "message": "对比"
+  },
+  "compare.index.col.type": {
+    "message": "类型"
+  },
+  "compare.index.col.bestFor": {
+    "message": "适合谁"
+  },
+  "compare.vs": {
+    "message": "Zealot 对比 {name}"
+  },
+  "compare.index.method.title": {
+    "message": "这些页面如何编写"
+  },
+  "compare.index.method.body": {
+    "message": "以 Zealot 社区版为基线，Pro 独有功能单独标注。事实来自产品官方页面，竞品未文档化的内容会明确标出。价格可能变化，决策前请在官方页面核实。"
+  },
+  "compare.byline": {
+    "message": "Zealot 团队编写 · 核对日期 {date} · "
+  },
+  "compare.report": {
+    "message": "报告错误"
+  },
+  "compare.shortAnswer": {
+    "message": "简要结论"
+  },
+  "compare.atGlance": {
+    "message": "一览"
+  },
+  "compare.col.fact": {
+    "message": "项目"
+  },
+  "compare.col.zealot": {
+    "message": "Zealot CE"
+  },
+  "compare.col.other": {
+    "message": "{name}"
+  },
+  "compare.whichFits": {
+    "message": "该怎么选"
+  },
+  "compare.chooseZealot": {
+    "message": "适合选择 Zealot CE 的情况"
+  },
+  "compare.chooseOther": {
+    "message": "{name} 更适合的情况"
+  },
+  "compare.faq": {
+    "message": "常见问题"
+  },
+  "compare.sources": {
+    "message": "资料来源"
+  },
+  "compare.sources.note": {
+    "message": "除特别说明外，事实均来自官方页面。竞品未文档化的内容会明确标出。价格可能变化，决策前请在官方页面核实。"
+  },
+  "compare.all": {
+    "message": "全部对比"
+  },
+  "compare.appcircle.seo.title": {
+    "message": "Zealot 对比 Appcircle"
+  },
+  "compare.appcircle.seo.description": {
+    "message": "集移动 CI/CD、私有应用商店与签名管理于一体的平台。自托管需要 Corporate 方案。"
+  },
+  "compare.pgyer.seo.title": {
+    "message": "Zealot 对比蒲公英"
+  },
+  "compare.pgyer.seo.description": {
+    "message": "托管的二维码构建分发服务，在中国有大量用户。上传免费，存储空间和安装 API 用量另行收费。"
+  },
+  "compare.app-space.seo.title": {
+    "message": "Zealot 对比 App Space"
+  },
+  "compare.app-space.seo.description": {
+    "message": "Apache-2.0 自托管应用商店，提供 iOS 与 Android SDK、增量更新和摇一摇上报 Bug 流程。代码提交在 2024 年放缓。"
+  },
+  "compare.firebase-app-distribution.seo.title": {
+    "message": "Zealot 对比 Firebase App Distribution"
+  },
+  "compare.firebase-app-distribution.seo.description": {
+    "message": "Google 托管的 Beta 分发服务，在 Firebase 两个方案中均列为免费，并集成 Crashlytics。"
+  },
+  "compare.deploygate.seo.title": {
+    "message": "Zealot 对比 DeployGate"
+  },
+  "compare.deploygate.seo.description": {
+    "message": "老牌托管 iOS 与 Android 分发服务，支持链接安装、设备管理和内置崩溃采集。"
+  },
+  "compare.bestfor.appcircle": {
+    "message": "想要在一个平台完成移动 CI/CD、签名和私有商店的团队"
+  },
+  "compare.bestfor.app-space": {
+    "message": "想要带热更新 SDK 的小型自托管应用商店的团队"
+  },
+  "compare.bestfor.deploygate": {
+    "message": "想要托管分发、崩溃报告和免账号安装链接的团队"
+  },
+  "compare.bestfor.firebase": {
+    "message": "已经在使用 Firebase，想要免费分发加 Crashlytics 的团队"
+  },
+  "compare.bestfor.pgyer": {
+    "message": "需要托管全球分发和中国市场服务的团队"
+  },
+  "compare.dimension.api": {
+    "message": "REST API 与 CLI"
+  },
+  "compare.dimension.channels": {
+    "message": "渠道与版本"
+  },
+  "compare.dimension.ci": {
+    "message": "fastlane 与 CI"
+  },
+  "compare.dimension.data": {
+    "message": "构建存放在哪里"
+  },
+  "compare.dimension.deployment": {
+    "message": "部署方式"
+  },
+  "compare.dimension.devices": {
+    "message": "iOS UDID 与设备"
+  },
+  "compare.dimension.diagnostics": {
+    "message": "崩溃诊断"
+  },
+  "compare.dimension.install": {
+    "message": "安装页与二维码"
+  },
+  "compare.dimension.license": {
+    "message": "许可证"
+  },
+  "compare.dimension.limits": {
+    "message": "测试者与存储限制"
+  },
+  "compare.dimension.platforms": {
+    "message": "支持平台"
+  },
+  "compare.dimension.pricing": {
+    "message": "定价模式"
+  },
+  "compare.dimension.sdk": {
+    "message": "应用内更新 SDK"
+  },
+  "compare.dimension.teams": {
+    "message": "团队与权限控制"
+  },
+  "compare.dimension.teardown": {
+    "message": "包解析"
+  },
+  "compare.dimension.webhooks": {
+    "message": "Webhook 通知"
+  },
+  "compare.z.platforms": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS"
+  },
+  "compare.z.webhooks": {
+    "message": "上传、下载与更新日志事件；Slack、Discord、飞书、钉钉、企业微信"
+  },
+  "compare.state.yes": {
+    "message": "是"
+  },
+  "compare.state.partly": {
+    "message": "部分"
+  },
+  "compare.state.no": {
+    "message": "否"
+  },
+  "compare.state.info": {
+    "message": "说明"
+  },
+  "compare.advantage.legend": {
+    "message": "高亮单元格表示该事实下有文档可查的优势；无高亮表示两者相当。"
+  },
+  "compare.group.setup": {
+    "message": "部署与许可"
+  },
+  "compare.group.distribution": {
+    "message": "分发能力"
+  },
+  "compare.group.developer": {
+    "message": "开发者集成"
+  },
+  "compare.group.operations": {
+    "message": "团队与诊断"
+  },
+  "compare.type.app-center": {
+    "message": "已退役的 Microsoft SaaS"
+  },
+  "compare.app-center.deployment": {
+    "message": "仅云端；未文档化自托管选项"
+  },
+  "compare.app-center.license": {
+    "message": "专有 SaaS；仅 SDK 开源"
+  },
+  "compare.app-center.platforms": {
+    "message": "Android、iOS、macOS、UWP、WPF 与 WinForms；无 Linux 目标"
+  },
+  "compare.app-center.channels": {
+    "message": "私有、公开与共享群组；没有渠道层级"
+  },
+  "compare.app-center.install": {
+    "message": "网页安装门户、邮件链接，部分页面有二维码"
+  },
+  "compare.app-center.devices": {
+    "message": "收集 UDID、注册到 Apple，并自动为已有 IPA 重新签名"
+  },
+  "compare.app-center.api": {
+    "message": "带 Swagger 的 REST API 与 CLI；无 GraphQL"
+  },
+  "compare.app-center.ci": {
+    "message": "托管构建、Azure DevOps 任务、Jenkins 插件与 fastlane 插件"
+  },
+  "compare.app-center.webhooks": {
+    "message": "仅 Slack 和 Teams；其他目标需要 Azure Function 中转"
+  },
+  "compare.app-center.sdk": {
+    "message": "带强制更新 dialog 的应用内更新；若干平台不支持"
+  },
+  "compare.app-center.teams": {
+    "message": "Azure AD 安全组可直接映射到分发群组"
+  },
+  "compare.app-center.data": {
+    "message": "仅在美国处理、多租户共享存储；无隔离存储或客户自管密钥"
+  },
+  "compare.app-center.diagnostics": {
+    "message": "内置崩溃与错误诊断，支持 dSYM 与 mapping.txt 符号化"
+  },
+  "compare.app-center.teardown": {
+    "message": "上传 dSYM 与 ProGuard 映射用于符号化，不是包解析"
+  },
+  "compare.app-center.limits": {
+    "message": "每群组 30,000 人、每应用 100 个群组、4 GB 压缩包；服务已退役"
+  },
+  "compare.app-center.pricing": {
+    "message": "未文档化 Distribute 单独价格；服务于 2025 年 3 月 31 日退役"
+  },
+  "compare.app-center.z1": {
+    "message": "你需要一个仍在运营、可自托管且归自己掌控的分发服务。"
+  },
+  "compare.app-center.z2": {
+    "message": "你希望构建产物、测试者和数据都留在自己的环境里。"
+  },
+  "compare.app-center.z3": {
+    "message": "你想要包解析、备份以及可推送到任意通知服务的 Webhook。"
+  },
+  "compare.app-center.o1": {
+    "message": "你曾使用对已上传 IPA 自动重新签名的能力。"
+  },
+  "compare.app-center.o2": {
+    "message": "你曾依赖 Azure AD 安全组直接映射到测试者群组。"
+  },
+  "compare.app-center.o3": {
+    "message": "你需要带符号化的内置崩溃诊断。"
+  },
+  "compare.app-center.chooseOtherTitle": {
+    "message": "App Center 当年更强的方面"
+  },
+  "compare.app-center.faq1q": {
+    "message": "App Center Distribute 还能用吗？"
+  },
+  "compare.app-center.faq2q": {
+    "message": "团队曾经可以自托管 App Center Distribute 吗？"
+  },
+  "compare.app-center.faq3q": {
+    "message": "微软推荐用什么替代？"
+  },
+  "compare.app-center.faq1a": {
+    "message": "不能。Visual Studio App Center 已于 2025 年 3 月 31 日退役，登录和 API 调用随即停止。仅 Analytics 与 Diagnostics 保留，并延长到 2027 年 3 月底。"
+  },
+  "compare.app-center.faq2a": {
+    "message": "没有文档化的自托管选项。它是微软第一方 Azure 多租户服务，所有分发数据都在美国处理，没有隔离的数据存储。"
+  },
+  "compare.app-center.faq3a": {
+    "message": "iOS 测试构建使用 TestFlight，Android 测试构建使用 Google Play Console，自动化商店分发使用 Azure Pipelines 任务，Microsoft Store 应用使用 Partner Center Package Flights。"
+  },
+  "compare.app-center.tagline": {
+    "message": "微软已于 2025 年停止 App Center 分发服务，仅保留 Analytics 与 Diagnostics 到 2027 年 3 月。本页对比 Zealot 与 App Center Distribute 当年的能力。"
+  },
+  "compare.app-center.shortAnswer": {
+    "message": "App Center Distribute 已于 2025 年 3 月 31 日停止服务，微软建议 iOS 测试者转向 TestFlight、Android 测试者转向 Google Play Console。退役前它提供托管分发、iOS 自动重新签名、Azure AD 群组和内置崩溃诊断。Zealot CE 是仍在运营的自托管开源替代方案，不限用户和安装次数。"
+  },
+  "compare.app-center.seo.title": {
+    "message": "Zealot 对比 App Center（已退役）"
+  },
+  "compare.app-center.seo.description": {
+    "message": "微软已于 2025 年停止 App Center 分发服务，仅保留 Analytics 与 Diagnostics 到 2027 年 3 月。本页对比 Zealot 与 App Center Distribute 当年的能力。"
   }
 }
