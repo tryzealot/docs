@@ -8,6 +8,7 @@ import { ArrowRightIcon } from "@site/src/components/ui/Icons";
 const PRICING_CAMPAIGN =
   "?utm_source=zealot-ce&utm_medium=in-app&utm_campaign=pro-upsell";
 const PRICING_HREF = `/pricing${PRICING_CAMPAIGN}`;
+const PRICING_COMPARE_HREF = `${PRICING_HREF}#comparison`;
 const LICENSE_GUIDE = "/docs/next/self-hosted/configuration/license";
 
 function PricingCta(): JSX.Element {
@@ -61,7 +62,7 @@ export default function ProPage(): ReactNode {
           <div className="flex flex-wrap items-center gap-6">
             <PricingCta />
             <Link
-              to={PRICING_HREF}
+              to={PRICING_COMPARE_HREF}
               className="text-sm font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
             >
               <Translate id="pro.hero.compare">

@@ -24,7 +24,7 @@ function ComparisonCell({ value }: { value: boolean | string }): JSX.Element {
 
 export function FeatureComparison(): JSX.Element {
   return (
-    <section className="w-full max-w-4xl mx-auto">
+    <section className="w-full max-w-4xl mx-auto" id="comparison">
       <div className="mb-6 text-center">
         <h2 className="m-0 text-2xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
           <Translate id="pricing.compare.title">Compare Plans</Translate>

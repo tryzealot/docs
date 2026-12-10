@@ -156,6 +156,11 @@ for (const [locale, config] of Object.entries(pages)) {
       }
     }
   }
+  if (!pricingHrefs.some((href) => href.includes("#comparison"))) {
+    problems.push(
+      `${locale}: /pro "Compare Community and Pro" must jump to the comparison table.`,
+    );
+  }
   if (main.includes("takes a few minutes") || main.includes("几分钟就能读完")) {
     problems.push(`${locale}: /pro claims an unverified setup effort.`);
   }
@@ -220,6 +225,11 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     continue;
   }
   const html = readFileSync(config.path, "utf8");
+  if (!html.includes('id="comparison"')) {
+    problems.push(
+      `${locale}: /pricing comparison table is missing the "comparison" anchor.`,
+    );
+  }
   if (!html.includes(config.href)) {
     problems.push(`${locale}: /pricing has no entry point to /pro.`);
   }
