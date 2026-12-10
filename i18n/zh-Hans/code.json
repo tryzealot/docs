@@ -363,8 +363,7 @@
     "description": "Multi-Platform feature title"
   },
   "homepage.feature.multiPlatform.description": {
-    "message": "支持 Android、iOS、macOS、Windows 和 Linux 应用，一个平台满足所有需求。",
-    "description": "Multi-Platform feature description"
+    "message": "支持 Android、iOS、macOS、Windows、Linux 和鸿蒙应用，一个平台满足所有需求。"
   },
   "homepage.feature.cicd.title": {
     "message": "CI/CD 持续集成",
@@ -399,10 +398,10 @@
     "description": "Secure & Private feature description"
   },
   "homepage.seo.title": {
-    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务"
+    "message": "私有化部署 Android、iOS、macOS、Windows、Linux 和鸿蒙应用托管服务"
   },
   "homepage.seo.description": {
-    "message": "私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务"
+    "message": "私有化部署 Android、iOS、macOS、Windows、Linux 和鸿蒙应用托管服务"
   },
   "theme.tags.tagsPageTitle": {
     "message": "标签",
@@ -1088,7 +1087,7 @@
     "message": "返回专业版介绍"
   },
   "pro.benchmark.tested": {
-    "message": "测试时间 2026-12-01 02:41 UTC。"
+    "message": "测试时间 {date}。"
   },
   "checkout.error.unknownPlan": {
     "message": "该套餐在当前商店不可用，请从定价页面选择套餐。"
@@ -1098,5 +1097,368 @@
   },
   "checkout.success.emailOnly": {
     "message": "付款已成功。License Token 和交付链接已经发送到你的邮箱，可以直接使用。"
+  },
+  "pro.benchmark.figure.legend.ruby": {
+    "message": "纯 Ruby"
+  },
+  "pro.benchmark.figure.legend.native": {
+    "message": "原生扩展"
+  },
+  "pro.benchmark.figure.note": {
+    "message": "每一行按该行自身的纯 Ruby 耗时归一化，因此条形只在本行内可比。越短越好。"
+  },
+  "homepage.hero.kicker.open": {
+    "message": "开源"
+  },
+  "homepage.hero.kicker.selfHosted": {
+    "message": "自托管"
+  },
+  "homepage.hero.kicker.platforms": {
+    "message": "6 个平台"
+  },
+  "homepage.hero.title.1": {
+    "message": "持续交付一切。"
+  },
+  "homepage.hero.title.2": {
+    "message": "自动化应用生命周期。"
+  },
+  "homepage.hero.lead": {
+    "message": "自托管的应用分发服务，支持 Android、iOS、macOS、Windows、Linux 和鸿蒙。上传构建、组织测试渠道、分享安装链接，并把发布流程接入 CI 与通知。"
+  },
+  "homepage.hero.step.0": {
+    "message": "应用"
+  },
+  "homepage.hero.step.1": {
+    "message": "渠道"
+  },
+  "homepage.hero.step.2": {
+    "message": "版本"
+  },
+  "homepage.hero.fact.deploy": {
+    "message": "Docker · Kubernetes · Nomad"
+  },
+  "homepage.hero.fact.unlimited": {
+    "message": "不限用户数、应用数与安装量"
+  },
+  "homepage.hero.log.upload": {
+    "message": "POST /apps/demo/channels/beta"
+  },
+  "homepage.hero.log.install": {
+    "message": "GET /install?channel=beta"
+  },
+  "homepage.hero.log.notify": {
+    "message": "webhook → 通知服务"
+  },
+  "homepage.flow.kicker": {
+    "message": "工作原理"
+  },
+  "homepage.flow.title": {
+    "message": "一个应用。多个渠道。一个闭环。"
+  },
+  "homepage.flow.pause": {
+    "message": "暂停动画"
+  },
+  "homepage.flow.play": {
+    "message": "播放动画"
+  },
+  "homepage.flow.aria": {
+    "message": "构建从 CI 进入一个应用，再进入容纳多个渠道的容器，供测试者安装。反馈从测试者到开发者，再回到 CI。"
+  },
+  "homepage.flow.ci.kicker": {
+    "message": "CI / 构建"
+  },
+  "homepage.flow.ci.title": {
+    "message": "你的流水线"
+  },
+  "homepage.flow.zealot.kicker": {
+    "message": "ZEALOT"
+  },
+  "homepage.flow.zealot.title": {
+    "message": "版本与渠道"
+  },
+  "homepage.flow.testers.kicker": {
+    "message": "测试者"
+  },
+  "homepage.flow.loop": {
+    "message": "反馈 → 开发者 → CI"
+  },
+  "homepage.flow.caption.0": {
+    "message": "一个应用容纳所有方案、渠道和版本。"
+  },
+  "homepage.flow.caption.1": {
+    "message": "一次上传到达带有独立 key 的渠道容器。"
+  },
+  "homepage.flow.caption.2": {
+    "message": "测试者获取上传到自己渠道的构建。"
+  },
+  "homepage.flow.caption.3": {
+    "message": "反馈回到开发者，再回到 CI 构建下一个版本。"
+  },
+  "homepage.flow.mobile.0": {
+    "message": "CI 为目标渠道产出一个构建。"
+  },
+  "homepage.flow.mobile.1": {
+    "message": "一个应用管理多个渠道，每个渠道有独立的 key。"
+  },
+  "homepage.flow.mobile.2": {
+    "message": "测试者从版本详情安装，反馈回到 CI。"
+  },
+  "homepage.features.kicker": {
+    "message": "功能"
+  },
+  "homepage.features.title": {
+    "message": "一次发布所需的一切，都在这里。"
+  },
+  "homepage.editions.kicker": {
+    "message": "两种运行方式"
+  },
+  "homepage.editions.title": {
+    "message": "从社区版开始，需要时再启用专业版。"
+  },
+  "homepage.editions.community": {
+    "message": "社区版"
+  },
+  "homepage.editions.communityLink": {
+    "message": "阅读快速开始 →"
+  },
+  "homepage.editions.pro": {
+    "message": "专业版"
+  },
+  "homepage.editions.proLink": {
+    "message": "了解 Zealot 专业版 →"
+  },
+  "homepage.cta.title": {
+    "message": "把发布留在自己的基础设施上。"
+  },
+  "homepage.cta.body": {
+    "message": "把构建、渠道和测试者汇聚到一个自托管服务。开始使用无需注册账号。"
+  },
+  "homepage.hero.stars.label": {
+    "message": "GitHub Star 数"
+  },
+  "homepage.hero.out.ready": {
+    "message": "Zealot 已在 8080 端口就绪"
+  },
+  "homepage.hero.cmd.upload": {
+    "message": "curl -F file=@release.zip /api/channels/beta"
+  },
+  "homepage.hero.cmd.install": {
+    "message": "share https://zealot.example.com/install/8f3c"
+  },
+  "homepage.flow.artifact": {
+    "message": "构建产物"
+  },
+  "homepage.flow.channel.0": {
+    "message": "Android · Beta"
+  },
+  "homepage.flow.channel.1": {
+    "message": "iOS · Internal"
+  },
+  "homepage.flow.channel.2": {
+    "message": "macOS · Stable"
+  },
+  "homepage.flow.zealot.meta": {
+    "message": "已签名 · 变更记录 · 元信息"
+  },
+  "homepage.flow.zealot.ops": {
+    "message": "保留策略 · 回滚"
+  },
+  "homepage.hero.app.line.0": {
+    "message": "名称：Zealot Demo"
+  },
+  "homepage.hero.app.line.1": {
+    "message": "标识：com.zealot.demo"
+  },
+  "homepage.hero.app.line.2": {
+    "message": "方案：Debug · Release"
+  },
+  "homepage.hero.app.out.0": {
+    "message": "应用已创建 · 预设已生成"
+  },
+  "homepage.hero.channel.line.0": {
+    "message": "Android Production · key 1XmpC"
+  },
+  "homepage.hero.channel.line.1": {
+    "message": "iOS AdHoc · key 7Kq2B"
+  },
+  "homepage.hero.channel.line.2": {
+    "message": "macOS Stable · key 3Rt9A"
+  },
+  "homepage.hero.channel.out.0": {
+    "message": "3 个渠道 · 一个应用 · 各自的 key"
+  },
+  "homepage.hero.release.line.0": {
+    "message": "版本 v1.4.2 (128)"
+  },
+  "homepage.hero.release.line.1": {
+    "message": "发往 Android Production · iOS AdHoc"
+  },
+  "homepage.hero.release.line.2": {
+    "message": "链接 /channels/1XmpC/releases/42"
+  },
+  "homepage.hero.release.out.0": {
+    "message": "测试者打开版本详情"
+  },
+  "homepage.hero.release.out.1": {
+    "message": "二维码 · 安装链接 · webhook"
+  },
+  "homepage.flow.app.kicker": {
+    "message": "ZEALOT · 应用"
+  },
+  "homepage.flow.app.title": {
+    "message": "一个应用"
+  },
+  "homepage.flow.app.chip": {
+    "message": "方案 · 渠道 · 版本"
+  },
+  "homepage.flow.app.meta": {
+    "message": "渠道 key · 构建保留数"
+  },
+  "homepage.flow.app.install": {
+    "message": "安装链接 · 二维码"
+  },
+  "homepage.flow.app.hooks": {
+    "message": "webhook · 调试文件"
+  },
+  "homepage.flow.dev.kicker": {
+    "message": "开发者"
+  },
+  "homepage.flow.dev.body": {
+    "message": "接收反馈 · 修改代码"
+  },
+  "homepage.flow.builds.kicker": {
+    "message": "渠道"
+  },
+  "homepage.coverage.kicker": {
+    "message": "场景覆盖"
+  },
+  "homepage.coverage.title": {
+    "message": "多应用、多渠道、覆盖每个平台。"
+  },
+  "homepage.coverage.pause": {
+    "message": "暂停动画"
+  },
+  "homepage.coverage.play": {
+    "message": "播放动画"
+  },
+  "homepage.coverage.aria": {
+    "message": "一个 Zealot 实例上运行多个应用，每个应用拥有自己的渠道，覆盖 Android、iOS、macOS、Windows、Linux 和鸿蒙的测试者。"
+  },
+  "homepage.coverage.appLabel": {
+    "message": "应用"
+  },
+  "homepage.coverage.channelsLabel": {
+    "message": "渠道"
+  },
+  "homepage.coverage.app.0": {
+    "message": "消费者应用"
+  },
+  "homepage.coverage.app.1": {
+    "message": "内部工具"
+  },
+  "homepage.coverage.app.2": {
+    "message": "客户 SDK"
+  },
+  "homepage.coverage.channel.0": {
+    "message": "Android · Beta"
+  },
+  "homepage.coverage.channel.1": {
+    "message": "iOS · Internal"
+  },
+  "homepage.coverage.channel.2": {
+    "message": "macOS · Stable"
+  },
+  "homepage.coverage.channel.3": {
+    "message": "Windows · Release"
+  },
+  "homepage.coverage.channel.4": {
+    "message": "Linux · Stable"
+  },
+  "homepage.coverage.channel.5": {
+    "message": "HarmonyOS · Beta"
+  },
+  "homepage.coverage.caption.0": {
+    "message": "简单的分发从一个应用、一个渠道开始。"
+  },
+  "homepage.coverage.caption.1": {
+    "message": "Zealot 在一个实例上运行多个应用。"
+  },
+  "homepage.coverage.caption.2": {
+    "message": "每个应用的渠道再分发到测试者使用的各个平台。"
+  },
+  "homepage.coverage.mobile.0": {
+    "message": "一个 Zealot 实例上运行多个应用。"
+  },
+  "homepage.coverage.mobile.1": {
+    "message": "每个应用管理多个渠道。"
+  },
+  "homepage.coverage.mobile.2": {
+    "message": "渠道覆盖各大平台。"
+  },
+  "homepage.dev.kicker": {
+    "message": "开发者友好"
+  },
+  "homepage.dev.title": {
+    "message": "用你已经在用的工具自动化发布。"
+  },
+  "homepage.dev.rest.title": {
+    "message": "REST API"
+  },
+  "homepage.dev.rest.body": {
+    "message": "用自己的脚本和内部工具上传构建、查询版本。"
+  },
+  "homepage.dev.channelKey.title": {
+    "message": "渠道 Key"
+  },
+  "homepage.dev.channelKey.body": {
+    "message": "面向 CI 上传和渠道读取的限定凭据，无需用户 API Token。"
+  },
+  "homepage.dev.sdk.title": {
+    "message": "SDK 与 fastlane"
+  },
+  "homepage.dev.sdk.body": {
+    "message": "提供 iOS、Android SDK 和 fastlane 插件，自动构建发布。"
+  },
+  "homepage.dev.webhook.title": {
+    "message": "网络钩子"
+  },
+  "homepage.dev.webhook.body": {
+    "message": "用 JSON POST 请求把上传和下载事件发送到任意服务。"
+  },
+  "homepage.coverage.intro": {
+    "message": "简单的分发方式"
+  },
+  "homepage.coverage.introSub": {
+    "message": "一个应用 · 一个渠道"
+  },
+  "homepage.coverage.row.0": {
+    "message": "一个应用"
+  },
+  "homepage.coverage.row.1": {
+    "message": "一个渠道"
+  },
+  "homepage.coverage.row.2": {
+    "message": "一个平台"
+  },
+  "homepage.coverage.panelTitle": {
+    "message": "Zealot — 场景覆盖"
+  },
+  "homepage.coverage.tag.apps": {
+    "message": "多应用"
+  },
+  "homepage.coverage.tag.channels": {
+    "message": "多渠道"
+  },
+  "homepage.coverage.node.0": {
+    "message": "Beta"
+  },
+  "homepage.coverage.node.1": {
+    "message": "Internal"
+  },
+  "homepage.coverage.node.2": {
+    "message": "Stable"
+  },
+  "homepage.coverage.caption.3": {
+    "message": "每一次安装都命中所对应平台的构建。"
   }
 }

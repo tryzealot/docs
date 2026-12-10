@@ -1,153 +1,262 @@
-import React, { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import Translate, { translate } from "@docusaurus/Translate";
-import ThemedImage from "@theme/ThemedImage";
+import Translate from "@docusaurus/Translate";
 
+import GitHubStars from "./GitHubStars";
 import styles from "./styles.module.css";
 
+type Line = { id: string; message: string };
+
+type Step = {
+  id: string;
+  label: string;
+  commandTitle: string;
+  outputTitle: string;
+  command: Line[];
+  output: Line[];
+};
+
+// The steps are the objects a Zealot user actually works with. Each window
+// shows the fields and channels of that object, not an invented API call.
+const STEPS: Step[] = [
+  {
+    id: "homepage.hero.step.0",
+    label: "App",
+    commandTitle: "app",
+    outputTitle: "created",
+    command: [
+      { id: "homepage.hero.app.line.0", message: "name: Zealot Demo" },
+      {
+        id: "homepage.hero.app.line.1",
+        message: "identifier: com.zealot.demo",
+      },
+      { id: "homepage.hero.app.line.2", message: "schemes: Debug · Release" },
+    ],
+    output: [
+      { id: "homepage.hero.app.out.0", message: "App ready · presets created" },
+    ],
+  },
+  {
+    id: "homepage.hero.step.1",
+    label: "Channel",
+    commandTitle: "channels",
+    outputTitle: "keys",
+    command: [
+      {
+        id: "homepage.hero.channel.line.0",
+        message: "Android Production · key 1XmpC",
+      },
+      { id: "homepage.hero.channel.line.1", message: "iOS AdHoc · key 7Kq2B" },
+      {
+        id: "homepage.hero.channel.line.2",
+        message: "macOS Stable · key 3Rt9A",
+      },
+    ],
+    output: [
+      {
+        id: "homepage.hero.channel.out.0",
+        message: "3 channels · one App · independent keys",
+      },
+    ],
+  },
+  {
+    id: "homepage.hero.step.2",
+    label: "Release",
+    commandTitle: "release",
+    outputTitle: "detail",
+    command: [
+      { id: "homepage.hero.release.line.0", message: "Release v1.4.2 (128)" },
+      {
+        id: "homepage.hero.release.line.1",
+        message: "to Android Production · iOS AdHoc",
+      },
+      {
+        id: "homepage.hero.release.line.2",
+        message: "link /channels/1XmpC/releases/42",
+      },
+    ],
+    output: [
+      {
+        id: "homepage.hero.release.out.0",
+        message: "Testers open the release detail",
+      },
+      {
+        id: "homepage.hero.release.out.1",
+        message: "QR code · install link · webhook",
+      },
+    ],
+  },
+];
+
+function Lines({
+  lines,
+  prefix,
+}: {
+  lines: Line[];
+  prefix?: ReactNode;
+}): ReactNode {
+  return (
+    <code>
+      {lines.map((line, index) => (
+        <span key={line.id}>
+          {index > 0 ? "\n" : ""}
+          {prefix}
+          <Translate id={line.id}>{line.message}</Translate>
+        </span>
+      ))}
+    </code>
+  );
+}
+
 export default function HomepageHeader() {
-  const { i18n } = useDocusaurusContext();
-  const currentLocale = i18n.currentLocale;
-  const imgPath = currentLocale === "en" ? "/img" : `/img/${currentLocale}`;
+  const [active, setActive] = useState(0);
+
+  // Verdaccio-style demo: the step advances on a timer, and clicking a step
+  // selects it and restarts the timer. Reduced-motion readers keep control
+  // by clicking without the automatic rotation.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setActive((current) => (current + 1) % STEPS.length),
+      4200,
+    );
+    return () => window.clearInterval(timer);
+  }, [active]);
+
+  const step = STEPS[active];
 
   return (
-    <header className={clsx("hero", styles.heroBanner)}>
-      <div className="container">
-        <div className={styles.heroContent}>
-          <div className={styles.heroText}>
-            <h1 className={styles.heroTitle}>
-              <Translate
-                id="homepage.header.title"
-                description="The main title for homepage"
-              >
-                Self-hosted Beta App Distribution
+    <header className={styles.banner}>
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          <div className={styles.intro}>
+            <div className={styles.kickers}>
+              <span className={clsx(styles.kicker, styles.kickerStrong)}>
+                <Translate id="homepage.hero.kicker.open">
+                  Open source
+                </Translate>
+              </span>
+              <span className={styles.kicker}>
+                <Translate id="homepage.hero.kicker.selfHosted">
+                  Self-hosted
+                </Translate>
+              </span>
+              <span className={styles.kicker}>
+                <Translate id="homepage.hero.kicker.platforms">
+                  6 platforms
+                </Translate>
+              </span>
+            </div>
+
+            <h1 className={styles.title}>
+              <Translate id="homepage.hero.title.1">
+                Continuous everything.
               </Translate>
+              <span className={styles.accent}>
+                <Translate id="homepage.hero.title.2">
+                  Automate the lifecycle of your apps.
+                </Translate>
+              </span>
             </h1>
-            <p className={styles.heroSubtitle}>
-              <Translate
-                id="homepage.header.subtitle"
-                description="The subtitle description for homepage"
-              >
-                Deploy and distribute your Android, iOS, macOS, Windows and
-                Linux apps with ease. Open source, self-hosted solution for
-                managing beta releases and app lifecycle.
+
+            <p className={styles.lead}>
+              <Translate id="homepage.hero.lead">
+                A self-hosted app distribution service for Android, iOS, macOS,
+                Windows, Linux and HarmonyOS. Upload builds, organize test
+                channels, share install links, and connect releases to CI and
+                notifications.
               </Translate>
             </p>
-            <div className={styles.heroButtons}>
+
+            <div className={styles.actions}>
               <Link
                 className={clsx(
                   "button button--primary button--lg",
-                  styles.primaryButton,
+                  styles.primary,
                 )}
                 to="/docs/user-guide/"
               >
-                <Translate
-                  id="homepage.button.getStarted"
-                  description="Get started button text"
-                >
+                <Translate id="homepage.button.getStarted">
                   Get Started
                 </Translate>
               </Link>
-              <Link
-                className={clsx(
-                  "button button--outline button--lg",
-                  styles.secondaryButton,
-                )}
-                href="https://github.com/tryzealot/zealot"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  style={{ marginRight: "8px" }}
-                >
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-                <Translate
-                  id="homepage.button.viewOnGitHub"
-                  description="View on GitHub button text"
-                >
-                  View on GitHub
+              <GitHubStars />
+            </div>
+
+            <div className={styles.facts}>
+              <span>
+                <Translate id="homepage.hero.fact.deploy">
+                  Docker · Kubernetes · Nomad
                 </Translate>
-              </Link>
+              </span>
+              <span className={styles.factDot} aria-hidden="true">
+                ·
+              </span>
+              <span>
+                <Translate id="homepage.hero.fact.unlimited">
+                  Unlimited users, apps &amp; installs
+                </Translate>
+              </span>
             </div>
           </div>
-          <div className={styles.heroVisual}>
-            <div className={styles.showcaseContainer}>
-              <div className={styles.showcaseImage}>
-                <ThemedImage
-                  alt={translate({
-                    id: "homepage.showcase.dashboardAlt",
-                    message: "Zealot Dashboard Preview",
-                    description: "Alt text for dashboard preview image",
-                  })}
-                  sources={{
-                    light: `${imgPath}/showcase-light.png`,
-                    dark: `${imgPath}/showcase-dark.png`,
-                  }}
-                  className={styles.dashboardPreview}
+
+          <div className={styles.demo}>
+            <div className={styles.steps}>
+              {STEPS.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={clsx(
+                    styles.step,
+                    index === active && styles.stepActive,
+                  )}
+                  aria-pressed={index === active}
+                  onClick={() => setActive(index)}
+                >
+                  <span className={styles.stepNumber}>0{index + 1}</span>
+                  <span className={styles.stepLabel}>
+                    <Translate id={item.id}>{item.label}</Translate>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.window}>
+              <div className={styles.windowBar}>
+                <span className={styles.dots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.windowTitle}>{step.commandTitle}</span>
+              </div>
+              <pre className={styles.code} key={`cmd-${active}`}>
+                <Lines
+                  lines={step.command}
+                  prefix={<span className={styles.prompt}>› </span>}
                 />
+              </pre>
+            </div>
+
+            <div className={styles.window}>
+              <div className={styles.windowBar}>
+                <span className={styles.dots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.windowTitle}>{step.outputTitle}</span>
               </div>
-              <div className={styles.showcaseStats}>
-                <div className={styles.showcaseStat}>
-                  <span className={styles.showcaseNumber}>5+</span>
-                  <span className={styles.showcaseLabel}>
-                    <Translate
-                      id="homepage.showcase.platforms"
-                      description="Supported platforms count"
-                    >
-                      Platforms
-                    </Translate>
-                  </span>
-                </div>
-                <div className={styles.showcaseStat}>
-                  <span className={styles.showcaseNumber}>∞</span>
-                  <span className={styles.showcaseLabel}>
-                    <Translate
-                      id="homepage.showcase.apps"
-                      description="Unlimited apps"
-                    >
-                      Apps
-                    </Translate>
-                  </span>
-                </div>
-                <div className={styles.showcaseStat}>
-                  <span className={styles.showcaseNumber}>100%</span>
-                  <span className={styles.showcaseLabel}>
-                    <Translate
-                      id="homepage.showcase.openSource"
-                      description="Open source"
-                    >
-                      Open Source
-                    </Translate>
-                  </span>
-                </div>
-              </div>
-              <div className={styles.platformBadges}>
-                <div className={styles.platformBadge}>
-                  <span className={styles.platformIcon}>🤖</span>
-                  <span className={styles.platformName}>Android</span>
-                </div>
-                <div className={styles.platformBadge}>
-                  <span className={styles.platformIcon}>🍎</span>
-                  <span className={styles.platformName}>iOS</span>
-                </div>
-                <div className={styles.platformBadge}>
-                  <span className={styles.platformIcon}>💻</span>
-                  <span className={styles.platformName}>macOS</span>
-                </div>
-                <div className={styles.platformBadge}>
-                  <span className={styles.platformIcon}>🪟</span>
-                  <span className={styles.platformName}>Windows</span>
-                </div>
-                <div className={styles.platformBadge}>
-                  <span className={styles.platformIcon}>🐧</span>
-                  <span className={styles.platformName}>Linux</span>
-                </div>
-              </div>
+              <pre
+                className={clsx(styles.code, styles.log)}
+                key={`out-${active}`}
+              >
+                <Lines
+                  lines={step.output}
+                  prefix={<span className={styles.status}>✓ </span>}
+                />
+              </pre>
             </div>
           </div>
         </div>

@@ -36,6 +36,9 @@ jobs:
       - name: Check Enterprise inquiry form
         run: pnpm test:pricing
 
+      - name: Check figure data and strings
+        run: pnpm test:figures
+
       - name: Update CNAME
         run: echo ${{ secrets.CNAME }} > ./build/CNAME
 

@@ -8,6 +8,7 @@
     "start:zh-Hans": "docusaurus start --locale zh-Hans",
     "build": "docusaurus build",
     "test:css": "node scripts/check-tailwind-cascade.mjs",
+    "test:figures": "node scripts/check-figures.mjs",
     "test:pricing-source": "node scripts/check-pricing-source.mjs",
     "test:pricing-plans": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-pricing-plans.mjs",
     "test:paddle": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-paddle-integration.mjs",

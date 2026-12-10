@@ -39,6 +39,18 @@
   --zealot-primary-contrast: #ffffff;
   --zealot-primary-soft: rgba(74, 83, 135, 0.08);
   --zealot-primary-border: rgba(74, 83, 135, 0.35);
+
+  /*
+   * Figure tokens. `a` is the baseline (what we compare against), `b` is the
+   * new implementation, `muted` is for annotations. Figures read these and
+   * never hardcode a colour, so one figure serves both themes.
+   */
+  --fig-a: #b9bfd8;
+  --fig-b: #4a5387;
+  --fig-on-b: #ffffff;
+  --fig-muted: var(--zealot-text-muted);
+  --fig-track: var(--zealot-surface-subtle);
+  --fig-rule: var(--zealot-border);
 }
 
 [data-theme="dark"] {
@@ -60,8 +72,27 @@
   --zealot-primary-contrast: #161824;
   --zealot-primary-soft: rgba(163, 173, 231, 0.12);
   --zealot-primary-border: rgba(163, 173, 231, 0.4);
+
+  --fig-a: #666e99;
+  --fig-b: #a3ade7;
+  --fig-on-b: #161824;
+  --fig-muted: var(--zealot-text-muted);
+  --fig-track: var(--zealot-surface-subtle);
+  --fig-rule: var(--zealot-border);
 }
 
 .dropdown-separator {
   margin: 0.3rem 0;
+}
+
+/* The footer follows the docs' indigo family instead of Infima's default navy. */
+.footer {
+  --ifm-footer-background-color: #1c2145;
+  --ifm-footer-title-color: #ffffff;
+  --ifm-footer-link-color: rgba(255, 255, 255, 0.76);
+  --ifm-footer-link-hover-color: #c2c9ef;
+}
+
+[data-theme="dark"] .footer {
+  --ifm-footer-background-color: #11142b;
 }

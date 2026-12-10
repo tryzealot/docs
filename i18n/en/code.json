@@ -359,8 +359,7 @@
     "description": "Multi-Platform feature title"
   },
   "homepage.feature.multiPlatform.description": {
-    "message": "Support for Android, iOS, macOS, Windows, and Linux apps. One solution for all platforms.",
-    "description": "Multi-Platform feature description"
+    "message": "Support for Android, iOS, macOS, Windows, Linux and HarmonyOS apps. One solution for all platforms."
   },
   "homepage.feature.cicd.title": {
     "message": "CI/CD Integration",
@@ -395,10 +394,10 @@
     "description": "Secure & Private feature description"
   },
   "homepage.seo.title": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps."
+    "message": "Self-hosted app distribution for Android, iOS, macOS, Windows, Linux and HarmonyOS."
   },
   "homepage.seo.description": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps."
+    "message": "Self-hosted app distribution for Android, iOS, macOS, Windows, Linux and HarmonyOS."
   },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "system mode",

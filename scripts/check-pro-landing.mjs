@@ -52,6 +52,16 @@ const pages = {
   },
 };
 
+// The page prints the test date from the dataset, so the guard reads it from
+// the same file instead of pinning a copy that drifts.
+const benchmarkData = JSON.parse(
+  readFileSync(
+    join(process.cwd(), "src", "data", "figures", "appinfo-benchmark.json"),
+    "utf8",
+  ),
+);
+const testedAt = `${benchmarkData.generatedAt.slice(0, 16).replace("T", " ")} UTC`;
+
 const benchmarks = {
   en: {
     path: join(
@@ -70,7 +80,7 @@ const benchmarks = {
       "Ruby 4.0.10",
       "5 warmup and 30 measured iterations",
       "not uniformly lower",
-      "Tested on 2026-12-01 02:41 UTC",
+      `Tested on ${testedAt}`,
     ],
   },
   zh: {
@@ -91,7 +101,7 @@ const benchmarks = {
       "Ruby 4.0.10",
       "5 次预热、30 次测量",
       "并非总是更低",
-      "测试时间 2026-12-01 02:41 UTC",
+      `测试时间 ${testedAt}`,
     ],
   },
 };

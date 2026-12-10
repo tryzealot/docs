@@ -1,0 +1,222 @@
+.figure {
+  --flow-out: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--fig-rule);
+  border-radius: 12px;
+  background: var(--zealot-surface);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kicker {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fig-b);
+}
+
+.title {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ifm-font-color-base);
+}
+
+.control {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--fig-rule);
+  border-radius: 50%;
+  background: var(--zealot-surface);
+  color: var(--zealot-text-muted);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.stage {
+  padding: 12px 0 0;
+  opacity: var(--flow-out);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg text {
+  font-family: var(--ifm-font-family-base);
+}
+
+.track {
+  fill: none;
+  stroke: var(--fig-rule);
+  stroke-width: 1.5;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--fig-b);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.card {
+  fill: var(--zealot-surface);
+  stroke: var(--fig-rule);
+  stroke-width: 1;
+}
+
+.cardMain {
+  fill: var(--fig-b);
+}
+
+.cardKicker,
+.cardKickerMain {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.cardKicker {
+  fill: var(--fig-b);
+}
+
+.cardKickerMain {
+  fill: var(--fig-on-b);
+}
+
+.cardTitle,
+.cardTitleMain {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.cardTitle {
+  fill: var(--ifm-font-color-base);
+}
+
+.cardTitleMain {
+  fill: var(--fig-on-b);
+}
+
+.cardMono,
+.cardMonoMain {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12px;
+}
+
+.cardMono {
+  fill: var(--zealot-text-muted);
+}
+
+.cardMonoMain {
+  fill: var(--fig-on-b);
+  fill-opacity: 0.8;
+}
+
+.chip {
+  fill: var(--fig-on-b);
+  fill-opacity: 0.16;
+}
+
+.chipText {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--fig-on-b);
+}
+
+.inner {
+  fill: var(--zealot-surface);
+  stroke: var(--fig-rule);
+  stroke-width: 1;
+}
+
+.check {
+  fill: none;
+  stroke: var(--fig-b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caption {
+  display: grid;
+  align-items: center;
+  min-height: 2.8em;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--zealot-surface-subtle);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--zealot-text-muted);
+  opacity: var(--flow-out);
+}
+
+.caption > span {
+  grid-area: 1 / 1;
+}
+
+.mobileFlow {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobileStep {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border: 1px solid var(--fig-rule);
+  border-radius: 8px;
+}
+
+.mobileNumber {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  color: var(--fig-b);
+}
+
+.mobileText {
+  font-size: 14px;
+  color: var(--ifm-font-color-base);
+}
+
+@media (max-width: 640px) {
+  .figure {
+    padding: 18px;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .mobileFlow {
+    display: flex;
+  }
+}

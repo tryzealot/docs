@@ -3,19 +3,10 @@ import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 
-const rows = [
-  ["Android APK · 4.00 MB", "1563.10", "10.11", "154.6x", "8,991,055 → 47"],
-  [
-    "Android native-code APK · 22.42 MB",
-    "2783.57",
-    "40.98",
-    "67.9x",
-    "13,192,102 → 54",
-  ],
-  ["Android AAB · 3.62 MB", "213.99", "14.89", "14.4x", "186,307 → 43"],
-  ["iOS IPA · 42.7 KB", "3.96", "1.07", "3.7x", "4,625 → 77"],
-  ["macOS ZIP · 78.9 KB", "4.33", "3.00", "1.4x", "5,650 → 103"],
-] as const;
+import LatencyBars from "@site/src/components/figures/LatencyBars";
+import { benchmark, testedAt } from "@site/src/data/figures/appinfo-benchmark";
+
+const { rows } = benchmark;
 
 export default function AppinfoBenchmarkPage(): ReactNode {
   return (
@@ -53,6 +44,10 @@ export default function AppinfoBenchmarkPage(): ReactNode {
         </header>
 
         <section className="flex flex-col gap-4">
+          <div className="border border-[var(--zealot-border)] p-4 sm:p-6">
+            <LatencyBars rows={rows} />
+          </div>
+
           <div className="overflow-x-auto border border-[var(--zealot-border)]">
             <table className="m-0 w-full table border-collapse text-left text-sm [&_td]:border-0 [&_th]:border-0 [&_thead_tr]:border-t-0 [&_thead_tr]:border-b [&_thead_tr]:border-[var(--zealot-border)]">
               <thead className="bg-[var(--zealot-surface-subtle)]">
@@ -85,18 +80,27 @@ export default function AppinfoBenchmarkPage(): ReactNode {
                 </tr>
               </thead>
               <tbody>
-                {rows.map(([label, ruby, native, speedup, allocations]) => (
+                {rows.map((row) => (
                   <tr
-                    key={label}
+                    key={row.id}
                     className="border-t border-[var(--zealot-border)]"
                   >
-                    <td className="px-4 py-3">{label}</td>
-                    <td className="px-4 py-3 text-right">{ruby}</td>
-                    <td className="px-4 py-3 text-right font-medium">
-                      {native}
+                    <td className="px-4 py-3">
+                      {row.format} · {row.size}
                     </td>
-                    <td className="px-4 py-3 text-right">{speedup}</td>
-                    <td className="px-4 py-3 text-right">{allocations}</td>
+                    <td className="px-4 py-3 text-right">
+                      {row.rubyMs.toFixed(2)}
+                    </td>
+                    <td className="px-4 py-3 text-right font-medium">
+                      {row.nativeMs.toFixed(2)}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      {(row.rubyMs / row.nativeMs).toFixed(1)}×
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      {row.allocationsBefore.toLocaleString("en-US")} →{" "}
+                      {row.allocationsAfter}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -146,8 +150,11 @@ export default function AppinfoBenchmarkPage(): ReactNode {
 
         <footer className="flex flex-col gap-3 border-t border-[var(--zealot-border)] pt-8">
           <p className="m-0 text-sm text-[var(--zealot-text-muted)]">
-            <Translate id="pro.benchmark.tested">
-              Tested on 2026-12-01 02:41 UTC.
+            <Translate
+              id="pro.benchmark.tested"
+              values={{ date: testedAt(benchmark.generatedAt) }}
+            >
+              {"Tested on {date}."}
             </Translate>
           </p>
           <Link
