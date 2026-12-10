@@ -475,7 +475,7 @@
     "message": "价格"
   },
   "pricing.seo.description": {
-    "message": "适用于私有化部署 Android、iOS、macOS、Windows 和 Linux 应用托管服务的实惠价格计划。"
+    "message": "适用于私有化部署 Android、iOS、macOS、Windows、Linux 和鸿蒙应用托管服务的实惠价格计划。"
   },
   "pricing.plan.free.price": {
     "message": "免费"

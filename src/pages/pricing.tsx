@@ -18,7 +18,7 @@ export default function PricingPage(): ReactNode {
       description={translate({
         id: "pricing.seo.description",
         message:
-          "Affordable pricing plans for beta app distribution on Android, iOS, macOS, Windows, and Linux.",
+          "Affordable pricing plans for beta app distribution on Android, iOS, macOS, Windows, Linux and HarmonyOS.",
       })}
     >
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-12 sm:px-6 lg:py-16">
