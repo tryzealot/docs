@@ -8,7 +8,7 @@ import {
   usePaddlePrices,
 } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
-import { checkoutFailure } from "@site/src/lib/paddle";
+import { buildCheckoutSettings, checkoutFailure } from "@site/src/lib/paddle";
 import { formatPlanAmount } from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
 import {
@@ -236,15 +236,11 @@ export function PriceCards(): JSX.Element {
 
   const checkoutOptions: PaddleCheckoutOptions = {
     checkout: {
-      settings: {
-        variant: "multi-page",
-        displayMode: "overlay",
+      settings: buildCheckoutSettings({
         locale: i18n.currentLocale,
         theme: getActiveColorMode(),
-        allowLogout: false,
-        showAddTaxId: false,
         successUrl,
-      },
+      }),
     },
     eventCallback: (data: PaddleEvent) => {
       switch (data.name) {
@@ -321,15 +317,11 @@ export function PriceCards(): JSX.Element {
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
         customData: { priceId },
-        settings: {
-          variant: "multi-page",
-          displayMode: "overlay",
+        settings: buildCheckoutSettings({
           locale: i18n.currentLocale,
           theme: getActiveColorMode(),
-          allowLogout: false,
-          showAddTaxId: false,
           successUrl,
-        },
+        }),
       });
     },
     [paddle, i18n.currentLocale, successUrl],

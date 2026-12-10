@@ -4,9 +4,16 @@ import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import BrowserOnly from "@docusaurus/BrowserOnly";
 import Translate, { translate } from "@docusaurus/Translate";
-import { buttonClasses } from "@site/src/components/ui/Button";
+import {
+  OutlineButton,
+  PrimaryButton,
+  buttonClasses,
+} from "@site/src/components/ui/Button";
+import { buildPortalLinkRequest } from "@site/src/lib/paddle";
+import { getGatewayURL } from "@site/src/lib/config";
 import { ActivationStepsCard } from "@site/src/components/ui/CommercialBlocks";
 import {
+  AlertTriangleIcon,
   ArrowRightIcon,
   CheckCircleIcon,
   InfoCircleIcon,
@@ -14,11 +21,43 @@ import {
 } from "@site/src/components/ui/Icons";
 import type { TransactionData } from "@site/src/types";
 
+type PortalState = "idle" | "sending" | "sent" | "error";
+
 function SuccessClient(): ReactNode {
   const [isLoading, setIsLoading] = useState(true);
   const [missingSession, setMissingSession] = useState(false);
+  const [portalState, setPortalState] = useState<PortalState>("idle");
   const [transactionInfo, setTransactionInfo] =
     useState<TransactionData | null>(null);
+
+  const requestPortalLink = async () => {
+    setPortalState("sending");
+    try {
+      const request = buildPortalLinkRequest(
+        getGatewayURL(),
+        transactionInfo?.customerEmail,
+      );
+      if (!request) {
+        setPortalState("error");
+        return;
+      }
+
+      const response = await fetch(request.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: request.body,
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        status?: string;
+      } | null;
+      setPortalState(
+        response.ok && payload?.status === "accepted" ? "sent" : "error",
+      );
+    } catch (error) {
+      console.error("Failed to request a customer portal link", error);
+      setPortalState("error");
+    }
+  };
 
   useEffect(() => {
     const storedData = sessionStorage.getItem("paddleTransaction");
@@ -127,6 +166,47 @@ function SuccessClient(): ReactNode {
 
       <ActivationStepsCard />
 
+      {portalState === "sent" && (
+        <div
+          role="status"
+          className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-5 text-left space-y-2"
+        >
+          <h2 className="m-0 flex items-center gap-2 text-base font-semibold text-[var(--ifm-font-color-base)]">
+            <InfoCircleIcon className="h-5 w-5 text-[var(--ifm-color-primary)]" />
+            <Translate id="checkout.success.portal.sent.title">
+              Check your email
+            </Translate>
+          </h2>
+          <p className="m-0 text-sm leading-relaxed text-[var(--zealot-text-muted)]">
+            <Translate id="checkout.success.portal.sent.desc">
+              If a subscription exists for your purchase email, a secure
+              one-time sign-in link is on its way. Check your inbox and spam
+              folder.
+            </Translate>
+          </p>
+          <OutlineButton type="button" onClick={() => setPortalState("idle")}>
+            <Translate id="checkout.success.portal.done">Done</Translate>
+          </OutlineButton>
+        </div>
+      )}
+
+      {portalState === "error" && (
+        <div
+          role="alert"
+          className="w-full rounded-2xl border border-[rgba(var(--ifm-color-danger-rgb),0.4)] bg-[rgba(var(--ifm-color-danger-rgb),0.08)] p-5 text-left space-y-2"
+        >
+          <p className="m-0 flex items-center gap-2 text-sm text-[var(--ifm-color-danger-dark)] dark:text-[var(--ifm-color-danger-light)]">
+            <AlertTriangleIcon className="h-5 w-5" />
+            <Translate id="checkout.success.portal.error">
+              We could not request the sign-in link. Please try again.
+            </Translate>
+          </p>
+          <PrimaryButton type="button" onClick={requestPortalLink}>
+            <Translate id="checkout.success.portal.retry">Retry</Translate>
+          </PrimaryButton>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         <Link
           to="/claim"
@@ -137,6 +217,15 @@ function SuccessClient(): ReactNode {
             View License & Orders
           </Translate>
         </Link>
+        <OutlineButton
+          type="button"
+          onClick={requestPortalLink}
+          isLoading={portalState === "sending"}
+        >
+          <Translate id="checkout.success.manageSubscription">
+            Manage subscription
+          </Translate>
+        </OutlineButton>
         <Link
           to="/docs/self-hosted/configuration/license"
           className={buttonClasses({ variant: "outline", size: "md" })}

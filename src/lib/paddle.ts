@@ -3,6 +3,7 @@
  * React imports so the pricing guard can exercise them with plain Node.
  */
 import type {
+  PaddleCheckoutSettings,
   PaddleEvent,
   PaddlePricePreviewResponse,
 } from "@site/src/types";
@@ -65,6 +66,87 @@ export function extractPricePreview(
       : undefined;
 
   return { amounts, currencyCode };
+}
+
+/**
+ * Paddle Checkout accepts `zh-Hans` for Simplified Chinese (and `zh-TW` for
+ * Traditional Chinese); `zh` is not a supported locale. Docusaurus already
+ * uses `zh-Hans`, so this helper makes the contract explicit and keeps every
+ * other locale unchanged. See Paddle's Checkout settings locale enum.
+ */
+export function toPaddleLocale(locale: string): string {
+  return locale === "zh-Hans" ? "zh-Hans" : locale;
+}
+
+export interface CheckoutSettingsInput {
+  locale: string;
+  theme: "dark" | "light";
+  successUrl: string;
+}
+
+/**
+ * The single source of truth for checkout settings. Both Paddle.initialize()
+ * defaults and Paddle.Checkout.open() overrides must use this helper so a
+ * locale or theme fix cannot be applied to only one of them.
+ */
+export function buildCheckoutSettings({
+  locale,
+  theme,
+  successUrl,
+}: CheckoutSettingsInput): PaddleCheckoutSettings {
+  return {
+    variant: "multi-page",
+    displayMode: "overlay",
+    locale: toPaddleLocale(locale),
+    theme,
+    allowLogout: false,
+    showAddTaxId: false,
+    successUrl,
+  };
+}
+
+export interface PortalLinkRequest {
+  url: string;
+  body: string;
+}
+
+/**
+ * Build the gateway request that emails a signed one-time portal link.
+ * The gateway always answers the same way, so the caller cannot infer whether
+ * an account exists; the URL is derived only from the configured base URL.
+ */
+export function buildPortalLinkRequest(
+  gatewayBaseUrl: string,
+  email: string | undefined,
+): PortalLinkRequest | null {
+  const base = gatewayBaseUrl?.trim().replace(/\/+$/, "");
+  const normalizedEmail = email?.trim();
+  if (!base || !normalizedEmail) return null;
+
+  return {
+    url: `${base}/payments/portal-link`,
+    body: JSON.stringify({ email: normalizedEmail }),
+  };
+}
+
+/** Stable, safe reasons for a Paddle initialization failure. */
+export type PaddleInitErrorKind = "configuration" | "network" | "unknown";
+
+/**
+ * Classify a Paddle initialization failure without ever exposing raw error
+ * text. The returned value is a message key the UI maps to localized copy, so
+ * tokens, URLs, or internal hostnames in the original error cannot leak.
+ */
+export function resolvePaddleInitError(error: unknown): PaddleInitErrorKind {
+  if (!(error instanceof Error)) return "unknown";
+  const message = error.message.toLowerCase();
+  if (/token|not configured|configuration|unauthori[sz]ed/.test(message)) {
+    return "configuration";
+  }
+  if (/network|fetch|offline|timeout|timed out|unavailable/.test(message)) {
+    return "network";
+  }
+  return "unknown";
 }
 
 /** Validate the build-time Paddle environment instead of trusting a cast. */
