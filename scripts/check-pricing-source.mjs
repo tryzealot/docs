@@ -13,6 +13,7 @@ const I18N_DIR = join(process.cwd(), "i18n");
 const SOURCE_FILE = /\.(tsx?|jsx?)$/;
 const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
 const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
+const DISCOUNT_CLAIM = /\b(?:Save|节省)\s*\d+\s?%/i;
 const FORBIDDEN_PATTERNS = [
   { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
   { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
@@ -52,6 +53,16 @@ for (const file of files) {
     if (PRICE_AMOUNT.test(line)) {
       problems.push(`${where} hardcodes a price amount; read it from /pricing.`);
     }
+    if (DISCOUNT_CLAIM.test(line)) {
+      problems.push(`${where} hardcodes a discount number; derive it from /pricing.`);
+    }
+    if (
+      /\d+\s?%/.test(line) &&
+      /pricing|price|discount|percent|save|节省|折扣/i.test(line) &&
+      !line.includes("{percent}")
+    ) {
+      problems.push(`${where} hardcodes a discount number; derive it from /pricing.`);
+    }
     if (line.includes('.replace(/\\.00$/')) {
       problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
     }
@@ -59,6 +70,46 @@ for (const file of files) {
       if (pattern.test(line)) problems.push(`${where} ${message}.`);
     }
   });
+}
+
+for (const catalogue of uiCatalogues) {
+  let messages;
+  try {
+    messages = JSON.parse(readFileSync(catalogue, "utf8"));
+  } catch {
+    problems.push(`${relative(process.cwd(), catalogue)} is not valid JSON.`);
+    continue;
+  }
+  const saveMessage = messages?.["pricing.plan.pro.save"]?.message;
+  if (saveMessage === undefined) {
+    problems.push(
+      `${relative(process.cwd(), catalogue)} is missing pricing.plan.pro.save.`,
+    );
+  } else if (!saveMessage.includes("{percent}")) {
+    problems.push(
+      `${relative(process.cwd(), catalogue)} pricing.plan.pro.save is not parameterized with {percent}.`,
+    );
+  }
+
+  for (const [key, entry] of Object.entries(messages ?? {})) {
+    const message =
+      entry && typeof entry === "object" && "message" in entry
+        ? entry.message
+        : undefined;
+    if (typeof message !== "string") continue;
+    const pricingCopy =
+      key.startsWith("pricing.") ||
+      /save|discount|percent|节省|折扣/i.test(`${key} ${message}`);
+    if (
+      pricingCopy &&
+      /\d+\s?%/.test(message) &&
+      !message.includes("{percent}")
+    ) {
+      problems.push(
+        `${relative(process.cwd(), catalogue)} ${key} hardcodes a discount number.`,
+      );
+    }
+  }
 }
 
 if (!uiCatalogues.length) {

@@ -7,6 +7,9 @@ import type { GatewayPlan } from "@site/src/types";
  */
 export const FEATURED_PLAN_CODE = "pro_yearly";
 
+/** List-price plan used only as the compare-at source. */
+export const COMPARE_AT_PLAN_CODE = "pro_yearly_full";
+
 /**
  * Currencies whose lowest denomination is the currency unit itself. Paddle
  * reports amounts in the lowest denomination, so these must not be divided by
@@ -34,6 +37,58 @@ const ZERO_DECIMAL_CURRENCIES = new Set([
 /** The plan the page displays, or `undefined` when the catalog lacks it. */
 export function findFeaturedPlan(plans: GatewayPlan[]): GatewayPlan | undefined {
   return plans.find((plan) => plan.code === FEATURED_PLAN_CODE);
+}
+
+/** The list-price plan, or `undefined` when the catalog lacks it. */
+export function findCompareAtPlan(
+  plans: GatewayPlan[],
+): GatewayPlan | undefined {
+  return plans.find((plan) => plan.code === COMPARE_AT_PLAN_CODE);
+}
+
+/**
+ * Derive the discount from the two gateway amounts. Never store a percentage
+ * in the catalog or the copy: a repricing must change only the gateway data.
+ */
+export function deriveDiscountPercent(
+  featured: GatewayPlan | undefined,
+  compareAt: GatewayPlan | undefined,
+): number | null {
+  if (!featured || !compareAt) return null;
+  if (
+    !Number.isFinite(featured.amount) ||
+    !Number.isFinite(compareAt.amount) ||
+    featured.amount <= 0 ||
+    compareAt.amount <= 0 ||
+    featured.amount > compareAt.amount
+  ) {
+    return null;
+  }
+  return Math.round((1 - featured.amount / compareAt.amount) * 100);
+}
+
+export interface CompareAtAmount {
+  text: string;
+  currency?: string;
+}
+
+/** Resolve the compare-at amount with PricePreview as the primary source. */
+export function resolveCompareAtAmount(options: {
+  prices: Record<string, string>;
+  compareAtPlan: GatewayPlan | undefined;
+  locale: string;
+  currencyCode?: string | null;
+}): CompareAtAmount | null {
+  const { prices, compareAtPlan, locale, currencyCode } = options;
+  if (!compareAtPlan) return null;
+
+  const preview = prices[compareAtPlan.paddlePriceId];
+  if (preview) return { text: preview, currency: currencyCode ?? undefined };
+
+  return {
+    text: formatPlanAmount(compareAtPlan, locale),
+    currency: compareAtPlan.currency,
+  };
 }
 
 /** Whether a price ID belongs to this environment's gateway catalog. */

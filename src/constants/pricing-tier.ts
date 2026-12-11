@@ -78,7 +78,6 @@ export const PricingTier: PricingTierItem[] = [
       id: "pricing.plan.pro.trial",
       message: "Includes a 14-day free trial",
     }),
-    save: translate({ id: "pricing.plan.pro.save", message: "Save 43%" }),
     features: [
       translate({
         id: "pricing.plan.pro.all_community_edition_features",

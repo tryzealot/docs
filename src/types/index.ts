@@ -248,7 +248,6 @@ export interface PricingTierItem {
   price?: string;
   frequency?: string;
   trial?: string;
-  save?: string;
   features: string[];
   more?: { text: string; href: string };
   button: PricingButtonConfig;
