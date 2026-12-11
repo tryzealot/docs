@@ -1338,5 +1338,8 @@
   },
   "compare.app-center.seo.description": {
     "message": "Microsoft retired App Center distribution in 2025. Only Analytics & Diagnostics remain until March 2027. This page compares Zealot with what App Center Distribute used to offer."
+  },
+  "pricing.plan.pro.save": {
+    "message": "Save {percent}%"
   }
 }

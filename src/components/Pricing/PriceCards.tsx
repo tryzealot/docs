@@ -9,7 +9,13 @@ import {
 } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
 import { buildCheckoutSettings, checkoutFailure } from "@site/src/lib/paddle";
-import { formatPlanAmount } from "@site/src/lib/pricing";
+import {
+  deriveDiscountPercent,
+  findCompareAtPlan,
+  formatPlanAmount,
+  resolveCompareAtAmount,
+  type CompareAtAmount,
+} from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
 import {
   Button,
@@ -44,6 +50,8 @@ interface PriceCardProps {
   tier: PricingTierItem;
   priceId?: string;
   price: CardPrice;
+  compareAt?: CompareAtAmount | null;
+  save?: string;
   onCheckout: (priceId: string) => void;
   onRetry: () => void;
 }
@@ -52,6 +60,8 @@ function PriceCard({
   tier,
   priceId,
   price,
+  compareAt,
+  save,
   onCheckout,
   onRetry,
 }: PriceCardProps): JSX.Element {
@@ -122,6 +132,11 @@ function PriceCard({
 
           {(price.state === "amount" || price.state === "static") && (
             <>
+              {price.state === "amount" && compareAt && (
+                <span className="text-base text-[var(--zealot-text-muted)] line-through">
+                  {compareAt.text}
+                </span>
+              )}
               {price.state === "amount" && price.currency && (
                 <span className="text-sm font-semibold tracking-wider text-[var(--zealot-text-muted)]">
                   {price.currency}
@@ -138,9 +153,9 @@ function PriceCard({
             </>
           )}
 
-          {price.state === "amount" && tier.save && (
+          {price.state === "amount" && save && (
             <StatusBadge tone="success" className="ml-1">
-              {tier.save}
+              {save}
             </StatusBadge>
           )}
         </div>
@@ -219,9 +234,15 @@ export function PriceCards(): JSX.Element {
   const history = useHistory();
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  const { plan, loading: plansLoading, failed: plansFailed, retry } =
-    usePricingPlans();
+  const {
+    plans,
+    plan,
+    loading: plansLoading,
+    failed: plansFailed,
+    retry,
+  } = usePricingPlans();
   const priceId = plan?.paddlePriceId;
+  const compareAtPlan = findCompareAtPlan(plans);
 
   const basePath = i18n.currentLocale !== "en" ? `/${i18n.currentLocale}` : "";
   const successUrl =
@@ -232,6 +253,13 @@ export function PriceCards(): JSX.Element {
   const items = useMemo(
     () => (priceId ? [{ priceId, quantity: 1 }] : []),
     [priceId],
+  );
+  const compareAtItems = useMemo(
+    () =>
+      compareAtPlan
+        ? [{ priceId: compareAtPlan.paddlePriceId, quantity: 1 }]
+        : [],
+    [compareAtPlan?.paddlePriceId],
   );
 
   const checkoutOptions: PaddleCheckoutOptions = {
@@ -281,11 +309,34 @@ export function PriceCards(): JSX.Element {
     items,
     unavailable,
   );
+  // Compare-at uses its own preview call so a bad list-price ID cannot blank
+  // the primary price. The buy button only needs the featured price.
+  const {
+    prices: compareAtPrices,
+    currencyCode: compareAtCurrency,
+    error: compareAtPreviewError,
+  } = usePaddlePrices(paddle, compareAtItems, unavailable);
 
   // Paddle's preview is country-localized, so it is the primary display path.
   // A failed preview is shown as unavailable rather than silently replaced by
   // the unlocalized gateway amount.
   const previewPrice = priceId ? prices[priceId] : undefined;
+  const compareAt = compareAtPreviewError
+    ? null
+    : resolveCompareAtAmount({
+        prices: compareAtPrices,
+        compareAtPlan,
+        locale: i18n.currentLocale,
+        currencyCode: compareAtCurrency,
+      });
+  const discountPercent = deriveDiscountPercent(plan, compareAtPlan);
+  const save =
+    discountPercent === null
+      ? undefined
+      : translate(
+          { id: "pricing.plan.pro.save", message: "Save {percent}%" },
+          { percent: discountPercent },
+        );
   const displayPrice = previewPrice
     ? previewPrice
     : plan
@@ -347,6 +398,8 @@ export function PriceCards(): JSX.Element {
               tier={tier}
               priceId={priced ? priceId : undefined}
               price={priced ? proPrice : { state: "static", text: tier.price }}
+              compareAt={priced ? compareAt : undefined}
+              save={priced ? save : undefined}
               onCheckout={handleCheckout}
               onRetry={retry}
             />

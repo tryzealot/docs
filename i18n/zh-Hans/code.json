@@ -442,7 +442,7 @@
     "message": "包含 14 天免费试用"
   },
   "pricing.plan.pro.save": {
-    "message": "节省 43%"
+    "message": "节省 {percent}%"
   },
   "pricing.plan.pro.priceUnavailable": {
     "message": "价格暂时无法获取。"
