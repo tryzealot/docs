@@ -7,31 +7,6 @@
     "message": "Continuous everything. Automate the lifecycle of your apps. Connect your CI to build in the cloud, test on thousands of real devices, distribute to beta testers and app stores. All in one place.",
     "description": "The subtitle description for homepage"
   },
-  "Getting started": {
-    "message": "Getting started"
-  },
-  "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage title message"
-  },
-  "Easy to Use": {
-    "message": "Easy to Use"
-  },
-  "Zealot was designed from the ground up to be easily installed and running quickly.": {
-    "message": "Zealot was designed from the ground up to be easily installed and running quickly."
-  },
-  "Focus on What Matters": {
-    "message": "Focus on What Matters"
-  },
-  "Zealot lets you focus on your app, and we'll do the chores. Go ahead and upload your apps.": {
-    "message": "Zealot lets you focus on your app, and we'll do the chores. Go ahead and upload your apps."
-  },
-  "Open Source 100%": {
-    "message": "Open Source 100%"
-  },
-  "Zealot is an open source project, Everyone could easy self hosted on own servers.": {
-    "message": "Zealot is an open source project, Everyone could easy self hosted on own servers."
-  },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
     "description": "The title of the fallback page when the page crashed"
@@ -311,14 +286,6 @@
     "message": "Tags",
     "description": "The title of the tag list page"
   },
-  "theme.unlistedContent.title": {
-    "message": "Unlisted page",
-    "description": "The unlisted content banner title"
-  },
-  "theme.unlistedContent.message": {
-    "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
-    "description": "The unlisted content banner message"
-  },
   "theme.docs.DocCard.categoryDescription.plurals": {
     "message": "{count} items",
     "description": "The default description for a category card in the generated index about how many items this category includes"
@@ -381,59 +348,56 @@
   },
   "homepage.feature.deployment.title": {
     "message": "Easy Deployment",
-    "description": "Easy deployment feature title"
+    "description": "Easy Deployment feature title"
   },
   "homepage.feature.deployment.description": {
     "message": "Deploy with Docker in minutes. Self-hosted solution with complete control over your data.",
-    "description": "Easy deployment feature description"
+    "description": "Easy Deployment feature description"
   },
   "homepage.feature.multiPlatform.title": {
     "message": "Multi-Platform",
-    "description": "Multi-platform feature title"
+    "description": "Multi-Platform feature title"
   },
   "homepage.feature.multiPlatform.description": {
-    "message": "Support for Android, iOS, macOS, Windows, and Linux apps. One solution for all platforms.",
-    "description": "Multi-platform feature description"
+    "message": "Support for Android, iOS, macOS, Windows, Linux and HarmonyOS apps. One solution for all platforms."
   },
   "homepage.feature.cicd.title": {
     "message": "CI/CD Integration",
-    "description": "CI/CD integration feature title"
+    "description": "CI/CD Integration feature title"
   },
   "homepage.feature.cicd.description": {
     "message": "Seamlessly integrate with your existing CI/CD pipeline for automated app distribution.",
-    "description": "CI/CD integration feature description"
+    "description": "CI/CD Integration feature description"
   },
   "homepage.feature.teamManagement.title": {
     "message": "Team Management",
-    "description": "Team management feature title"
+    "description": "Team Management feature title"
   },
   "homepage.feature.teamManagement.description": {
     "message": "Manage team members and control access permissions. Organize apps by channels and manage user roles effectively.",
-    "description": "Team management feature description"
+    "description": "Team Management feature description"
   },
   "homepage.feature.developerFriendly.title": {
     "message": "Developer Friendly",
-    "description": "Developer friendly feature title"
+    "description": "Developer Friendly feature title"
   },
   "homepage.feature.developerFriendly.description": {
     "message": "Rich SDKs and RESTful APIs for seamless integration. Support for multiple programming languages and platforms.",
-    "description": "Developer friendly feature description"
+    "description": "Developer Friendly feature description"
   },
   "homepage.feature.security.title": {
     "message": "Secure & Private",
-    "description": "Security feature title"
+    "description": "Secure & Private feature title"
   },
   "homepage.feature.security.description": {
     "message": "Keep your apps and data secure with enterprise-grade security and privacy controls.",
-    "description": "Security feature description"
+    "description": "Secure & Private feature description"
   },
   "homepage.seo.title": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage SEO title"
+    "message": "Self-hosted app distribution for Android, iOS, macOS, Windows, Linux and HarmonyOS."
   },
   "homepage.seo.description": {
-    "message": "Self-hosted Beta App Distribution for Android, iOS, macOS, Windows and Linux apps.",
-    "description": "The homepage SEO description"
+    "message": "Self-hosted app distribution for Android, iOS, macOS, Windows, Linux and HarmonyOS."
   },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "system mode",
@@ -446,5 +410,936 @@
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
     "message": "Collapse the dropdown",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "donate.title": {
+    "message": "Support Zealot"
+  },
+  "donate.description": {
+    "message": "Zealot is an open-source project dedicated to providing a simple and easy-to-use internal distribution platform for mobile app developers. If Zealot has helped your work, you are welcome to support the ongoing maintenance and development of the project through the following ways."
+  },
+  "donate.channels": {
+    "message": "Donation Channels"
+  },
+  "donate.githubSponsor": {
+    "message": "GitHub Sponsor"
+  },
+  "donate.buyMeACoffee": {
+    "message": "Buy Me a Coffee"
+  },
+  "donate.afdian": {
+    "message": "爱发电"
+  },
+  "donate.wechatAlipay": {
+    "message": "WeChat / Alipay"
+  },
+  "donate.wechat": {
+    "message": "WeChat"
+  },
+  "donate.alipay": {
+    "message": "Alipay"
+  },
+  "donate.thankYou": {
+    "message": "Thank you for choosing Zealot as your app distribution solution."
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(opens in new tab)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "pricing.enterprise.title": {
+    "message": "Enterprise"
+  },
+  "pricing.enterprise.desc": {
+    "message": "Need custom development, a tailored solution, or a service level agreement? Tell us about your needs and we will build an offer around your team."
+  },
+  "pricing.enterprise.button": {
+    "message": "Get in touch"
+  },
+  "contact.seo.title": {
+    "message": "Contact us"
+  },
+  "contact.seo.description": {
+    "message": "Tell the Zealot team about your enterprise needs."
+  },
+  "contact.title": {
+    "message": "Contact us"
+  },
+  "contact.subtitle": {
+    "message": "Tell us what you need and we will build an offer around your team."
+  },
+  "contact.name": {
+    "message": "Name"
+  },
+  "contact.email": {
+    "message": "Email"
+  },
+  "contact.content": {
+    "message": "Details"
+  },
+  "contact.submit": {
+    "message": "Send inquiry"
+  },
+  "contact.success": {
+    "message": "Thanks, your inquiry has been received. We will be in touch."
+  },
+  "contact.error.unavailable": {
+    "message": "The contact service is not available. Please try again later."
+  },
+  "contact.error.verification": {
+    "message": "Please complete the verification before submitting."
+  },
+  "contact.error.failed": {
+    "message": "We could not send your inquiry. Please try again."
+  },
+  "checkout.error.unknownPlan": {
+    "message": "This plan is not available in this store. Please choose a plan on the pricing page."
+  },
+  "checkout.success.loadingTitle": {
+    "message": "Confirming your payment..."
+  },
+  "checkout.success.emailOnly": {
+    "message": "Your payment succeeded. Your License Token and delivery link have been emailed to you and are ready to use."
+  },
+  "checkout.initError.title": {
+    "message": "Checkout could not start"
+  },
+  "checkout.initError.configuration": {
+    "message": "The payment provider is not configured for this store. Please try again later."
+  },
+  "checkout.initError.network": {
+    "message": "We could not connect to the payment provider. Check your connection and try again."
+  },
+  "checkout.initError.unknown": {
+    "message": "Something went wrong while starting checkout. Please refresh and try again."
+  },
+  "checkout.initError.retry": {
+    "message": "Try Again"
+  },
+  "checkout.success.manageSubscription": {
+    "message": "Manage subscription"
+  },
+  "checkout.success.portal.sent.title": {
+    "message": "Check your email"
+  },
+  "checkout.success.portal.sent.desc": {
+    "message": "If a subscription exists for your purchase email, a secure sign-in link is on its way. Check your inbox and spam folder."
+  },
+  "checkout.success.portal.done": {
+    "message": "Done"
+  },
+  "checkout.success.portal.error": {
+    "message": "We could not request the sign-in link. Please try again."
+  },
+  "checkout.success.portal.retry": {
+    "message": "Retry"
+  },
+  "compare.z.deployment": {
+    "message": "Self-hosted: Docker, Kubernetes, Nomad"
+  },
+  "compare.z.license": {
+    "message": "Open source CE; Pro is commercial"
+  },
+  "compare.z.channels": {
+    "message": "App → Scheme → Channel → Release"
+  },
+  "compare.z.install": {
+    "message": "Install links, QR codes, channel passwords"
+  },
+  "compare.z.devices": {
+    "message": "UDID fetch and Apple Developer registration"
+  },
+  "compare.z.api": {
+    "message": "REST v1, GraphQL v2, Channel Key"
+  },
+  "compare.z.ci": {
+    "message": "fastlane plugin, webhooks, REST uploads"
+  },
+  "compare.z.sdk": {
+    "message": "iOS and Android SDK with in-app version checks"
+  },
+  "compare.z.teams": {
+    "message": "Roles and guests in CE; multi-organization in Pro"
+  },
+  "compare.z.data": {
+    "message": "Builds and database on your own infrastructure"
+  },
+  "compare.z.diagnostics": {
+    "message": "No built-in crash diagnostics"
+  },
+  "compare.z.teardown": {
+    "message": "Package teardown, dSYM and ProGuard parsing"
+  },
+  "compare.z.limits": {
+    "message": "Unlimited users, apps and installs in CE"
+  },
+  "compare.z.pricing": {
+    "message": "Free self-hosted CE; optional commercial Pro"
+  },
+  "compare.type.appcircle": {
+    "message": "SaaS, private cloud or self-hosted"
+  },
+  "compare.appcircle.deployment": {
+    "message": "SaaS, private cloud or self-hosted (Corporate)"
+  },
+  "compare.appcircle.license": {
+    "message": "Proprietary commercial; no open-source license documented"
+  },
+  "compare.appcircle.platforms": {
+    "message": "iOS, Android, React Native, Flutter; desktop targets not documented"
+  },
+  "compare.appcircle.channels": {
+    "message": "Enterprise App Store with Beta and Live channels per profile"
+  },
+  "compare.appcircle.install": {
+    "message": "Distribution link and QR code; direct store links"
+  },
+  "compare.appcircle.devices": {
+    "message": "UDID collection, device registration, signing identities"
+  },
+  "compare.appcircle.api": {
+    "message": "REST API and unified CLI; GraphQL not documented"
+  },
+  "compare.appcircle.ci": {
+    "message": "fastlane step, Git triggers and hosted macOS runners"
+  },
+  "compare.appcircle.webhooks": {
+    "message": "Signed webhooks, Slack, Teams and email"
+  },
+  "compare.appcircle.sdk": {
+    "message": "In-app updates; CodePush OTA for React Native only"
+  },
+  "compare.appcircle.teams": {
+    "message": "SSO, LDAP, 2FA, custom roles, sub-organizations, audit logs (Corporate)"
+  },
+  "compare.appcircle.data": {
+    "message": "Self-hosted keeps artifacts in your network; SaaS region not documented"
+  },
+  "compare.appcircle.diagnostics": {
+    "message": "No built-in crash analytics; dSYM upload step for Crashlytics"
+  },
+  "compare.appcircle.teardown": {
+    "message": "Package teardown not documented"
+  },
+  "compare.appcircle.limits": {
+    "message": "Starter: 20 builds/month, 100 distribution downloads/month"
+  },
+  "compare.appcircle.pricing": {
+    "message": "Starter free with limits; Corporate tailored, no published price"
+  },
+  "compare.appcircle.z1": {
+    "message": "You want a free, open-source distribution service with no build or download quotas."
+  },
+  "compare.appcircle.z2": {
+    "message": "You distribute desktop packages as well as mobile builds, including HarmonyOS."
+  },
+  "compare.appcircle.z3": {
+    "message": "You want package teardown, dSYM parsing and scheduled backups built in."
+  },
+  "compare.appcircle.o1": {
+    "message": "You need the platform to build and sign apps, not just distribute them."
+  },
+  "compare.appcircle.o2": {
+    "message": "You need SSO, LDAP, custom roles and audit logs on a commercial plan."
+  },
+  "compare.appcircle.o3": {
+    "message": "You want React Native CodePush OTA and phased store releases."
+  },
+  "compare.type.pgyer": {
+    "message": "Hosted SaaS"
+  },
+  "compare.pgyer.deployment": {
+    "message": "SaaS only"
+  },
+  "compare.pgyer.license": {
+    "message": "Proprietary"
+  },
+  "compare.pgyer.platforms": {
+    "message": "iOS IPA, Android APK, HarmonyOS HAP; desktop targets not documented"
+  },
+  "compare.pgyer.channels": {
+    "message": "Distribution Channels with short URLs and a default build"
+  },
+  "compare.pgyer.install": {
+    "message": "Short URL, styled QR and customizable install page"
+  },
+  "compare.pgyer.devices": {
+    "message": "UDID collection; Apple registration and re-signing done by the developer"
+  },
+  "compare.pgyer.api": {
+    "message": "API 2.0 and official CLI; no GraphQL"
+  },
+  "compare.pgyer.ci": {
+    "message": "fastlane, Jenkins, Gradle, GitHub Action and MCP"
+  },
+  "compare.pgyer.webhooks": {
+    "message": "Raw JSON, WeCom, DingTalk or Feishu bot; max 3 per app"
+  },
+  "compare.pgyer.sdk": {
+    "message": "Legacy SDK archived; current path is API 2.0 plus update-checker examples"
+  },
+  "compare.pgyer.teams": {
+    "message": "Password, question, code and member access; developer and tester roles"
+  },
+  "compare.pgyer.data": {
+    "message": "Pgyer cloud only; no self-host option"
+  },
+  "compare.pgyer.diagnostics": {
+    "message": "No built-in crash analytics in the current product"
+  },
+  "compare.pgyer.teardown": {
+    "message": "Package teardown not documented"
+  },
+  "compare.pgyer.limits": {
+    "message": "2 GB per installer; 200 free install-API downloads per day"
+  },
+  "compare.pgyer.pricing": {
+    "message": "Distribution free; paid plans not sold; storage and API add-ons charged"
+  },
+  "compare.pgyer.z1": {
+    "message": "You need builds and data to stay on infrastructure you control."
+  },
+  "compare.pgyer.z2": {
+    "message": "You want unlimited installs without per-download API charges."
+  },
+  "compare.pgyer.z3": {
+    "message": "You want GraphQL, package teardown and scheduled backups."
+  },
+  "compare.pgyer.o1": {
+    "message": "You want managed CDN delivery and QR pages without running a server."
+  },
+  "compare.pgyer.o2": {
+    "message": "You need China-market services such as ICP filing or store-publishing help."
+  },
+  "compare.pgyer.o3": {
+    "message": "You want download analytics broken down by channel and version."
+  },
+  "compare.type.app-space": {
+    "message": "Self-hosted open source"
+  },
+  "compare.app-space.deployment": {
+    "message": "Self-hosted: Docker Compose, source or Railway demo"
+  },
+  "compare.app-space.license": {
+    "message": "Apache-2.0"
+  },
+  "compare.app-space.platforms": {
+    "message": "iOS and Android; Flutter and RN SDKs; no desktop targets"
+  },
+  "compare.app-space.channels": {
+    "message": "Version management and upload modes; no named channel model"
+  },
+  "compare.app-space.install": {
+    "message": "Install URL and QR code returned by the upload endpoint"
+  },
+  "compare.app-space.devices": {
+    "message": "Not documented"
+  },
+  "compare.app-space.api": {
+    "message": "Upload endpoint documented; no formal API reference or CLI"
+  },
+  "compare.app-space.ci": {
+    "message": "fastlane example; Jenkins mentioned without a guide"
+  },
+  "compare.app-space.webhooks": {
+    "message": "DingTalk robot only; no generic webhook events"
+  },
+  "compare.app-space.sdk": {
+    "message": "iOS, Android, Flutter and RN SDKs with incremental update docs"
+  },
+  "compare.app-space.teams": {
+    "message": "Team management screen and LDAP flags; roles not documented"
+  },
+  "compare.app-space.data": {
+    "message": "Self-hosted; data stays on your infrastructure"
+  },
+  "compare.app-space.diagnostics": {
+    "message": "No crash analytics; shake-to-screenshot bug feedback"
+  },
+  "compare.app-space.teardown": {
+    "message": "Not documented"
+  },
+  "compare.app-space.limits": {
+    "message": "Demo 50 MB limit; example nginx allows 208 MB; real limits not documented"
+  },
+  "compare.app-space.pricing": {
+    "message": "Free and open source (Apache-2.0)"
+  },
+  "compare.app-space.z1": {
+    "message": "You want an actively maintained project; App Space's last code commit was in August 2024."
+  },
+  "compare.app-space.z2": {
+    "message": "You need desktop or HarmonyOS packages alongside mobile builds."
+  },
+  "compare.app-space.z3": {
+    "message": "You want GraphQL, broad webhook targets, package teardown and scheduled backups."
+  },
+  "compare.app-space.o1": {
+    "message": "You want a built-in shake-to-report bug feedback SDK."
+  },
+  "compare.app-space.o2": {
+    "message": "You want incremental hot-update SDKs for Android, Flutter and React Native."
+  },
+  "compare.app-space.o3": {
+    "message": "You want a small self-hosted container image that is quick to try."
+  },
+  "compare.type.firebase": {
+    "message": "Hosted SaaS, no-cost"
+  },
+  "compare.firebase.deployment": {
+    "message": "SaaS only; no self-hosted deployment documented"
+  },
+  "compare.firebase.license": {
+    "message": "Proprietary managed service"
+  },
+  "compare.firebase.platforms": {
+    "message": "iOS and Android (IPA, APK, AAB); no desktop targets"
+  },
+  "compare.firebase.channels": {
+    "message": "Releases and tester groups; 1,000 releases per app cap"
+  },
+  "compare.firebase.install": {
+    "message": "Tester web app and direct links; QR code not documented"
+  },
+  "compare.firebase.devices": {
+    "message": "UDID collection and export; developer registers in Apple Developer"
+  },
+  "compare.firebase.api": {
+    "message": "Firebase CLI and REST API v1"
+  },
+  "compare.firebase.ci": {
+    "message": "fastlane, Gradle plugin, CLI with service accounts"
+  },
+  "compare.firebase.webhooks": {
+    "message": "Email alerts; generic webhooks not documented, Cloud Functions needed"
+  },
+  "compare.firebase.sdk": {
+    "message": "iOS and Android in-app alerts in beta"
+  },
+  "compare.firebase.teams": {
+    "message": "Tester groups and invite links; 500 testers/project, 200/group"
+  },
+  "compare.firebase.data": {
+    "message": "Google-hosted cloud; no region selector documented"
+  },
+  "compare.firebase.diagnostics": {
+    "message": "Crashlytics integration with real-time crash reporting"
+  },
+  "compare.firebase.teardown": {
+    "message": "Not documented"
+  },
+  "compare.firebase.limits": {
+    "message": "2 GiB per binary; builds kept 150 days; 500 testers/project"
+  },
+  "compare.firebase.pricing": {
+    "message": "No-cost under Spark and Blaze; Blaze bills other Firebase services"
+  },
+  "compare.firebase.z1": {
+    "message": "You need self-hosting or an open-source service with no tester caps."
+  },
+  "compare.firebase.z2": {
+    "message": "You distribute macOS, Windows, Linux or HarmonyOS packages."
+  },
+  "compare.firebase.z3": {
+    "message": "You want QR install pages, a channel hierarchy and package teardown."
+  },
+  "compare.firebase.o1": {
+    "message": "You want free hosted distribution with Crashlytics crash reporting included."
+  },
+  "compare.firebase.o2": {
+    "message": "You are already on Firebase and use Google Accounts for testers."
+  },
+  "compare.firebase.o3": {
+    "message": "You want the Gemini-powered Android App Testing agent."
+  },
+  "compare.type.deploygate": {
+    "message": "Hosted SaaS"
+  },
+  "compare.deploygate.deployment": {
+    "message": "SaaS with data in Tokyo; no self-hosted server documented"
+  },
+  "compare.deploygate.license": {
+    "message": "Proprietary service; the Agent Plugin is open source"
+  },
+  "compare.deploygate.platforms": {
+    "message": "Android and iOS; no desktop targets documented"
+  },
+  "compare.deploygate.channels": {
+    "message": "Project → app → revision; one revision per link page"
+  },
+  "compare.deploygate.install": {
+    "message": "Distribution URL and QR; no account needed for link distribution"
+  },
+  "compare.deploygate.devices": {
+    "message": "UDID list; developer registers in Apple Developer"
+  },
+  "compare.deploygate.api": {
+    "message": "REST API; the legacy dg CLI is no longer supported"
+  },
+  "compare.deploygate.ci": {
+    "message": "fastlane action, Gradle plugin and GitHub Action"
+  },
+  "compare.deploygate.webhooks": {
+    "message": "Slack, ChatWork and Teams; generic webhooks not documented"
+  },
+  "compare.deploygate.sdk": {
+    "message": "Limited iOS update checks; Android SDK covers crash reports"
+  },
+  "compare.deploygate.teams": {
+    "message": "Owner, Administrator, Developer and Tester roles; SAML SSO on Enterprise"
+  },
+  "compare.deploygate.data": {
+    "message": "Cloud in Tokyo; no self-host option"
+  },
+  "compare.deploygate.diagnostics": {
+    "message": "Crash reports and Capture with screenshots and 30-second replay"
+  },
+  "compare.deploygate.teardown": {
+    "message": "Not documented"
+  },
+  "compare.deploygate.limits": {
+    "message": "Free: 2 apps, 1 GB storage, 90-day revisions; 100 devices per page"
+  },
+  "compare.deploygate.pricing": {
+    "message": "Free; Flexible 150 USD per 4 members plus 20 USD per member; Enterprise quote"
+  },
+  "compare.deploygate.z1": {
+    "message": "You need self-hosting, open source and no limits on users or installs."
+  },
+  "compare.deploygate.z2": {
+    "message": "You distribute desktop or HarmonyOS packages as well as mobile builds."
+  },
+  "compare.deploygate.z3": {
+    "message": "You want GraphQL, a channel hierarchy, package teardown and scheduled backups."
+  },
+  "compare.deploygate.o1": {
+    "message": "You want a managed service with crash reports and Capture video feedback."
+  },
+  "compare.deploygate.o2": {
+    "message": "You want external testers to install from a URL or QR without an account."
+  },
+  "compare.deploygate.o3": {
+    "message": "You need SAML SSO, audit logs and customized permissions on Enterprise."
+  },
+  "compare.appcircle.faq1q": {
+    "message": "Can Appcircle be self-hosted?"
+  },
+  "compare.appcircle.faq2q": {
+    "message": "What does the free Starter plan include?"
+  },
+  "compare.appcircle.faq3q": {
+    "message": "Does Appcircle include crash analytics?"
+  },
+  "compare.pgyer.faq1q": {
+    "message": "Does Pgyer still sell paid plans?"
+  },
+  "compare.pgyer.faq2q": {
+    "message": "Is there a maintained in-app update SDK?"
+  },
+  "compare.pgyer.faq3q": {
+    "message": "Can Pgyer collect iOS test-device UDIDs?"
+  },
+  "compare.app-space.faq1q": {
+    "message": "What license is App Space under?"
+  },
+  "compare.app-space.faq2q": {
+    "message": "Is App Space still actively maintained?"
+  },
+  "compare.app-space.faq3q": {
+    "message": "Does App Space support crash analytics?"
+  },
+  "compare.firebase.faq1q": {
+    "message": "Does Firebase App Distribution cost anything?"
+  },
+  "compare.firebase.faq2q": {
+    "message": "Can Firebase App Distribution be self-hosted?"
+  },
+  "compare.firebase.faq3q": {
+    "message": "How long do builds stay available?"
+  },
+  "compare.deploygate.faq1q": {
+    "message": "Can external testers install without a DeployGate account?"
+  },
+  "compare.deploygate.faq2q": {
+    "message": "Is DeployGate open source or self-hosted?"
+  },
+  "compare.deploygate.faq3q": {
+    "message": "What crash and feedback tooling is included?"
+  },
+  "compare.appcircle.faq1a": {
+    "message": "Yes, with Docker, Podman, Kubernetes or OpenShift on the Corporate plan. Source code, signing identities and build artifacts stay in your own network."
+  },
+  "compare.appcircle.faq2a": {
+    "message": "Unlimited apps and testers, but 20 builds per month, 30 minutes per build, one concurrent build, 100 testing-distribution downloads and 100 enterprise-store downloads per month."
+  },
+  "compare.appcircle.faq3a": {
+    "message": "No built-in crash analytics is documented. The official docs show a workflow step that uploads dSYMs to Firebase Crashlytics instead."
+  },
+  "compare.pgyer.faq1a": {
+    "message": "No. The official pricing page says paid plans are not currently sold and distribution is free for every account. Storage packages and install-API downloads are charged separately."
+  },
+  "compare.pgyer.faq2a": {
+    "message": "The old iOS and Android SDK is archived. The current documented path is to call API 2.0 and use the AppUpdateChecker examples."
+  },
+  "compare.pgyer.faq3a": {
+    "message": "Yes. Testers use a Safari profile via link or QR, and the account can manage UDIDs manually. Registering the device with Apple Developer and re-signing the IPA remains the developer's job."
+  },
+  "compare.app-space.faq1a": {
+    "message": "Its LICENSE file is Apache License 2.0. The MIT text in the README footer links to the changelog and is not the license file."
+  },
+  "compare.app-space.faq2a": {
+    "message": "Slowly. The default develop branch last received a code commit in August 2024 and the changelog has a single undated entry. The repository is public and not archived."
+  },
+  "compare.app-space.faq3a": {
+    "message": "Not documented. It describes bug management with a shake-to-screenshot feedback SDK, but no crash analytics, symbolication or dSYM parsing."
+  },
+  "compare.firebase.faq1a": {
+    "message": "The official Firebase pricing page lists App Distribution as no-cost under both Spark and Blaze. Blaze is pay-as-you-go for other Firebase services."
+  },
+  "compare.firebase.faq2a": {
+    "message": "Not documented. The supported workflows are the Firebase console, CLI, REST API, fastlane and Gradle, with Google-hosted tester experiences."
+  },
+  "compare.firebase.faq3a": {
+    "message": "Releases appear for 150 days with a 1,000-releases-per-app cap. The oldest releases above the cap are deleted automatically."
+  },
+  "compare.deploygate.faq1a": {
+    "message": "Yes. Link Distribution uses a distribution page URL or QR code and does not require registration. One revision is exposed per page."
+  },
+  "compare.deploygate.faq2a": {
+    "message": "The service is proprietary SaaS with cloud storage in Tokyo. The Agent Plugin is open source, but that is not the service."
+  },
+  "compare.deploygate.faq3a": {
+    "message": "The SDK provides crash reports and remote logs. Capture adds screenshots, 30-second replay, device info and logs. Crash log retention is one week on Free and unlimited on paid plans."
+  },
+  "compare.appcircle.tagline": {
+    "message": "A mobile CI/CD platform with a private app store and signing management. Self-hosting is available on the Corporate plan."
+  },
+  "compare.pgyer.tagline": {
+    "message": "A hosted QR-code build distribution service with a large following in China. Uploading is free; storage and install-API usage are charged separately."
+  },
+  "compare.app-space.tagline": {
+    "message": "An Apache-2.0 self-hosted app store with iOS and Android SDKs, incremental updates and a shake-to-report bug workflow. Code commits slowed in 2024."
+  },
+  "compare.firebase.tagline": {
+    "message": "Google's managed beta distribution service, listed as no-cost under both Firebase plans and integrated with Crashlytics."
+  },
+  "compare.deploygate.tagline": {
+    "message": "A long-running hosted iOS and Android distribution service with link-based installs, device management and built-in crash capture."
+  },
+  "compare.appcircle.shortAnswer": {
+    "message": "Appcircle goes beyond distribution: it builds apps, manages signing identities and publishes to stores. It can also run fully self-hosted, but that option is commercial and its published free tier is capped at 20 builds and 100 distribution downloads per month. Zealot CE is free, open source and focused on distribution on six platforms."
+  },
+  "compare.pgyer.shortAnswer": {
+    "message": "Pgyer is a managed SaaS with short URLs, styled QR codes, channel pages and CDN delivery. It has no self-host option and no open-source license. Zealot CE is self-hosted, open source and does not meter installs; Pgyer charges for extra install-API downloads and storage packages."
+  },
+  "compare.app-space.shortAnswer": {
+    "message": "App Space overlaps strongly with Zealot: self-hosted, open source, install pages and QR codes, fastlane upload and mobile SDKs. The differences are breadth and maintenance. Zealot covers six platforms, has REST v1 and GraphQL v2 APIs, package teardown and scheduled backups, while App Space's last code commit was in August 2024."
+  },
+  "compare.firebase.shortAnswer": {
+    "message": "Firebase App Distribution is free to use, integrates with Crashlytics and has a mature CLI, Gradle and fastlane workflow. It is SaaS only, documents iOS and Android, and caps testers at 500 per project with 150-day build retention. Zealot CE is self-hosted, open source and does not cap users or installs."
+  },
+  "compare.deploygate.shortAnswer": {
+    "message": "DeployGate is one of the closest hosted equivalents to Zealot: upload builds, share QR install pages, collect UDIDs and read crash reports. It is a proprietary SaaS with data stored in Tokyo, and its free tier is limited to a small team. Zealot CE is free, open source, self-hosted and does not cap users or installs."
+  },
+  "compare.index.seo.title": {
+    "message": "Zealot compared with alternatives"
+  },
+  "compare.index.seo.description": {
+    "message": "Compare self-hosted Zealot with hosted app distribution services, platform beta channels and enterprise app stores."
+  },
+  "compare.index.title": {
+    "message": "Compare Zealot with alternatives"
+  },
+  "compare.index.intro": {
+    "message": "Self-hosted, open-source app distribution versus hosted services and platform-built-in beta channels. Facts come from each product's official pages, with a checked date on every comparison."
+  },
+  "compare.index.checked": {
+    "message": "Checked {date}."
+  },
+  "compare.index.col.comparison": {
+    "message": "Comparison"
+  },
+  "compare.index.col.type": {
+    "message": "Type"
+  },
+  "compare.index.col.bestFor": {
+    "message": "Best for"
+  },
+  "compare.vs": {
+    "message": "Zealot vs {name}"
+  },
+  "compare.index.method.title": {
+    "message": "How these pages are written"
+  },
+  "compare.index.method.body": {
+    "message": "Zealot Community Edition is the baseline, with Pro-only features marked separately. Facts come from official product pages; anything a competitor does not document is marked as not documented. Prices can change, so verify on the official page before deciding."
+  },
+  "compare.byline": {
+    "message": "By the Zealot team · Checked {date} · "
+  },
+  "compare.report": {
+    "message": "Report a mistake"
+  },
+  "compare.shortAnswer": {
+    "message": "The short answer"
+  },
+  "compare.atGlance": {
+    "message": "At a glance"
+  },
+  "compare.col.fact": {
+    "message": "Fact"
+  },
+  "compare.col.zealot": {
+    "message": "Zealot CE"
+  },
+  "compare.col.other": {
+    "message": "{name}"
+  },
+  "compare.whichFits": {
+    "message": "Which one fits"
+  },
+  "compare.chooseZealot": {
+    "message": "Choose Zealot CE if"
+  },
+  "compare.chooseOther": {
+    "message": "Where {name} is better"
+  },
+  "compare.faq": {
+    "message": "Questions and answers"
+  },
+  "compare.sources": {
+    "message": "Sources"
+  },
+  "compare.sources.note": {
+    "message": "Sourced from official pages unless noted. Anything a competitor does not document is marked as not documented. Prices can change; verify on the official page."
+  },
+  "compare.all": {
+    "message": "All comparisons"
+  },
+  "compare.appcircle.seo.title": {
+    "message": "Zealot vs Appcircle"
+  },
+  "compare.appcircle.seo.description": {
+    "message": "A mobile CI/CD platform with a private app store and signing management. Self-hosting is available on the Corporate plan."
+  },
+  "compare.pgyer.seo.title": {
+    "message": "Zealot vs Pgyer"
+  },
+  "compare.pgyer.seo.description": {
+    "message": "A hosted QR-code build distribution service with a large following in China. Uploading is free; storage and install-API usage are charged separately."
+  },
+  "compare.app-space.seo.title": {
+    "message": "Zealot vs App Space"
+  },
+  "compare.app-space.seo.description": {
+    "message": "An Apache-2.0 self-hosted app store with iOS and Android SDKs, incremental updates and a shake-to-report bug workflow. Code commits slowed in 2024."
+  },
+  "compare.firebase-app-distribution.seo.title": {
+    "message": "Zealot vs Firebase App Distribution"
+  },
+  "compare.firebase-app-distribution.seo.description": {
+    "message": "Google's managed beta distribution service, listed as no-cost under both Firebase plans and integrated with Crashlytics."
+  },
+  "compare.deploygate.seo.title": {
+    "message": "Zealot vs DeployGate"
+  },
+  "compare.deploygate.seo.description": {
+    "message": "A long-running hosted iOS and Android distribution service with link-based installs, device management and built-in crash capture."
+  },
+  "compare.bestfor.appcircle": {
+    "message": "Teams that want mobile CI/CD, signing and a private store in one platform"
+  },
+  "compare.bestfor.app-space": {
+    "message": "Teams that want a small self-hosted app store with hot-update SDKs"
+  },
+  "compare.bestfor.deploygate": {
+    "message": "Teams that want hosted distribution with crash reports and no-account install links"
+  },
+  "compare.bestfor.firebase": {
+    "message": "Teams already on Firebase that want free distribution plus Crashlytics"
+  },
+  "compare.bestfor.pgyer": {
+    "message": "Teams that want managed global delivery and China-market services"
+  },
+  "compare.dimension.api": {
+    "message": "REST API & CLI"
+  },
+  "compare.dimension.channels": {
+    "message": "Channels & versions"
+  },
+  "compare.dimension.ci": {
+    "message": "fastlane & CI"
+  },
+  "compare.dimension.data": {
+    "message": "Where builds are stored"
+  },
+  "compare.dimension.deployment": {
+    "message": "Deployment"
+  },
+  "compare.dimension.devices": {
+    "message": "iOS UDID & devices"
+  },
+  "compare.dimension.diagnostics": {
+    "message": "Crash diagnostics"
+  },
+  "compare.dimension.install": {
+    "message": "Install page & QR"
+  },
+  "compare.dimension.license": {
+    "message": "License"
+  },
+  "compare.dimension.limits": {
+    "message": "Tester & storage limits"
+  },
+  "compare.dimension.platforms": {
+    "message": "Platforms"
+  },
+  "compare.dimension.pricing": {
+    "message": "Pricing model"
+  },
+  "compare.dimension.sdk": {
+    "message": "In-app update SDK"
+  },
+  "compare.dimension.teams": {
+    "message": "Teams & access control"
+  },
+  "compare.dimension.teardown": {
+    "message": "Package analysis"
+  },
+  "compare.dimension.webhooks": {
+    "message": "Webhook notifications"
+  },
+  "compare.z.platforms": {
+    "message": "Android, iOS, macOS, Windows, Linux, HarmonyOS"
+  },
+  "compare.z.webhooks": {
+    "message": "Upload, download and changelog events; Slack, Discord, Feishu, DingTalk, WeCom"
+  },
+  "compare.state.yes": {
+    "message": "Yes"
+  },
+  "compare.state.partly": {
+    "message": "Partly"
+  },
+  "compare.state.no": {
+    "message": "No"
+  },
+  "compare.state.info": {
+    "message": "Note"
+  },
+  "compare.advantage.legend": {
+    "message": "A highlighted cell marks the documented advantage for that fact. No highlight means the two are comparable."
+  },
+  "compare.group.setup": {
+    "message": "Deployment & license"
+  },
+  "compare.group.distribution": {
+    "message": "Distribution"
+  },
+  "compare.group.developer": {
+    "message": "Developer integration"
+  },
+  "compare.group.operations": {
+    "message": "Teams & diagnostics"
+  },
+  "compare.type.app-center": {
+    "message": "Retired Microsoft SaaS"
+  },
+  "compare.app-center.deployment": {
+    "message": "Cloud only; no self-host option documented"
+  },
+  "compare.app-center.license": {
+    "message": "Proprietary SaaS; only the SDKs were open source"
+  },
+  "compare.app-center.platforms": {
+    "message": "Android, iOS, macOS, UWP, WPF and WinForms; no Linux target"
+  },
+  "compare.app-center.channels": {
+    "message": "Private, public and shared groups; no channel hierarchy"
+  },
+  "compare.app-center.install": {
+    "message": "Web install portal, email links and QR on some pages"
+  },
+  "compare.app-center.devices": {
+    "message": "UDID collection, Apple registration and automatic re-signing of an existing IPA"
+  },
+  "compare.app-center.api": {
+    "message": "REST API with Swagger and CLI; no GraphQL"
+  },
+  "compare.app-center.ci": {
+    "message": "Hosted build, Azure DevOps task, Jenkins plugin and fastlane plugin"
+  },
+  "compare.app-center.webhooks": {
+    "message": "Slack and Teams only; other targets needed an Azure Function"
+  },
+  "compare.app-center.sdk": {
+    "message": "In-app update dialog with mandatory updates; unsupported on several platforms"
+  },
+  "compare.app-center.teams": {
+    "message": "Azure AD security groups mapped directly into distribution groups"
+  },
+  "compare.app-center.data": {
+    "message": "US-only, multi-tenant shared stores; no isolated store or customer keys"
+  },
+  "compare.app-center.diagnostics": {
+    "message": "Built-in crash and error diagnostics with dSYM and mapping.txt symbolication"
+  },
+  "compare.app-center.teardown": {
+    "message": "dSYM and ProGuard mapping upload for symbolication, not package teardown"
+  },
+  "compare.app-center.limits": {
+    "message": "30,000 members per group, 100 groups per app, 4 GB archive; service retired"
+  },
+  "compare.app-center.pricing": {
+    "message": "No standalone Distribute price documented; service retired 31 March 2025"
+  },
+  "compare.app-center.z1": {
+    "message": "You need a live distribution service you can self-host and own."
+  },
+  "compare.app-center.z2": {
+    "message": "You want builds, testers and data to stay inside your own environment."
+  },
+  "compare.app-center.z3": {
+    "message": "You want package teardown, backups and webhooks to any notification service."
+  },
+  "compare.app-center.o1": {
+    "message": "You used automatic iOS re-signing of an already uploaded IPA."
+  },
+  "compare.app-center.o2": {
+    "message": "You relied on Azure AD security groups mapped into tester groups."
+  },
+  "compare.app-center.o3": {
+    "message": "You needed built-in crash diagnostics with symbolication."
+  },
+  "compare.app-center.faq1q": {
+    "message": "Is App Center Distribute still available?"
+  },
+  "compare.app-center.faq2q": {
+    "message": "Could teams self-host App Center Distribute?"
+  },
+  "compare.app-center.faq3q": {
+    "message": "What did Microsoft recommend instead?"
+  },
+  "compare.app-center.faq1a": {
+    "message": "No. Visual Studio App Center was retired on 31 March 2025 and sign-in and API calls stopped. Only Analytics & Diagnostics remain, extended to the end of March 2027."
+  },
+  "compare.app-center.faq2a": {
+    "message": "No self-host option is documented. It was a first-party Azure multi-tenant service with all distribution data processed in the United States and no isolated data store."
+  },
+  "compare.app-center.faq3a": {
+    "message": "TestFlight for iOS test builds, Google Play Console for Android test builds, Azure Pipelines tasks for automated store distribution and Partner Center Package Flights for Microsoft Store apps."
+  },
+  "compare.app-center.tagline": {
+    "message": "Microsoft retired App Center distribution in 2025. Only Analytics & Diagnostics remain until March 2027. This page compares Zealot with what App Center Distribute used to offer."
+  },
+  "compare.app-center.shortAnswer": {
+    "message": "App Center Distribute stopped working on 31 March 2025, and Microsoft points iOS testers to TestFlight and Android testers to Google Play Console. Before retirement it offered hosted distribution, automatic iOS re-signing, Azure AD groups and built-in crash diagnostics. Zealot CE is a live, self-hosted, open-source alternative with no user or install caps."
+  },
+  "compare.app-center.seo.title": {
+    "message": "Zealot vs App Center"
+  },
+  "compare.app-center.seo.description": {
+    "message": "Microsoft retired App Center distribution in 2025. Only Analytics & Diagnostics remain until March 2027. This page compares Zealot with what App Center Distribute used to offer."
+  },
+  "pricing.plan.pro.save": {
+    "message": "Save {percent}%"
   }
 }

@@ -19,8 +19,22 @@
     "message": "GitHub",
     "description": "The label of footer link with label=GitHub linking to https://github.com/tryzealot/zealot"
   },
+  "link.item.label.Compare": {
+    "message": "Compare",
+    "description": "The label of footer link with label=Compare linking to /compare"
+  },
   "link.item.label.Demo": {
     "message": "Demo",
     "description": "The label of footer link with label=Demo linking to https://tryzealot.ews.im"
+  },
+  "link.title.Developers": {
+    "message": "Developers",
+    "description": "The title of the footer links column with title=Developers in the footer"
+  },
+  "link.item.label.Self Hosted": {
+    "message": "Self Hosted"
+  },
+  "link.item.label.Developer Guide": {
+    "message": "Developer Guide"
   }
 }

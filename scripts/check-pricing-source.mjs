@@ -1,0 +1,127 @@
+// Guard against a hardcoded Paddle price creeping back into the docs source.
+//
+// The pricing page reads the current price ID and amount from its environment's
+// gateway pricing endpoint, because sandbox and production are separate Paddle
+// accounts and a committed copy is stale in at least one of them. This check
+// fails on a `pri_...` literal or a hardcoded price amount in the site source
+// and in the UI string catalogues.
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const SOURCE_DIR = join(process.cwd(), "src");
+const I18N_DIR = join(process.cwd(), "i18n");
+const SOURCE_FILE = /\.(tsx?|jsx?)$/;
+const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
+const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
+const DISCOUNT_CLAIM = /\b(?:Save|节省)\s*\d+\s?%/i;
+const FORBIDDEN_PATTERNS = [
+  { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
+  { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
+  { pattern: /\bdata\.data\?\.error\b/, message: "reads a nonexistent error object from checkout.payment.failed" },
+  { pattern: /as\s+"sandbox"\s*\|\s*"production"/, message: "casts PADDLE_ENV instead of validating it" },
+];
+
+function walk(dir, matches) {
+  const files = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walk(path, matches));
+    } else if (matches(entry.name)) {
+      files.push(path);
+    }
+  }
+  return files;
+}
+
+// UI string catalogues only: the translated docs pages are full of shell
+// snippets where `$1` is a positional argument, not a price.
+const uiCatalogues = walk(I18N_DIR, (name) => name === "code.json");
+const files = [
+  ...walk(SOURCE_DIR, (name) => SOURCE_FILE.test(name)),
+  ...uiCatalogues,
+];
+
+const problems = [];
+for (const file of files) {
+  const source = readFileSync(file, "utf8");
+  source.split("\n").forEach((line, index) => {
+    const where = `${relative(process.cwd(), file)}:${index + 1}`;
+    if (PRICE_ID.test(line)) {
+      problems.push(`${where} hardcodes a Paddle price ID; read it from /pricing.`);
+    }
+    if (PRICE_AMOUNT.test(line)) {
+      problems.push(`${where} hardcodes a price amount; read it from /pricing.`);
+    }
+    if (DISCOUNT_CLAIM.test(line)) {
+      problems.push(`${where} hardcodes a discount number; derive it from /pricing.`);
+    }
+    if (
+      /\d+\s?%/.test(line) &&
+      /pricing|price|discount|percent|save|节省|折扣/i.test(line) &&
+      !line.includes("{percent}")
+    ) {
+      problems.push(`${where} hardcodes a discount number; derive it from /pricing.`);
+    }
+    if (line.includes('.replace(/\\.00$/')) {
+      problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
+    }
+    for (const { pattern, message } of FORBIDDEN_PATTERNS) {
+      if (pattern.test(line)) problems.push(`${where} ${message}.`);
+    }
+  });
+}
+
+for (const catalogue of uiCatalogues) {
+  let messages;
+  try {
+    messages = JSON.parse(readFileSync(catalogue, "utf8"));
+  } catch {
+    problems.push(`${relative(process.cwd(), catalogue)} is not valid JSON.`);
+    continue;
+  }
+  const saveMessage = messages?.["pricing.plan.pro.save"]?.message;
+  if (saveMessage === undefined) {
+    problems.push(
+      `${relative(process.cwd(), catalogue)} is missing pricing.plan.pro.save.`,
+    );
+  } else if (!saveMessage.includes("{percent}")) {
+    problems.push(
+      `${relative(process.cwd(), catalogue)} pricing.plan.pro.save is not parameterized with {percent}.`,
+    );
+  }
+
+  for (const [key, entry] of Object.entries(messages ?? {})) {
+    const message =
+      entry && typeof entry === "object" && "message" in entry
+        ? entry.message
+        : undefined;
+    if (typeof message !== "string") continue;
+    const pricingCopy =
+      key.startsWith("pricing.") ||
+      /save|discount|percent|节省|折扣/i.test(`${key} ${message}`);
+    if (
+      pricingCopy &&
+      /\d+\s?%/.test(message) &&
+      !message.includes("{percent}")
+    ) {
+      problems.push(
+        `${relative(process.cwd(), catalogue)} ${key} hardcodes a discount number.`,
+      );
+    }
+  }
+}
+
+if (!uiCatalogues.length) {
+  problems.push("no i18n/*/code.json catalogue found; the guard scanned nothing.");
+}
+
+if (problems.length) {
+  console.error("FAIL:");
+  for (const problem of problems) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+
+console.log(
+  `OK: no hardcoded Paddle price ID or amount in ${files.length} source and catalogue files.`,
+);

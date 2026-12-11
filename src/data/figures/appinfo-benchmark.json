@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-01T02:41:00Z",
+  "ruby": "4.0.10",
+  "iterations": { "warmup": 5, "measured": 30 },
+  "rows": [
+    {
+      "id": "android-apk",
+      "format": "Android APK",
+      "size": "4.00 MB",
+      "rubyMs": 1563.1,
+      "nativeMs": 10.11,
+      "allocationsBefore": 8991055,
+      "allocationsAfter": 47
+    },
+    {
+      "id": "android-native-apk",
+      "format": "Android native-code APK",
+      "size": "22.42 MB",
+      "rubyMs": 2783.57,
+      "nativeMs": 40.98,
+      "allocationsBefore": 13192102,
+      "allocationsAfter": 54
+    },
+    {
+      "id": "android-aab",
+      "format": "Android AAB",
+      "size": "3.62 MB",
+      "rubyMs": 213.99,
+      "nativeMs": 14.89,
+      "allocationsBefore": 186307,
+      "allocationsAfter": 43
+    },
+    {
+      "id": "ios-ipa",
+      "format": "iOS IPA",
+      "size": "42.7 KB",
+      "rubyMs": 3.96,
+      "nativeMs": 1.07,
+      "allocationsBefore": 4625,
+      "allocationsAfter": 77
+    },
+    {
+      "id": "macos-zip",
+      "format": "macOS ZIP",
+      "size": "78.9 KB",
+      "rubyMs": 4.33,
+      "nativeMs": 3.0,
+      "allocationsBefore": 5650,
+      "allocationsAfter": 103
+    }
+  ]
+}
