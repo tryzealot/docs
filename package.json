@@ -46,7 +46,7 @@
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@tailwindcss/postcss": "^4.1.18",
-    "@tanstack/eslint-plugin-query": "^5.91.2",
+    "@tanstack/eslint-plugin-query": "^5.108.7",
     "postcss": "^8.5.6",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwind-merge": "^3.4.0",
