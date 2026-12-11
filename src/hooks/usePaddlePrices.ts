@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { initializePaddle } from "@paddle/paddle-js";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import type { PaddleInitErrorKind } from "@site/src/lib/paddle";
 import {
   buildPricePreviewRequest,
   extractPricePreview,
   parsePaddleEnvironment,
+  resolvePaddleInitError,
 } from "@site/src/lib/paddle";
 import type {
   PaddleCheckoutOptions,
@@ -23,16 +25,18 @@ export interface PaddlePricesState {
 }
 
 export interface PaddleClientState {
-  paddle: PaddleInstance | undefined;
-  /** True once we know Paddle cannot price anything (no token or init failed). */
+  paddle?: PaddleInstance;
   unavailable: boolean;
+  /** Stable reason from `resolvePaddleInitError`, null while healthy. */
+  error: PaddleInitErrorKind | null;
 }
 
 export function usePaddleClient(
-  options: PaddleCheckoutOptions
+  options: PaddleCheckoutOptions,
 ): PaddleClientState {
   const [paddle, setPaddle] = useState<PaddleInstance | undefined>(undefined);
   const [unavailable, setUnavailable] = useState(false);
+  const [error, setError] = useState<PaddleInitErrorKind | null>(null);
   const { siteConfig } = useDocusaurusContext();
   // Callers create the options object inline, so keeping it in a ref avoids
   // re-initialising Paddle on every render.
@@ -40,6 +44,9 @@ export function usePaddleClient(
   optionsRef.current = options;
 
   useEffect(() => {
+    let active = true;
+    setError(null);
+
     const token = process.env.PADDLE_CLIENT_TOKEN;
     const environment = parsePaddleEnvironment(
       (siteConfig.customFields as Record<string, unknown>)
@@ -49,7 +56,11 @@ export function usePaddleClient(
     if (!token) {
       console.warn("Paddle is not configured: PADDLE_CLIENT_TOKEN is required");
       setUnavailable(true);
-      return;
+      setPaddle(undefined);
+      setError(resolvePaddleInitError(new Error("Paddle client token is missing")));
+      return () => {
+        active = false;
+      };
     }
 
     setUnavailable(false);
@@ -59,19 +70,35 @@ export function usePaddleClient(
       ...optionsRef.current,
     })
       .then((instance) => {
+        if (!active) return;
         if (instance) {
           setPaddle(instance as unknown as PaddleInstance);
+          setError(null);
+          setUnavailable(false);
         } else {
+          setPaddle(undefined);
           setUnavailable(true);
+          setError(
+            resolvePaddleInitError(
+              new Error("Paddle initialization returned no instance"),
+            ),
+          );
         }
       })
-      .catch((error) => {
-        console.error("Failed to initialize Paddle:", error);
+      .catch((cause: unknown) => {
+        if (!active) return;
+        console.error("Failed to initialize Paddle:", cause);
+        setPaddle(undefined);
         setUnavailable(true);
+        setError(resolvePaddleInitError(cause));
       });
+
+    return () => {
+      active = false;
+    };
   }, [siteConfig]);
 
-  return { paddle, unavailable };
+  return { paddle, unavailable, error };
 }
 
 export function usePaddlePrices(

@@ -499,6 +499,39 @@
   "checkout.success.emailOnly": {
     "message": "Your payment succeeded. Your License Token and delivery link have been emailed to you and are ready to use."
   },
+  "checkout.initError.title": {
+    "message": "Checkout could not start"
+  },
+  "checkout.initError.configuration": {
+    "message": "The payment provider is not configured for this store. Please try again later."
+  },
+  "checkout.initError.network": {
+    "message": "We could not connect to the payment provider. Check your connection and try again."
+  },
+  "checkout.initError.unknown": {
+    "message": "Something went wrong while starting checkout. Please refresh and try again."
+  },
+  "checkout.initError.retry": {
+    "message": "Try Again"
+  },
+  "checkout.success.manageSubscription": {
+    "message": "Manage subscription"
+  },
+  "checkout.success.portal.sent.title": {
+    "message": "Check your email"
+  },
+  "checkout.success.portal.sent.desc": {
+    "message": "If a subscription exists for your purchase email, a secure sign-in link is on its way. Check your inbox and spam folder."
+  },
+  "checkout.success.portal.done": {
+    "message": "Done"
+  },
+  "checkout.success.portal.error": {
+    "message": "We could not request the sign-in link. Please try again."
+  },
+  "checkout.success.portal.retry": {
+    "message": "Retry"
+  },
   "compare.z.deployment": {
     "message": "Self-hosted: Docker, Kubernetes, Nomad"
   },

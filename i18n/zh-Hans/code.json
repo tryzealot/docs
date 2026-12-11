@@ -1098,6 +1098,39 @@
   "checkout.success.emailOnly": {
     "message": "付款已成功。License Token 和交付链接已经发送到你的邮箱，可以直接使用。"
   },
+  "checkout.initError.title": {
+    "message": "结账无法启动"
+  },
+  "checkout.initError.configuration": {
+    "message": "本站的支付服务尚未配置完成，请稍后再试。"
+  },
+  "checkout.initError.network": {
+    "message": "无法连接支付服务，请检查网络连接后重试。"
+  },
+  "checkout.initError.unknown": {
+    "message": "启动结账时出现问题，请刷新页面后重试。"
+  },
+  "checkout.initError.retry": {
+    "message": "重试"
+  },
+  "checkout.success.manageSubscription": {
+    "message": "管理订阅"
+  },
+  "checkout.success.portal.sent.title": {
+    "message": "请查收邮件"
+  },
+  "checkout.success.portal.sent.desc": {
+    "message": "如果该购买邮箱下存在订阅，一封安全登录链接已经发出。请检查收件箱和垃圾邮件文件夹。"
+  },
+  "checkout.success.portal.done": {
+    "message": "完成"
+  },
+  "checkout.success.portal.error": {
+    "message": "无法获取登录链接，请重试。"
+  },
+  "checkout.success.portal.retry": {
+    "message": "重试"
+  },
   "pro.benchmark.figure.legend.ruby": {
     "message": "纯 Ruby"
   },

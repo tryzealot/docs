@@ -8,7 +8,11 @@ import { useHistory } from "@docusaurus/router";
 import Translate, { translate } from "@docusaurus/Translate";
 import { usePaddleClient } from "@site/src/hooks/usePaddlePrices";
 import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
-import { checkoutFailure, checkoutIdentity } from "@site/src/lib/paddle";
+import {
+  buildCheckoutSettings,
+  checkoutFailure,
+  checkoutIdentity,
+} from "@site/src/lib/paddle";
 import { isCatalogPriceId } from "@site/src/lib/pricing";
 import {
   OutlineButton,
@@ -68,15 +72,11 @@ function CheckoutClient(): ReactNode {
 
   const checkoutOptions: PaddleCheckoutOptions = {
     checkout: {
-      settings: {
-        variant: "multi-page",
-        displayMode: "overlay",
+      settings: buildCheckoutSettings({
         locale: i18n.currentLocale,
         theme: getActiveColorMode(),
-        allowLogout: false,
-        showAddTaxId: false,
         successUrl,
-      },
+      }),
     },
     eventCallback: (data: PaddleEvent) => {
       switch (data.name) {
@@ -117,7 +117,7 @@ function CheckoutClient(): ReactNode {
     },
   };
 
-  const { paddle } = usePaddleClient(checkoutOptions);
+  const { paddle, error: initError } = usePaddleClient(checkoutOptions);
   const {
     plans,
     loading: catalogLoading,
@@ -140,15 +140,11 @@ function CheckoutClient(): ReactNode {
         priceId,
         ...(identity.userId && { userId: identity.userId }),
       },
-      settings: {
-        variant: "multi-page",
-        displayMode: "overlay",
+      settings: buildCheckoutSettings({
         locale: i18n.currentLocale,
         theme: getActiveColorMode(),
-        allowLogout: false,
-        showAddTaxId: false,
         successUrl,
-      },
+      }),
     };
 
     paddle.Checkout.open(options);
@@ -204,6 +200,54 @@ function CheckoutClient(): ReactNode {
               <Translate id="checkout.error.goBack">View Pricing</Translate>
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (initError) {
+    return (
+      <main className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16">
+        <div className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-8 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(var(--ifm-color-danger-rgb),0.12)] text-[var(--ifm-color-danger)]">
+            <AlertTriangleIcon className="h-6 w-6" />
+          </div>
+          <h1 className="m-0 text-xl font-bold text-[var(--ifm-font-color-base)]">
+            <Translate id="checkout.initError.title">
+              Checkout could not start
+            </Translate>
+          </h1>
+          <p className="m-0 text-sm leading-relaxed text-[var(--zealot-text-muted)]">
+            {initError === "configuration" ? (
+              <Translate id="checkout.initError.configuration">
+                The payment provider is not configured for this store. Please
+                try again later.
+              </Translate>
+            ) : initError === "network" ? (
+              <Translate id="checkout.initError.network">
+                We could not connect to the payment provider. Check your
+                connection and try again.
+              </Translate>
+            ) : (
+              <Translate id="checkout.initError.unknown">
+                Something went wrong while starting checkout. Please refresh and
+                try again.
+              </Translate>
+            )}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <PrimaryButton type="button" onClick={() => window.location.reload()}>
+              <Translate id="checkout.initError.retry">Try Again</Translate>
+            </PrimaryButton>
+            <OutlineButton
+              type="button"
+              onClick={() => history.push(`${basePath}/pricing`)}
+            >
+              <Translate id="checkout.failed.backToPricing">
+                Back to Pricing
+              </Translate>
+            </OutlineButton>
           </div>
         </div>
       </main>
