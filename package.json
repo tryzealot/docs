@@ -45,7 +45,7 @@
     "@crowdin/cli": "^5.6.1",
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/eslint-plugin-query": "^5.91.2",
     "postcss": "^8.5.6",
     "prettier-plugin-tailwindcss": "^0.7.2",
