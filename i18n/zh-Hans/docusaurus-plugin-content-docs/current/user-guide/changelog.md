@@ -56,6 +56,7 @@
 
 #### 变更
 
+- `Permissions` 遗留的全局 `developer` 账号会在 7.0 首次启动时转换成应用级 `developer` 授权；可用 `zealot:permissions:backfill DRY_RUN=1` 预览，或设置 `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off` 跳过。
 - `Web` 网络钩子现在通过 `WebHookService` 门面执行。
 - `API` 版本上传现在通过统一的 `ReleaseUploadService` 解析上下文执行。
 - `Development` Ruby 升级到 4.0，Rails 升级到 8.1。

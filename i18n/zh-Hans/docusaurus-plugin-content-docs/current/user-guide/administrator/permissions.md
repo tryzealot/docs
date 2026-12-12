@@ -20,10 +20,6 @@ sidebar_label: "权限矩阵"
 
 已存储的遗留 `developer` 值不能再分配：展示和授权时都按 `member` 处理。
 
-:::note
-如果是从 `developer` 还是全局角色的版本升级，请先运行 `zealot:permissions:backfill_global_developer_grants`（可先用 `DRY_RUN=1` 预览），把这些账号转成应用授权，再运行 `zealot:permissions:check_global_developer_grants`。不做回填时，这些账号会按 `member` 保持只读。
-:::
-
 应用协作者是按应用授予写权限的机制。一份授权只在某个应用上添加一个角色：
 
 | 应用协作者角色 | 含义 |

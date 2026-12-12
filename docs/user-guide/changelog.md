@@ -56,6 +56,7 @@ Full [commit changes][7.0.0].
 
 #### Changed
 
+- `Permissions` Legacy global `developer` accounts are converted into per-app `developer` grants on the first start of 7.0; preview the conversion with `zealot:permissions:backfill DRY_RUN=1` or skip it with `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off`.
 - `Web` Web hooks now go through a `WebHookService` facade.
 - `API` Release uploads now run through a single `ReleaseUploadService` parse context.
 - `Development` Ruby upgraded to 4.0 and Rails upgraded to 8.1.

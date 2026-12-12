@@ -20,10 +20,6 @@ Community Edition has two assignable global roles:
 
 A stored legacy `developer` value is not assignable: it is shown and authorized as `member`.
 
-:::note
-Upgrading from a release where `developer` was a global role? Run `zealot:permissions:backfill_global_developer_grants` to turn those accounts into app grants, previewing with `DRY_RUN=1` first. Then run `zealot:permissions:check_global_developer_grants`. Without the backfill those accounts stay read-only as members.
-:::
-
 Application collaborators are the per-app write mechanism. A grant adds a role on one app:
 
 | App collaborator role | Meaning |

@@ -176,6 +176,18 @@ ZEALOT_GUEST_MODE=true
 ZEALOT_GUEST_MODE=false
 ```
 
+### 跳过遗留 developer 回填
+
+7.0 首次启动会把遗留的全局 `developer` 账号转换成应用级 `developer` 授权。设置为关闭可跳过转换，这些账号会按 `member` 保持只读。
+
+```bash
+# 每次启动都会执行回填，没有遗留账号时不做任何操作
+ZEALOT_LEGACY_DEVELOPER_BACKFILL=on
+
+# 跳过回填
+ZEALOT_LEGACY_DEVELOPER_BACKFILL=off
+```
+
 ## 统计服务
 
 ### Google Analytics

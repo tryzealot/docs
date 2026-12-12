@@ -68,13 +68,11 @@ sidebar_label: "详细步骤"
 docker-compose pull
 ```
 
-### 设置数据库数据
+### 初始化或升级数据库
 
-第一次使用会初始化数据库、加载范例应用数据和设置管理员账号，后续这是因 zealot 更新需要的操作
+首次启动会自动初始化数据库、加载范例应用数据并创建管理员账号。后续版本升级也会在启动时执行待处理的数据库迁移，所以拉取新镜像后重启容器即可完成升级，无需单独执行命令。
 
-```bash
-docker-compose run --rm zealot run_upgrade
-```
+如果旧版本里 `developer` 还是全局角色，7.0 首次启动会把这些账号转换成应用级的 `developer` 授权。可用 `docker-compose exec zealot bin/rails zealot:permissions:backfill DRY_RUN=1` 预览，或在首次启动前设置 `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off` 跳过。不做转换时这些账号会按 `member` 保持只读，`zealot:permissions:check` 在仍有遗留账号时返回失败。
 
 ### 运行 docker-compose
 

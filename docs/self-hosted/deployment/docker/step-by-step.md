@@ -68,14 +68,11 @@ which is required for subsequent zealot updates.
 docker-compose pull
 ```
 
-### Setup database data
+### Initialize or upgrade the database
 
-The first time you use it, you will initialize the database, load the sample application data
-and set up the administrator account, which is required for subsequent zealot updates.
+The first container start initializes the database, loads the sample application data and creates the administrator account. Later releases apply pending migrations on the same start, so pulling the new image and restarting the container is the upgrade; no separate command is needed.
 
-```bash
-docker-compose run --rm zealot run_upgrade
-```
+Upgrading from a release where `developer` was a global role? The first start of 7.0 converts those accounts into per-app `developer` grants. Preview the change with `docker-compose exec zealot bin/rails zealot:permissions:backfill DRY_RUN=1`, or skip it by setting `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off` before the first start. Without the conversion those accounts stay read-only members, and `zealot:permissions:check` fails while any legacy developer remains.
 
 ### Launch docker-compose
 

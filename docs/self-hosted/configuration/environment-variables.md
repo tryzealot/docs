@@ -184,6 +184,18 @@ ZEALOT_GUEST_MODE=true
 ZEALOT_GUEST_MODE=false
 ```
 
+### Skip the legacy developer backfill
+
+On the first start of 7.0, accounts with the legacy global `developer` role are converted into per-app `developer` grants. Set it to `off` to skip the conversion; those accounts then stay read-only members.
+
+```bash
+# The backfill runs on every start and does nothing once no legacy developer remains
+ZEALOT_LEGACY_DEVELOPER_BACKFILL=on
+
+# Skip the backfill
+ZEALOT_LEGACY_DEVELOPER_BACKFILL=off
+```
+
 ## Configure analytics
 
 ### Google Analytics
