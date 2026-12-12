@@ -18,7 +18,7 @@ sidebar_label: "网络钩子"
 
 全局管理页为空时会提示从应用渠道里新建网络钩子。
 
-社区版里所有应用都属于隐式的 `Default` 组织。管理权限来自用户的全局角色或[应用协作者](/docs/next/user-guide/collaborators)授权；多组织和组织角色属于 `Pro`，详见[组织与角色](/docs/next/user-guide/organizations)。未登录且开启访客模式的用户按 `guest` 处理，只有只读权限；系统管理员拥有全部权限。完整规则见[权限矩阵](/docs/next/user-guide/administrator/permissions)。
+社区版里所有应用都属于隐式的 `Default` 组织。管理权限来自[应用协作者](/docs/next/user-guide/collaborators)授权、系统管理员，或在 `Pro` 中的组织角色；多组织和组织角色属于 `Pro`，详见[组织与角色](/docs/next/user-guide/organizations)。未登录且开启访客模式的用户按 `guest` 处理，只有只读权限；系统管理员拥有全部权限。完整规则见[权限矩阵](/docs/next/user-guide/administrator/permissions)。
 
 ## 前提
 

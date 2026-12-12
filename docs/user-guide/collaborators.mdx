@@ -2,11 +2,11 @@
 
 ## When this applies
 
-Use application collaborators when one person should work on one app only, or when an outside contractor needs temporary access without changing their organization role.
+Application collaborators are the per-app write mechanism in Community Edition and an additive layer in `Pro`. Use them when one person should work on one app only, when an outside contractor needs access without an organization membership, or when a member needs write access on one app without changing their global role or organization role.
 
 ## Prerequisites
 
-- You can manage the target app: your effective role is `admin` or `owner`.
+- You can manage the target app: your effective role on it is `admin` or `owner`.
 - The person you are adding has registered and signed in at least once.
 
 ## Steps
@@ -14,13 +14,13 @@ Use application collaborators when one person should work on one app only, or wh
 1. Open the app from the sidebar, expand **Management** and select **Collaborators**.
 2. Add the user and choose a collaborator role:
    - `member`: view and download this app only.
-   - `developer`: manage schemes, channels and build uploads.
-   - `admin`: manage app settings, collaborators and webhooks.
+   - `developer`: create and manage schemes and channels, upload builds and debug files, and manage this app's webhooks.
+   - `admin`: manage app settings, collaborators, ownership and archive state.
 3. Save. The new effective role applies on the next request; no permission cache needs refreshing.
 
 ## How roles combine
 
-A collaborator role coexists with the [organization role](/docs/next/user-guide/organizations); the higher of the two wins. An organization `member` can therefore become a `developer` on one app through a collaborator grant.
+A collaborator grant is additive. It coexists with the global role and, in `Pro`, the organization role; the highest role applies to that app. In Community Edition there is no organization role, so an app collaborator grant is how you give a member write access without making them a System Admin. A member can be elevated to `developer` or `admin` on one app without changing their global role or gaining access to any other app. Outside collaborators are supported.
 
 The person who created the app becomes its owner and appears with an `Owner` badge; your own entry also shows `You`.
 

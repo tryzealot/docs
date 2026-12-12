@@ -14,7 +14,7 @@ Configure a webhook when an upload, download or changelog update needs to reach 
 
 When the global admin page is empty, it tells you to create a webhook from inside an app channel.
 
-Community Edition puts every app in one implicit `Default` organization. Management permission comes from the user's global role or an [application collaborator](/docs/next/user-guide/collaborators) grant. Multiple organizations and organization roles are `Pro`; see [Organizations and roles](/docs/next/user-guide/organizations). A signed-out visitor with guest mode enabled is treated as `guest` and is read-only. A system admin has full access. The complete rules are in the [permission matrix](/docs/next/user-guide/administrator/permissions).
+Community Edition puts every app in one implicit `Default` organization. Management permission comes from an [application collaborator](/docs/next/user-guide/collaborators) grant, a System Admin, or — in `Pro` — an organization role. Multiple organizations and organization roles are `Pro`; see [Organizations and roles](/docs/next/user-guide/organizations). A signed-out visitor with guest mode enabled is treated as `guest` and is read-only. A system admin has full access. The complete rules are in the [permission matrix](/docs/next/user-guide/administrator/permissions).
 
 ## Prerequisites
 

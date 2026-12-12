@@ -2,17 +2,17 @@
 
 ## When this applies
 
-Use the Users page in the administration area to create accounts, change roles, disable or unlock an account. There is no admin home page in 7.0: the **Admin** group in the sidebar links directly to each page.
+Use the Users page in the administration area to create accounts, grant or remove System Admin, disable or unlock an account. There is no admin home page in 7.0: the **Admin** group in the sidebar links directly to each page.
 
 ## Prerequisites
 
-You must be a system administrator.
+You must be a System Admin.
 
 ## Steps
 
 1. Select **Users** in the **Admin** group of the sidebar.
-2. Create a user with a username, email, password, locale, appearance, timezone and role. The role sets the global baseline described in [Organizations and roles](/docs/next/user-guide/organizations).
-3. Review each account's email, nickname, role, status and last sign-in time. On narrow screens the table headers are hidden but the row content remains visible.
+2. Create a user with a username, email, password, locale, appearance, timezone and the System Admin toggle. The toggle sets the global role: on is `admin`, off is `member`. It does not set a Pro organization role or an app collaborator grant.
+3. Review each account's email, nickname, System Admin state, status and last sign-in time. On narrow screens the table headers are hidden but the row content remains visible.
 4. Lock an account to suspend sign-in, or unlock it to restore access. The edit page also carries an activation link and the user's API token.
 5. Row links open the user's profile, collaborators and API token.
 
@@ -22,9 +22,15 @@ You must be a system administrator.
 | --- | --- |
 | Username | Display name |
 | Email | Sign-in name and notification address |
-| Role | Global role, combined with organization roles and collaborators to produce the effective role |
+| System Admin | On sets the global `users.role` to `admin`; off sets it to `member`. The global role is install-level only. |
 | Status | Whether the account can sign in |
 | Last sign-in | Most recent successful sign-in |
+
+Only `admin` and `member` are assignable global roles. `developer` is a legacy value: a stored developer is shown as Member and returned as `member` by the API. The API `role` field is global-only; requests that assign `developer` are rejected.
+
+:::note
+The last System Admin cannot be demoted or deleted. Promote another account to System Admin first.
+:::
 
 :::note
 Demo mode blocks changes to the default administrator and some other actions. That is a protection on the demo site, not a permission error.
@@ -32,4 +38,4 @@ Demo mode blocks changes to the default administrator and some other actions. Th
 
 ## Expected result
 
-The user can sign in with the new credentials, and permissions follow the saved role.
+The user can sign in with the new email and password. Authorization follows the saved global role plus any application collaborator grants; `Pro` adds organization roles on top.
