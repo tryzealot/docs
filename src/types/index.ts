@@ -19,7 +19,15 @@ export interface GatewayPlan {
   billingCycle: 'monthly' | 'yearly' | 'lifetime';
 }
 
+/**
+ * Storefront availability published by the gateway. `prelaunch` means the
+ * product is not on sale yet and no plans are listed.
+ */
+export type StorefrontStatus = 'available' | 'prelaunch';
+
 export interface GatewayPricingResponse {
+  /** Missing on older gateways; consumers treat that as `available`. */
+  status?: StorefrontStatus;
   plans: GatewayPlan[];
 }
 

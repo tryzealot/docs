@@ -808,7 +808,7 @@
     "message": "所有方案均不限用户数与应用上传量。免费使用开源社区版，或开启 14 天 Zealot Pro 免费试用。"
   },
   "pricing.hero.version": {
-    "message": "专业版适用于 Zealot 7.0 及更新版本。"
+    "message": "专业版运行于 Zealot 7.0 及更新版本。"
   },
   "pricing.hero.manageLicense": {
     "message": "已购买？查看你的 License Token 与订单"
@@ -976,7 +976,7 @@
     "message": "社区版都在同一个组织里。专业版让每个团队或客户在同一个实例中拥有彼此隔离的组织。"
   },
   "pro.version": {
-    "message": "专业版适用于 Zealot 7.0 及更新版本。"
+    "message": "专业版运行于 Zealot 7.0 及更新版本。"
   },
   "pro.cta.pricing": {
     "message": "查看价格"
@@ -2294,5 +2294,35 @@
   },
   "compare.app-center.seo.description": {
     "message": "微软已于 2025 年停止 App Center 分发服务，仅保留 Analytics 与 Diagnostics 到 2027 年 3 月。本页对比 Zealot 与 App Center Distribute 当年的能力。"
+  },
+  "pricing.plan.pro.comingSoon": {
+    "message": "即将开售"
+  },
+  "pricing.plan.pro.availableAtLaunch": {
+    "message": "开售后开放试用"
+  },
+  "pricing.plan.pro.buttonComingSoon": {
+    "message": "即将开售"
+  },
+  "pricing.hero.subtitleComingSoon": {
+    "message": "从开源社区版开始，Zealot 专业版即将上线。"
+  },
+  "pricing.faq.prelaunch.q": {
+    "message": "什么时候可以购买专业版？"
+  },
+  "pricing.faq.prelaunch.a": {
+    "message": "专业版仍在开发中，开售时会在定价页面公布价格与购买方式。"
+  },
+  "checkout.prelaunch.title": {
+    "message": "专业版尚未开售"
+  },
+  "checkout.prelaunch.desc": {
+    "message": "Zealot 专业版仍在开发中，价格与开售时间将在定价页面公布。"
+  },
+  "checkout.catalogError.title": {
+    "message": "结账暂时不可用"
+  },
+  "checkout.catalogError.desc": {
+    "message": "无法加载套餐目录，请刷新页面或稍后再试。"
   }
 }

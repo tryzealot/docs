@@ -1,12 +1,25 @@
 import { useState } from "react";
 import Translate from "@docusaurus/Translate";
-import { PricingFaqs } from "@site/src/constants/pricing-tier";
+import {
+  PricingFaqs,
+  PricingPrelaunchFaq,
+} from "@site/src/constants/pricing-tier";
+import { usePricingPlansContext } from "@site/src/components/Pricing/PricingPlansProvider";
 import { ChevronDownIcon } from "@site/src/components/ui/Icons";
 
 export function PricingFaq(): JSX.Element {
-  const [openKey, setOpenKey] = useState<string | null>(
-    PricingFaqs[0]?.key ?? null,
-  );
+  // `undefined` means "nothing chosen yet", `null` means the reader closed the
+  // default. That keeps the first item collapsed-on-demand instead of forcing
+  // it open every time the status resolves.
+  const [openKey, setOpenKey] = useState<string | null | undefined>(undefined);
+  const { prelaunch } = usePricingPlansContext();
+
+  // The trial answer describes a checkout flow that does not exist yet. Hide
+  // it while prelaunch instead of publishing instructions nobody can follow.
+  const items = prelaunch
+    ? [PricingPrelaunchFaq, ...PricingFaqs.filter((item) => item.key !== "trial")]
+    : PricingFaqs;
+  const activeKey = openKey === undefined ? (items[0]?.key ?? null) : openKey;
 
   return (
     <section className="w-full max-w-4xl mx-auto">
@@ -25,8 +38,8 @@ export function PricingFaq(): JSX.Element {
       </div>
 
       <div className="divide-y divide-[var(--zealot-border)] rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] overflow-hidden">
-        {PricingFaqs.map((item) => {
-          const isOpen = openKey === item.key;
+        {items.map((item) => {
+          const isOpen = activeKey === item.key;
           return (
             <div key={item.key}>
               <button

@@ -9,7 +9,7 @@ const pages = {
     cta: "See pricing",
     headline: "Every team gets its own workspace.",
     hero: "single implicit Default organization",
-    version: "Pro is available in Zealot 7.0 and later.",
+    version: "Pro runs on Zealot 7.0 and later.",
     contrastTitle: "The same instance, a different shape",
     contrast:
       "isolated organization with its own apps, channels, roles and members",
@@ -33,7 +33,7 @@ const pages = {
     cta: "查看价格",
     headline: "每个团队都有自己的空间",
     hero: "社区版都在同一个组织里",
-    version: "专业版适用于 Zealot 7.0 及更新版本。",
+    version: "专业版运行于 Zealot 7.0 及更新版本。",
     contrastTitle: "同一个实例，不同的组织方式",
     contrast: "应用、通道、角色和成员互不混用",
     scope: "角色权限限定在各自的工作空间内",
@@ -113,7 +113,17 @@ const pricingPages = {
     entry: "More Pro features in active development",
     engine: "with the AppInfo engine",
     legacy: "package analysis (Linux)",
-    version: "Pro is available in Zealot 7.0 and later.",
+    version: "Pro runs on Zealot 7.0 and later.",
+    prelaunch: [
+      "Coming soon",
+      "Available at launch",
+      "Zealot Pro is coming soon",
+      "When can I buy Zealot Pro",
+    ],
+    onSaleClaims: [
+      "Start 14-Day Free Trial",
+      "How does the 14-day free trial work?",
+    ],
   },
   zh: {
     path: join(process.cwd(), "build", "zh-Hans", "pricing", "index.html"),
@@ -121,7 +131,17 @@ const pricingPages = {
     entry: "更多专业版功能正在开发中",
     engine: "AppInfo 引擎让安装包解析",
     legacy: "解析（Linux）",
-    version: "专业版适用于 Zealot 7.0 及更新版本。",
+    version: "专业版运行于 Zealot 7.0 及更新版本。",
+    prelaunch: [
+      "即将开售",
+      "开售后开放试用",
+      "Zealot 专业版即将上线",
+      "什么时候可以购买专业版",
+    ],
+    onSaleClaims: [
+      "开始 14 天免费试用",
+      "14 天免费试用如何计费？",
+    ],
   },
 };
 
@@ -250,6 +270,23 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     problems.push(
       `${locale}: /pricing does not state which Zealot version has Pro.`,
     );
+  }
+  // The static build has no gateway to ask, so it must render the fail-safe
+  // prelaunch state. If this ever flips, a visitor without JavaScript sees a
+  // trial prompt for a store that may not be on sale.
+  for (const marker of config.prelaunch) {
+    if (!html.includes(marker)) {
+      problems.push(
+        `${locale}: /pricing static build is missing prelaunch copy "${marker}".`,
+      );
+    }
+  }
+  for (const marker of config.onSaleClaims) {
+    if (html.includes(marker)) {
+      problems.push(
+        `${locale}: /pricing static build advertises a purchase ("${marker}") before the gateway confirms it is on sale.`,
+      );
+    }
   }
 }
 

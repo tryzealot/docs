@@ -1,4 +1,8 @@
-import type { GatewayPlan } from "@site/src/types";
+import type {
+  GatewayPricingResponse,
+  GatewayPlan,
+  StorefrontStatus,
+} from "@site/src/types";
 
 /**
  * Plan the pricing page features. Codes are stable semantic keys, not price
@@ -9,6 +13,20 @@ export const FEATURED_PLAN_CODE = "pro_yearly";
 
 /** List-price plan used only as the compare-at source. */
 export const COMPARE_AT_PLAN_CODE = "pro_yearly_full";
+
+/**
+ * Resolve storefront availability from a gateway response.
+ *
+ * A gateway that predates the field omits `status`, and must be treated as
+ * available so gateway and docs can ship in either order. `prelaunch` wins
+ * over any plans the response still lists: the storefront must not sell a
+ * catalog it was told is not on sale.
+ */
+export function storefrontStatusOf(
+  response: Pick<GatewayPricingResponse, "status"> | undefined | null,
+): StorefrontStatus {
+  return response?.status === "prelaunch" ? "prelaunch" : "available";
+}
 
 /**
  * Currencies whose lowest denomination is the currency unit itself. Paddle

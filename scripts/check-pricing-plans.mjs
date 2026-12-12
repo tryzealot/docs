@@ -12,6 +12,7 @@ import {
   findFeaturedPlan,
   formatPlanAmount,
   resolveCompareAtAmount,
+  storefrontStatusOf,
 } from "../src/lib/pricing.ts";
 
 const problems = [];
@@ -26,6 +27,27 @@ const plan = (code, amount, currency = "USD") => ({
   currency,
   billingCycle: "yearly",
 });
+
+// Storefront availability fails closed at the consumer: a missing field means
+// an older gateway and is available, but an explicit prelaunch wins over any
+// plans the response still carries.
+expect(
+  storefrontStatusOf({ status: "available" }) === "available",
+  "an explicit available storefront stays available",
+);
+expect(
+  storefrontStatusOf({}) === "available",
+  "a gateway without a status field is treated as available",
+);
+expect(
+  storefrontStatusOf(undefined) === "available",
+  "no response at all is treated as available, leaving failure to the caller",
+);
+expect(
+  storefrontStatusOf({ status: "prelaunch", plans: [plan("pro_yearly", 39900)] }) ===
+    "prelaunch",
+  "prelaunch wins over plans it still lists",
+);
 
 // The display contract pins the featured code, so assert the literal rather
 // than comparing the constant to itself.

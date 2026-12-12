@@ -117,14 +117,23 @@ function CheckoutClient(): ReactNode {
     },
   };
 
-  const { paddle, error: initError } = usePaddleClient(checkoutOptions);
   const {
     plans,
     loading: catalogLoading,
     failed: catalogFailed,
+    prelaunch,
   } = usePricingPlans();
   const catalogReady = !catalogLoading && !catalogFailed;
-  const validPriceId = catalogReady && isCatalogPriceId(plans, priceId);
+  const validPriceId =
+    catalogReady && !prelaunch && isCatalogPriceId(plans, priceId);
+  // Do not load Paddle for a catalog that is still unknown, failed, or not on
+  // sale: there is no checkout to open in any of those states.
+  const paddleEnabled = catalogReady && !prelaunch;
+
+  const { paddle, error: initError } = usePaddleClient(
+    checkoutOptions,
+    paddleEnabled,
+  );
 
   const openCheckout = useCallback(() => {
     if (!paddle?.Initialized || !validPriceId) {
@@ -167,7 +176,81 @@ function CheckoutClient(): ReactNode {
     openCheckout();
   }, [paddle, validPriceId, openCheckout]);
 
-  if (!priceId || (catalogReady && !validPriceId)) {
+  // A failed catalog read is an outage, not a launch state: keep it on its own
+  // message instead of telling the visitor the product is not on sale.
+  if (!catalogLoading && catalogFailed) {
+    return (
+      <main className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16">
+        <div className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-8 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(var(--ifm-color-danger-rgb),0.12)] text-[var(--ifm-color-danger)]">
+            <AlertTriangleIcon className="h-6 w-6" />
+          </div>
+          <h1 className="m-0 text-xl font-bold text-[var(--ifm-font-color-base)]">
+            <Translate id="checkout.catalogError.title">
+              Checkout is unavailable
+            </Translate>
+          </h1>
+          <p className="m-0 text-sm leading-relaxed text-[var(--zealot-text-muted)]">
+            <Translate id="checkout.catalogError.desc">
+              We could not load the plan catalog. Please refresh the page or try
+              again shortly.
+            </Translate>
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <PrimaryButton type="button" onClick={() => window.location.reload()}>
+              <Translate id="checkout.initError.retry">Try Again</Translate>
+            </PrimaryButton>
+            <OutlineButton
+              type="button"
+              onClick={() => history.push(`${basePath}/pricing`)}
+            >
+              <Translate id="checkout.failed.backToPricing">
+                Back to Pricing
+              </Translate>
+            </OutlineButton>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  // Availability is only known once the catalog resolves. Checking it after
+  // the loading state avoids showing "not on sale" for every page load, and
+  // before the invalid-link branch avoids calling a genuine direct link
+  // invalid when the truth is "not yet purchasable".
+  if (!catalogLoading && prelaunch) {
+    return (
+      <main className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16">
+        <div className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-8 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--zealot-primary-soft)] text-[var(--ifm-color-primary)]">
+            <InfoCircleIcon className="h-6 w-6" />
+          </div>
+          <h1 className="m-0 text-xl font-bold text-[var(--ifm-font-color-base)]">
+            <Translate id="checkout.prelaunch.title">
+              Pro is not on sale yet
+            </Translate>
+          </h1>
+          <p className="m-0 text-sm leading-relaxed text-[var(--zealot-text-muted)]">
+            <Translate id="checkout.prelaunch.desc">
+              Zealot Pro is still in development. Pricing and availability will
+              be announced on the pricing page.
+            </Translate>
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/pricing"
+              className={buttonClasses({ variant: "primary", size: "md" })}
+            >
+              <Translate id="checkout.error.goBack">View Pricing</Translate>
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (!priceId || (!catalogLoading && !validPriceId)) {
     return (
       <main className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16">
         <div className="w-full rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-8 text-center space-y-4">

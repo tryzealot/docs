@@ -33,6 +33,7 @@ export interface PaddleClientState {
 
 export function usePaddleClient(
   options: PaddleCheckoutOptions,
+  enabled = true,
 ): PaddleClientState {
   const [paddle, setPaddle] = useState<PaddleInstance | undefined>(undefined);
   const [unavailable, setUnavailable] = useState(false);
@@ -46,6 +47,17 @@ export function usePaddleClient(
   useEffect(() => {
     let active = true;
     setError(null);
+
+    // A prelaunch storefront has no price to preview and no checkout to open.
+    // Skipping initialization keeps Paddle.js and its client token off a page
+    // that sells nothing.
+    if (!enabled) {
+      setPaddle(undefined);
+      setUnavailable(false);
+      return () => {
+        active = false;
+      };
+    }
 
     const token = process.env.PADDLE_CLIENT_TOKEN;
     const environment = parsePaddleEnvironment(
@@ -96,7 +108,7 @@ export function usePaddleClient(
     return () => {
       active = false;
     };
-  }, [siteConfig]);
+  }, [siteConfig, enabled]);
 
   return { paddle, unavailable, error };
 }

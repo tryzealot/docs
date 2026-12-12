@@ -7,7 +7,7 @@ import {
   usePaddleClient,
   usePaddlePrices,
 } from "@site/src/hooks/usePaddlePrices";
-import { usePricingPlans } from "@site/src/hooks/usePricingPlans";
+import { usePricingPlansContext } from "@site/src/components/Pricing/PricingPlansProvider";
 import { buildCheckoutSettings, checkoutFailure } from "@site/src/lib/paddle";
 import {
   deriveDiscountPercent,
@@ -44,6 +44,7 @@ type CardPrice =
   | { state: "static"; text: string | undefined }
   | { state: "loading" }
   | { state: "unavailable" }
+  | { state: "prelaunch" }
   | { state: "amount"; text: string | null; currency?: string | null };
 
 interface PriceCardProps {
@@ -106,6 +107,14 @@ function PriceCard({
         <div className="flex flex-wrap items-baseline gap-2 min-h-[2.75rem]">
           {price.state === "loading" && <Skeleton className="h-9 w-36" />}
 
+          {price.state === "prelaunch" && (
+            <span className="text-2xl font-semibold tracking-tight text-[var(--ifm-font-color-base)]">
+              <Translate id="pricing.plan.pro.comingSoon">
+                Coming soon
+              </Translate>
+            </span>
+          )}
+
           {price.state === "unavailable" && (
             <span className="flex flex-wrap items-baseline gap-2">
               {/* A static placeholder, not the animated skeleton: retrying is a
@@ -160,10 +169,16 @@ function PriceCard({
           )}
         </div>
         <p className="m-0 mt-2 min-h-[1.25rem] text-xs text-[var(--zealot-text-muted)]">
-          {tier.trial ?? (
-            <Translate id="pricing.plan.community.foreverFree">
-              Free forever under open-source license
+          {price.state === "prelaunch" ? (
+            <Translate id="pricing.plan.pro.availableAtLaunch">
+              Available at launch
             </Translate>
+          ) : (
+            (tier.trial ?? (
+              <Translate id="pricing.plan.community.foreverFree">
+                Free forever under open-source license
+              </Translate>
+            ))
           )}
         </p>
       </div>
@@ -212,7 +227,15 @@ function PriceCard({
           disabled={!priceId || price.state !== "amount"}
           onClick={() => priceId && onCheckout(priceId)}
         >
-          <span>{tier.button.text}</span>
+          <span>
+            {price.state === "prelaunch" ? (
+              <Translate id="pricing.plan.pro.buttonComingSoon">
+                Coming soon
+              </Translate>
+            ) : (
+              tier.button.text
+            )}
+          </span>
           <ArrowRightIcon className="h-4 w-4" />
         </Button>
       )}
@@ -237,10 +260,15 @@ export function PriceCards(): JSX.Element {
   const {
     plans,
     plan,
+    prelaunch,
     loading: plansLoading,
     failed: plansFailed,
     retry,
-  } = usePricingPlans();
+  } = usePricingPlansContext();
+  // Paddle is only useful when there is a price to preview and a plan to buy.
+  // Loading it during prelaunch would send a client token to a page that sells
+  // nothing.
+  const paddleEnabled = !plansLoading && !plansFailed && !prelaunch;
   const priceId = plan?.paddlePriceId;
   const compareAtPlan = findCompareAtPlan(plans);
 
@@ -303,7 +331,10 @@ export function PriceCards(): JSX.Element {
     },
   };
 
-  const { paddle, unavailable } = usePaddleClient(checkoutOptions);
+  const { paddle, unavailable } = usePaddleClient(
+    checkoutOptions,
+    paddleEnabled,
+  );
   const { prices, currencyCode, error: previewError } = usePaddlePrices(
     paddle,
     items,
@@ -343,13 +374,21 @@ export function PriceCards(): JSX.Element {
       ? formatPlanAmount(plan, i18n.currentLocale)
       : null;
 
-  const proPrice: CardPrice = plansLoading
-    ? { state: "loading" }
-    : plansFailed || !plan || !priceId || previewError
-      ? { state: "unavailable" }
-      : previewPrice
-        ? { state: "amount", text: displayPrice, currency: currencyCode }
-        : { state: "loading" };
+  // Prelaunch wins over the loading state on purpose: the initial status is
+  // prelaunch, so the server-rendered card and the first paint never advertise
+  // a trial that the gateway has not confirmed is on sale. A failed read is
+  // not prelaunch: that keeps the outage on the "unavailable + retry" path.
+  const proPrice: CardPrice = plansFailed
+    ? { state: "unavailable" }
+    : prelaunch
+      ? { state: "prelaunch" }
+      : plansLoading
+        ? { state: "loading" }
+        : !plan || !priceId || previewError
+          ? { state: "unavailable" }
+          : previewPrice
+            ? { state: "amount", text: displayPrice, currency: currencyCode }
+            : { state: "loading" };
 
   const handleCheckout = useCallback(
     (priceId: string) => {

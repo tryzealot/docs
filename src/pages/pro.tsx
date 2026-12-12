@@ -56,7 +56,7 @@ export default function ProPage(): ReactNode {
           </p>
           <p className="m-0 max-w-2xl text-sm font-medium text-[var(--zealot-text-muted)]">
             <Translate id="pro.version">
-              Pro is available in Zealot 7.0 and later.
+              Pro runs on Zealot 7.0 and later.
             </Translate>
           </p>
           <div className="flex flex-wrap items-center gap-6">

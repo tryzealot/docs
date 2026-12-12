@@ -241,3 +241,20 @@ export const PricingFaqs: PricingFaqItem[] = [
     }),
   },
 ];
+
+/**
+ * Replaces the trial question while the storefront is prelaunch: the trial
+ * answer describes a checkout flow that does not exist yet.
+ */
+export const PricingPrelaunchFaq: PricingFaqItem = {
+  key: "prelaunch",
+  question: translate({
+    id: "pricing.faq.prelaunch.q",
+    message: "When can I buy Zealot Pro?",
+  }),
+  answer: translate({
+    id: "pricing.faq.prelaunch.a",
+    message:
+      "Pro is still in development. We will announce pricing and availability on this page when it is ready to purchase.",
+  }),
+};
