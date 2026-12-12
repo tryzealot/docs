@@ -6,27 +6,41 @@ sidebar_label: "Permissions"
 
 ## When this applies
 
-Use this table to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and elevated by any [application collaborator](/docs/next/user-guide/collaborators) grant.
+Use this table to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and can be elevated on one app by an [application collaborator](/docs/next/user-guide/collaborators) grant.
 
 ## Roles
 
-| Effective role | Meaning |
+Community Edition has two assignable global roles:
+
+| Global role | Meaning |
 | --- | --- |
-| Guest | Signed out; read-only when guest mode is enabled |
-| `member` | View apps and builds, download and install |
-| `developer` | Create apps, schemes and channels; upload builds and debug files |
-| `admin` | Manage apps, collaborators, webhooks and in-organization settings |
-| `owner` | `Pro` organization owner, or the creator of an app |
-| System admin | Global administrator with every permission |
+| System Admin (`admin`) | Install-level administrator. Manages users, settings, backups and webhooks under `/admin`, can manage every app, and is protected by the last-admin rule. |
+| `member` | Normal account. Views and downloads the apps they collaborate on. Creates apps when **Members can create apps** is enabled, becoming that app's owner. |
+
+A stored legacy `developer` value is not assignable: it is shown and authorized as `member`.
+
+Application collaborators are the per-app write mechanism. A grant adds a role on one app:
+
+| App collaborator role | Meaning |
+| --- | --- |
+| `member` | View and download this app only. |
+| `developer` | Create and manage schemes and channels, upload builds and debug files, and manage this app's webhooks. |
+| `admin` | Manage this app's settings, collaborators, ownership and archive state. |
+| Owner flag | Set on the creator or a transferred owner; carries the same app management rights as `admin`. |
+
+Grants are additive: one person can hold different roles on different apps, and an app grant can raise a member on one app without changing the global role. Outside collaborators are supported.
+
+Pro organization roles (`member`, `developer`, `admin`, `owner`) are added on top of this model. They are Pro-only, and a Pro organization `member` remains read-only. Community Edition has no organization table and no organization role records.
 
 ## Actions
 
-| Action | Guest | `member` | `developer` | `admin` / `owner` | System admin |
+| Action | Guest | `member` (global) | App `developer` grant | App `admin` / owner grant | System Admin |
 | --- | --- | --- | --- | --- | --- |
 | View the dashboard | When enabled | ✓ | ✓ | ✓ | ✓ |
 | View apps and builds | When enabled | Own apps | ✓ | ✓ | ✓ |
 | Download and install | When enabled | Own apps | ✓ | ✓ | ✓ |
-| Create apps, schemes and channels | ✕ | ✕ | ✓ | ✓ | ✓ |
+| Create apps | ✕ | When **Members can create apps** is on | ✕ | When **Members can create apps** is on | ✓ |
+| Create schemes and channels | ✕ | ✕ | ✓ | ✓ | ✓ |
 | Upload builds and debug files | ✕ | ✕ | ✓ | ✓ | ✓ |
 | Archive and unarchive apps | ✕ | ✕ | ✕ | ✓ | ✓ |
 | Manage app collaborators | ✕ | ✕ | ✕ | ✓ | ✓ |
@@ -36,7 +50,7 @@ Use this table to check who can perform a specific action. The "effective role" 
 | Manage users, settings and backups | ✕ | ✕ | ✕ | ✕ | ✓ |
 | View system information and logs | ✕ | ✕ | ✕ | ✕ | ✓ |
 
-"Own apps" means the action is allowed only for an app you have been granted access to.
+"Own apps" means apps you collaborate on. A Pro organization `developer`, `admin` or `owner` can also create apps in that organization, independent of the member setting.
 
 ## Application collaborators
 

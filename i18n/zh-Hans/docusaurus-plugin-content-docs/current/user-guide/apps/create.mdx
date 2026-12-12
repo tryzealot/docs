@@ -6,7 +6,8 @@
 
 ## 前提
 
-- 你的有效角色至少是 `developer`；`guest` 只能读，系统管理员和 `admin`/`owner` 也可以创建。权限规则见[组织与角色](/docs/next/user-guide/organizations)和[权限矩阵](/docs/next/user-guide/administrator/permissions)。
+- 全局 `member` 在开启 **允许成员创建应用**（默认开启）时可以创建应用，并成为该应用的所有者/管理员协作者；关闭后成员不能创建应用。
+- 系统管理员，以及专业版组织里的 `developer`、`admin`、`owner`，不受这个开关限制。
 - 在 `Pro` 中先切到目标组织；社区版只有一个隐式的 `Default` 组织，不需要也不存在组织切换。
 
 ## 步骤
