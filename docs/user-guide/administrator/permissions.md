@@ -15,7 +15,7 @@ Community Edition has two assignable global roles:
 | Global role | Meaning |
 | --- | --- |
 | System Admin (`admin`) | Install-level administrator. Manages users, settings, backups and webhooks under `/admin`, can manage every app, and is protected by the last-admin rule. |
-| `member` | Normal account. Views and downloads the apps they collaborate on. Creates apps when **Members can create apps** is enabled, becoming that app's owner. |
+| `member` | Normal account. Can open any app in the default workspace read-only and download and install from it; the Apps list and dashboard are scoped to collaborator apps. Creates apps when **Members can create apps** is enabled, becoming that app's owner. |
 | Guest | Unauthenticated visitor when guest mode is enabled. Read-only, and only for the pages guest mode exposes. |
 
 A stored legacy `developer` value is not assignable: it is shown and authorized as `member`.
@@ -56,3 +56,7 @@ Pro organization roles (`member`, `developer`, `admin`, `owner`) are added on to
 | View system information and logs | ✕ | ✕ | ✕ | ✕ | ✓ |
 
 A signed-in member can open any app in the default workspace by direct link. The Apps list and dashboard are scoped to apps they collaborate on, and debug files remain collaboration-scoped. An app `developer` collaborator is a global member, so the **Members can create apps** setting applies to them too. A Pro organization `developer`, `admin` or `owner` can also create apps in that organization, independent of the member setting.
+
+:::note
+An archived app is read-only. Uploads and webhook changes are refused even when the role would otherwise allow them.
+:::
