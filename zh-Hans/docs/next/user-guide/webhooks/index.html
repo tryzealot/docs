@@ -6,8 +6,8 @@
 <title data-rh="true">网络钩子（WebHook） | Zealot</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://zealot.ews.im/zh-Hans/docs/next/user-guide/webhooks"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="网络钩子（WebHook） | Zealot"><meta data-rh="true" name="description" content="适用场景"><meta data-rh="true" property="og:description" content="适用场景"><link data-rh="true" rel="icon" href="/zh-Hans/img/zealot.png"><link data-rh="true" rel="canonical" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/webhooks"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/webhooks" hreflang="en"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/webhooks" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/webhooks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"网络钩子","item":"https://zealot.ews.im/zh-Hans/docs/next/user-guide/webhooks"}]}</script><link rel="preconnect" href="https://www.clarity.ms">
 <script>!function(e,t,n,c,r,a,i){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},(a=t.createElement(c)).async=1,a.src="https://www.clarity.ms/tag/mgce1iwvr4",(i=t.getElementsByTagName(c)[0]).parentNode.insertBefore(a,i)}(window,document,"clarity","script")</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer="defer"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.d93202da.css">
-<script src="/zh-Hans/assets/js/runtime~main.a196cb26.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.8bd12dbf.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.4ec4f4ed.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.e33a299b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -19,11 +19,11 @@
 <p>7.0 有三个网络钩子入口：</p>
 <table><thead><tr><th>入口</th><th>位置</th><th>能做什么</th></tr></thead><tbody><tr><td>渠道网络钩子卡片</td><td>渠道详情页的网络钩子卡片（网络钩子记录位于 <code>/channels/:id/web_hooks</code>），含「已启用」「共享」「新建」三个标签</td><td>新建；启用或停用共享网络钩子；测试；删除当前渠道拥有的网络钩子</td></tr><tr><td>应用网络钩子页面（7.0 新增）</td><td><code>/apps/:app_id/web_hooks</code>，应用上下文侧边栏</td><td>新建、编辑、删除、测试；渠道多选只限当前应用</td></tr><tr><td>全局管理页</td><td>系统管理 → 网络钩子（<code>/admin/web_hooks</code>），见<a class="" href="/zh-Hans/docs/next/user-guide/administrator/settings">管理设置</a></td><td>仅系统管理员可查看全部、编辑、删除；不能新建或测试</td></tr></tbody></table>
 <p>全局管理页为空时会提示从应用渠道里新建网络钩子。</p>
-<p>社区版里所有应用都属于隐式的 <code>Default</code> 组织。管理权限来自用户的全局角色或<a class="" href="/zh-Hans/docs/next/user-guide/collaborators">应用协作者</a>授权；多组织和组织角色属于 <code>Pro</code>，详见<a class="" href="/zh-Hans/docs/next/user-guide/organizations">组织与角色</a>。未登录且开启访客模式的用户按 <code>guest</code> 处理，只有只读权限；系统管理员拥有全部权限。完整规则见<a class="" href="/zh-Hans/docs/next/user-guide/administrator/permissions">权限矩阵</a>。</p>
+<p>社区版里所有应用都属于隐式的 <code>Default</code> 组织。管理权限来自<a class="" href="/zh-Hans/docs/next/user-guide/collaborators">应用协作者</a>授权、系统管理员，或在 <code>Pro</code> 中的组织角色；多组织和组织角色属于 <code>Pro</code>，详见<a class="" href="/zh-Hans/docs/next/user-guide/organizations">组织与角色</a>。未登录且开启访客模式的用户按 <code>guest</code> 处理，只有只读权限；系统管理员拥有全部权限。完整规则见<a class="" href="/zh-Hans/docs/next/user-guide/administrator/permissions">权限矩阵</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_vKqi" id="前提">前提<a href="#前提" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <ul>
 <li class="">目标应用已创建且未归档。归档应用是只读的，创建、更新、删除和测试网络钩子都会被拒绝；要继续修改请先<a class="" href="/zh-Hans/docs/next/user-guide/apps/archive">恢复归档</a>。</li>
-<li class="">你对目标应用具有有效的 <code>developer</code> 或更高权限，或者是系统管理员。</li>
+<li class="">你持有目标应用的 <code>developer</code> 或更高授权，或者是系统管理员（或拥有专业版组织角色）。</li>
 <li class="">接收端有可访问的 URL，并能处理 <code>Content-Type: application/json</code> 的 POST 请求。</li>
 <li class="">全局管理页只对系统管理员开放，而且只能编辑或删除已有网络钩子；新建要从应用或渠道里进行。</li>
 </ul>

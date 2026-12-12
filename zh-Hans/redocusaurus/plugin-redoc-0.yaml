@@ -1983,7 +1983,6 @@ components:
           type: string
           enum:
             - member
-            - developer
             - admin
           example: member
     Version:
@@ -2383,10 +2382,9 @@ definitions:
         description: Time zone
       role:
         type: string
-        default: user
+        default: member
         enum:
           - member
-          - developer
           - admin
         description: User role
   DebugFileOptions:

@@ -6,8 +6,8 @@
 <title data-rh="true">上传调试文件 | Zealot</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://zealot.ews.im/zh-Hans/docs/next/user-guide/debug-files/upload"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="上传调试文件 | Zealot"><meta data-rh="true" name="description" content="适用场景"><meta data-rh="true" property="og:description" content="适用场景"><link data-rh="true" rel="icon" href="/zh-Hans/img/zealot.png"><link data-rh="true" rel="canonical" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/debug-files/upload"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/debug-files/upload" hreflang="en"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/debug-files/upload" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/debug-files/upload" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"调试文件","item":"https://zealot.ews.im/zh-Hans/docs/next/category/debug-files"},{"@type":"ListItem","position":2,"name":"上传调试文件","item":"https://zealot.ews.im/zh-Hans/docs/next/user-guide/debug-files/upload"}]}</script><link rel="preconnect" href="https://www.clarity.ms">
 <script>!function(e,t,n,c,r,a,i){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},(a=t.createElement(c)).async=1,a.src="https://www.clarity.ms/tag/mgce1iwvr4",(i=t.getElementsByTagName(c)[0]).parentNode.insertBefore(a,i)}(window,document,"clarity","script")</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer="defer"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.d93202da.css">
-<script src="/zh-Hans/assets/js/runtime~main.a196cb26.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.8bd12dbf.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.4ec4f4ed.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.e33a299b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -18,7 +18,7 @@
 <p>要让 iOS 崩溃日志符号化，需要上传 dSYM 压缩包；要让 Android 混淆堆栈还原，需要上传 ProGuard 映射文件压缩包。调试文件归属于应用，上传前先确定目标应用。</p>
 <h2 class="anchor anchorTargetStickyNavbar_vKqi" id="前提">前提<a href="#前提" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <ul>
-<li class="">你是登录用户，并且对该应用有管理权限。权限来源可以是组织角色或应用协作者，见<a class="" href="/zh-Hans/docs/next/user-guide/organizations">组织与角色</a>和<a class="" href="/zh-Hans/docs/next/user-guide/administrator/permissions">权限说明</a>。</li>
+<li class="">你是登录用户，并且对该应用有管理权限。权限可以来自应用 <code>developer</code>/<code>admin</code> 授权、系统管理员，或专业版组织角色；见<a class="" href="/zh-Hans/docs/next/user-guide/organizations">组织与角色</a>和<a class="" href="/zh-Hans/docs/next/user-guide/administrator/permissions">权限说明</a>。</li>
 <li class="">待上传文件是 <code>.zip</code>。dSYM 需要先在 Xcode 里打包成 zip，Android 的 ProGuard 映射文件同样要压缩后上传。</li>
 <li class="">归档后的应用是只读的，不能继续上传。</li>
 </ul>
