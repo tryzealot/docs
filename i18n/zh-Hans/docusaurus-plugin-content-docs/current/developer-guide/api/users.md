@@ -4,6 +4,10 @@ sidebar_label: "用户"
 
 # 用户接口
 
+:::note
+全局角色只有 `member` 和 `admin`。`developer` 是遗留值：接口在写入时会拒绝，在读取时会归一化为 `member`。按应用授予的 `developer` 权限请通过[应用协作者](/docs/next/user-guide/collaborators)管理。
+:::
+
 ## 用户列表
 
 获取用户列表。
@@ -31,7 +35,7 @@ GET /api/users
     "locale": "en",
     "appearance": "dark",
     "timezone": "Etc/UTC",
-    "role": "user"
+    "role": "member"
   },
   {
     "id": 7,
@@ -40,7 +44,7 @@ GET /api/users
     "locale": "zh-CN",
     "appearance": "auto",
     "timezone": "Asia/Shanghai",
-    "role": "developer"
+    "role": "admin"
   }
 ]
 ```
@@ -63,7 +67,7 @@ GET /api/users/me
   "locale": "en",
   "appearance": "dark",
   "timezone": "Etc/UTC",
-  "role": "user"
+  "role": "member"
 }
 ```
 
@@ -98,7 +102,7 @@ GET /api/users/search
     "locale": "en",
     "appearance": "dark",
     "timezone": "Etc/UTC",
-    "role": "user"
+    "role": "member"
   },
   {
     "id": 7,
@@ -107,7 +111,7 @@ GET /api/users/search
     "locale": "zh-CN",
     "appearance": "auto",
     "timezone": "Asia/Shanghai",
-    "role": "developer"
+    "role": "admin"
   }
 ]
 ```
@@ -131,7 +135,7 @@ GET /api/users/search
 | local | `String` | false | 用户语言，默认使用全局设置，可选值为 en/zh-CN |
 | appearance | `String`| false | 用户外观，默认使用全局设置，可选值为 light/dark/auto |
 | timezone | `String`| false | 用户时区，默认使用全局设置，可用值请参考 [链接](https://api.rubyonrails.org/v7.1.3/classes/ActiveSupport/TimeZone.html#MAPPING) 中 MAPPING 常量 |
-| role | `String` | false | 用户角色，默认值为 "user"，可选值为 user/developer/admin |
+| role | `String` | false | 用户角色，默认值为 "member"，可选值为 member/admin |
 
 ### 返回样例
 
@@ -174,7 +178,7 @@ PUT /api/users/:id
 | local | `String` | false | 用户语言，默认使用全局设置，可选值为 en/zh-CN |
 | appearance | `String`| false | 用户外观，默认使用全局设置，可选值为 light/dark/auto |
 | timezone | `String`| false | 用户时区，默认使用全局设置，可用值请参考 [链接](https://api.rubyonrails.org/v7.1.3/classes/ActiveSupport/TimeZone.html#MAPPING) 中 MAPPING 常量 |
-| role | `String` | false | 用户角色，默认值为 "user"，可选值为 user/developer/admin |
+| role | `String` | false | 用户角色，默认值为 "member"，可选值为 member/admin |
 
 ### 返回样例
 
@@ -186,7 +190,7 @@ PUT /api/users/:id
   "locale": "en",
   "appearance": "light",
   "timezone": "America/Los_Angeles",
-  "role": "user"
+  "role": "member"
 }
 ```
 

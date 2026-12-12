@@ -4,6 +4,10 @@ sidebar_label: "Users"
 
 # User API
 
+:::note
+Global roles are `member` and `admin`. `developer` is a legacy value: the API rejects it on write and normalizes it to `member` on read. Per-app `developer` grants are managed through [application collaborators](/docs/next/user-guide/collaborators).
+:::
+
 ## User List
 
 Retrieve the list of users.
@@ -31,7 +35,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
     "locale": "en",
     "appearance": "dark",
     "timezone": "Etc/UTC",
-    "role": "user"
+    "role": "member"
   },
   {
     "id": 7,
@@ -40,7 +44,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
     "locale": "zh-CN",
     "appearance": "auto",
     "timezone": "Asia/Shanghai",
-    "role": "developer"
+    "role": "admin"
   }
 ]
 ```
@@ -63,7 +67,7 @@ GET /api/users/me
   "locale": "en",
   "appearance": "dark",
   "timezone": "Etc/UTC",
-  "role": "user"
+  "role": "member"
 }
 ```
 
@@ -98,7 +102,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
     "locale": "en",
     "appearance": "dark",
     "timezone": "Etc/UTC",
-    "role": "user"
+    "role": "member"
   },
   {
     "id": 7,
@@ -107,7 +111,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
     "locale": "zh-CN",
     "appearance": "auto",
     "timezone": "Asia/Shanghai",
-    "role": "developer"
+    "role": "admin"
   }
 ]
 ```
@@ -131,7 +135,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
 | local | `String` | false | set user's language, defaults use global setting, options are en/zh-CN |
 | appearance | `String` | false | set user's appearance, defaults use global setting, options are light/dark/auto |
 | timezone | `String` | false | set user's timezone, defaults use global setting, avaiable value in the values of [reference](https://api.rubyonrails.org/v7.1.3/classes/ActiveSupport/TimeZone.html#MAPPING) MAPPING constant. |
-| role | `String` | false | User role, defaults to "user", options are user/developer/admin |
+| role | `String` | false | User role, defaults to "member", options are member/admin |
 
 ### Return body
 
@@ -174,7 +178,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
 | local | `String` | false | set user's language, defaults use global setting, options are en/zh-CN |
 | appearance | `String` | false | set user's appearance, defaults use global setting, options are light/dark/auto |
 | timezone | `String` | false | set user's timezone, defaults use global setting, avaiable value in the values of [reference](https://api.rubyonrails.org/v7.1.3/classes/ActiveSupport/TimeZone.html#MAPPING) MAPPING constant. |
-| role | `String` | false | User role, defaults to "user", options are user/developer/admin |
+| role | `String` | false | User role, defaults to "member", options are member/admin |
 
 ### Return body
 
@@ -186,7 +190,7 @@ Authentication [required](/docs/developer-guide/api#authentication) and the user
   "locale": "en",
   "appearance": "light",
   "timezone": "America/Los_Angeles",
-  "role": "user"
+  "role": "member"
 }
 ```
 

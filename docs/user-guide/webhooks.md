@@ -10,24 +10,24 @@ Configure a webhook when an upload, download or changelog update needs to reach 
 | --- | --- | --- |
 | Channel Webhooks card | Webhooks card on the channel overview (records live under `/channels/:id/web_hooks`), with `Enabled`, `Shared` and `New` tabs | Create; enable or disable shared hooks; test; delete hooks owned by the current channel |
 | App Webhooks page (new in 7.0) | `/apps/:app_id/web_hooks`, in the app-context sidebar | Create, edit, delete and test; multi-select channels, limited to this app |
-| Global admin page | Admin → Webhooks (`/admin/web_hooks`), see [Administration](/docs/next/user-guide/administrator/settings) | System admin only: list, edit and delete; no create or test |
+| Global admin page | Admin → Webhooks (`/admin/web_hooks`), see [Administration](/docs/next/user-guide/administrator/settings) | System Admin only: list, edit and delete; no create or test |
 
 When the global admin page is empty, it tells you to create a webhook from inside an app channel.
 
-Community Edition puts every app in one implicit `Default` organization. Management permission comes from an [application collaborator](/docs/next/user-guide/collaborators) grant, a System Admin, or — in `Pro` — an organization role. Multiple organizations and organization roles are `Pro`; see [Organizations and roles](/docs/next/user-guide/organizations). A signed-out visitor with guest mode enabled is treated as `guest` and is read-only. A system admin has full access. The complete rules are in the [permission matrix](/docs/next/user-guide/administrator/permissions).
+Community Edition puts every app in one implicit `Default` organization. Management permission comes from an [application collaborator](/docs/next/user-guide/collaborators) grant, a System Admin, or — in `Pro` — an organization role. Multiple organizations and organization roles are `Pro`; see [Organizations and roles](/docs/next/user-guide/organizations). A signed-out visitor with guest mode enabled is treated as `guest` and is read-only. A System Admin has full access. The complete rules are in the [permission matrix](/docs/next/user-guide/administrator/permissions).
 
 ## Prerequisites
 
 - The app exists and is not archived. Archived apps are read-only: create, update, delete and test are all refused. [Unarchive it](/docs/next/user-guide/apps/archive) before making changes.
-- You have an effective `developer` role or higher on the app, or you are a system admin.
+- You hold an app `developer` grant or higher on the app, or you are a System Admin (or hold a Pro organization role).
 - The receiving URL is reachable and accepts a POST with `Content-Type: application/json`.
-- The global admin page is available only to system admins and can only edit or delete existing hooks. Create hooks from an app or channel.
+- The global admin page is available only to System Admins and can only edit or delete existing hooks. Create hooks from an app or channel.
 
 ## Steps
 
 1. Open the app from the sidebar and select the target channel in the [scheme and channel tree](/docs/next/user-guide/apps/schemes-channels). The Webhooks card on the channel overview has `Enabled`, `Shared` and `New` tabs; you can also open `Webhooks` in the app sidebar to reach `/apps/:app_id/web_hooks`. Create and edit actions open modal forms over the current page, and saving updates the list automatically.
 2. Fill in the fields in `New` or `New Webhook` (see below). The channel form fixes the current channel; the app form lets you select several channels, with at least one required.
-3. After saving, `Enabled` on the channel card lists hooks for the current channel and `Shared` lists hooks shared from other channels. The app page lists every hook in the app. A system admin can review and edit all hooks on the global admin page.
+3. After saving, `Enabled` on the channel card lists hooks for the current channel and `Shared` lists hooks shared from other channels. The app page lists every hook in the app. A System Admin can review and edit all hooks on the global admin page.
 4. To verify a hook, choose one of the three event names from the inline test dropdown. The test is enqueued immediately and uses the channel's latest real release; when the channel has no release, it uses an example release named `Example App`, version `1.0.0`, build `5`. The test does not require the matching event flag to be enabled. An app test uses the hook's first attached channel; a channel test uses the current channel.
 5. To stop notifications, edit or delete the hook on the app page. On the channel card you can delete a hook owned by the current channel, or disable and re-enable a shared hook. None of these write actions are allowed on an archived app.
 
@@ -130,4 +130,4 @@ event username email title name app_name device_type release_version build_versi
 
 ## Expected result
 
-The target service receives a JSON notification for the event, the channel card's `Enabled` and `Shared` tabs reflect the current channel's state, and a system admin can see every hook on the global admin page.
+The target service receives a JSON notification for the event, the channel card's `Enabled` and `Shared` tabs reflect the current channel's state, and a System Admin can see every hook on the global admin page.

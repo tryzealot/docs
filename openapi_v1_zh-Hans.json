@@ -2864,7 +2864,6 @@
             "type": "string",
             "enum": [
               "member",
-              "developer",
               "admin"
             ],
             "example": "member"
@@ -3358,10 +3357,9 @@
         },
         "role": {
           "type": "string",
-          "default": "user",
+          "default": "member",
           "enum": [
             "member",
-            "developer",
             "admin"
           ],
           "description": "用户权限"

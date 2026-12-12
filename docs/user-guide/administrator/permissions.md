@@ -6,7 +6,7 @@ sidebar_label: "Permissions"
 
 ## When this applies
 
-Use this table to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and can be elevated on one app by an [application collaborator](/docs/next/user-guide/collaborators) grant.
+Use the tables below to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and can be elevated on one app by an [application collaborator](/docs/next/user-guide/collaborators) grant.
 
 ## Roles
 
@@ -16,8 +16,13 @@ Community Edition has two assignable global roles:
 | --- | --- |
 | System Admin (`admin`) | Install-level administrator. Manages users, settings, backups and webhooks under `/admin`, can manage every app, and is protected by the last-admin rule. |
 | `member` | Normal account. Views and downloads the apps they collaborate on. Creates apps when **Members can create apps** is enabled, becoming that app's owner. |
+| Guest | Unauthenticated visitor when guest mode is enabled. Read-only, and only for the pages guest mode exposes. |
 
 A stored legacy `developer` value is not assignable: it is shown and authorized as `member`.
+
+:::note
+Upgrading from a release where `developer` was a global role? Run `zealot:permissions:backfill_global_developer_grants` to turn those accounts into app grants, previewing with `DRY_RUN=1` first. Then run `zealot:permissions:check_global_developer_grants`. Without the backfill those accounts stay read-only as members.
+:::
 
 Application collaborators are the per-app write mechanism. A grant adds a role on one app:
 
@@ -37,9 +42,9 @@ Pro organization roles (`member`, `developer`, `admin`, `owner`) are added on to
 | Action | Guest | `member` (global) | App `developer` grant | App `admin` / owner grant | System Admin |
 | --- | --- | --- | --- | --- | --- |
 | View the dashboard | When enabled | ✓ | ✓ | ✓ | ✓ |
-| View apps and builds | When enabled | Own apps | ✓ | ✓ | ✓ |
-| Download and install | When enabled | Own apps | ✓ | ✓ | ✓ |
-| Create apps | ✕ | When **Members can create apps** is on | ✕ | When **Members can create apps** is on | ✓ |
+| View apps and builds | When enabled | ✓ | ✓ | ✓ | ✓ |
+| Download and install | When enabled | ✓ | ✓ | ✓ | ✓ |
+| Create apps | ✕ | When **Members can create apps** is on | When **Members can create apps** is on | When **Members can create apps** is on | ✓ |
 | Create schemes and channels | ✕ | ✕ | ✓ | ✓ | ✓ |
 | Upload builds and debug files | ✕ | ✕ | ✓ | ✓ | ✓ |
 | Archive and unarchive apps | ✕ | ✕ | ✕ | ✓ | ✓ |
@@ -50,12 +55,4 @@ Pro organization roles (`member`, `developer`, `admin`, `owner`) are added on to
 | Manage users, settings and backups | ✕ | ✕ | ✕ | ✕ | ✓ |
 | View system information and logs | ✕ | ✕ | ✕ | ✕ | ✓ |
 
-"Own apps" means apps you collaborate on. A Pro organization `developer`, `admin` or `owner` can also create apps in that organization, independent of the member setting.
-
-## Application collaborators
-
-A collaborator grant elevates one app only: a `member` can become a `developer` or `admin` on that app without gaining access to any other. See [Application collaborators](/docs/next/user-guide/collaborators).
-
-:::note
-An archived app is read-only. Uploads and webhook changes are refused even when the role would otherwise allow them.
-:::
+A signed-in member can open any app in the default workspace by direct link. The Apps list and dashboard are scoped to apps they collaborate on, and debug files remain collaboration-scoped. An app `developer` collaborator is a global member, so the **Members can create apps** setting applies to them too. A Pro organization `developer`, `admin` or `owner` can also create apps in that organization, independent of the member setting.
