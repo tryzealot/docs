@@ -34,6 +34,18 @@ ZEALOT_CERT_KEY=zealot.example.com-key.pem
 ZEALOT_DOMAIN=zealot.example.com
 ```
 
+### 子域名路由（Pro）
+
+`ZEALOT_DOMAIN` 是规范的主站域名，例如 `zealot.example.com`，而不是通配根域 `example.com`。Pro 按 `<slug>.<主站域名>` 路由组织（slug 为 `acme` 时访问 `acme.zealot.example.com`）。主站域名解析默认组织，除非显式路径 slug 指定了其他组织。
+
+启用组织子域名需要配置：
+
+- 通配 DNS：`*.<主站域名>`（例如 `*.zealot.example.com`）指向同一部署；
+- 通配 TLS 证书：同时覆盖 `<主站域名>` 与 `*.<主站域名>`（或包含等价 SAN 的证书）；
+- 反向代理保留原始 `Host` 头，不要把 `acme.zealot.example.com` 改写成主站域名。
+
+`www.<主站域名>` 会被忽略，不作为租户标签。Pro 降级后，既有非默认组织子域名返回 404；数据会保留，重新激活后恢复访问。
+
 ## 数据库和缓存
 
 假如你有可以复用的 postgres 服务也可以自定义配置使用，而无需使用 docker-compose 默认配置的服务。

@@ -20,6 +20,17 @@ The organization entry at the top of the sidebar always shows the default organi
 After switching organizations, the app list, debug files and dashboard statistics only show content from the current organization.
 :::
 
+### Subdomain routing
+
+Each organization's subdomain is derived automatically from its slug as `<slug>.<deployment-domain>`. Slug and subdomain are immutable after creation, and there is no custom subdomain input in this release — choose the slug you want to use as the host label when creating the organization.
+
+- The base host (`ZEALOT_DOMAIN`) resolves the default organization unless a path slug explicitly names another organization.
+- `<slug>.<base-host>` resolves that organization; `www` is ignored as a tenant label; an unknown host label falls back to the default organization.
+- Host routing takes precedence over a path slug when both name organizations; path routing (`/<slug>/...`) on the base host continues to work.
+- After Pro downgrade, an existing non-default subdomain returns 404 while data is retained; System Admin keeps cross-organization access and reactivation restores the subdomain.
+
+See [Environment Variables](/docs/next/self-hosted/configuration/environment-variables) for the `ZEALOT_DOMAIN` base host, wildcard DNS, wildcard TLS and reverse-proxy `Host` prerequisites.
+
 ## Organization roles
 
 Organization roles are `Pro`-only. Pro stores them as membership records; Community Edition has no organization table, no organization membership records and no organization role writes.
