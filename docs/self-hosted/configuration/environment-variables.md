@@ -34,9 +34,9 @@ Must be configured otherwise downloaded applications and some static resources w
 ZEALOT_DOMAIN=zealot.example.com
 ```
 
-### Subdomain routing (Pro)
+### Subdomain Routing (Pro)
 
-`ZEALOT_DOMAIN` is the canonical base host, for example `zealot.example.com` — not the wildcard root `example.com`. Pro routes organizations as `<slug>.<base-host>` (slug `acme` resolves at `acme.zealot.example.com`). The base host resolves the default organization unless a path slug explicitly names another organization.
+`ZEALOT_DOMAIN` is the canonical base host, for example `zealot.example.com` — not the wildcard root `example.com`. `Pro` routes organizations as `<slug>.<base-host>` (slug `acme` resolves at `acme.zealot.example.com`). The base host resolves the default organization unless a path slug explicitly names another organization.
 
 To use organization subdomains, configure:
 
@@ -44,7 +44,7 @@ To use organization subdomains, configure:
 - a wildcard TLS certificate covering both `<base-host>` and `*.<base-host>` (or a certificate with equivalent SANs);
 - a reverse proxy that forwards the original `Host` header unchanged — do not rewrite `acme.zealot.example.com` to the base host.
 
-`www.<base-host>` is ignored as a tenant label. After a Pro downgrade, an existing non-default organization host returns 404; its data is retained and becomes reachable again after reactivation.
+For `www` handling, host/path fallback and post-downgrade 404 behavior, see [Organizations and roles](/docs/next/user-guide/organizations).
 
 ## Database configuration
 
