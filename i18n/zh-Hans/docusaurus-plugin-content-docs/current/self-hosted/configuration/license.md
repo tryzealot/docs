@@ -48,9 +48,7 @@ docker compose up -d
 
 手工源码安装仅为尽力而为，不属于商用支持承诺。
 
-### 组织子域名
-
-如果在 `Pro` 中使用组织子域名，请配置规范的 `ZEALOT_DOMAIN` 主站域名、真实通配 DNS（`*.<主站域名>`）、同时覆盖主站与通配子域的 TLS 证书，以及保留 `Host` 头的反向代理。路由行为和前提见[环境变量](/docs/next/self-hosted/configuration/environment-variables)与[组织与角色](/docs/next/user-guide/organizations)。
+如果在 Pro 中使用组织子域名，规范的 `ZEALOT_DOMAIN` 主站域名、真实通配 DNS/TLS 与保留 `Host` 头的反向代理是必要前提；见[环境变量](/docs/next/self-hosted/configuration/environment-variables)与[组织与角色](/docs/next/user-guide/organizations)。
 
 ## 3. 激活与自动续订
 
@@ -71,9 +69,9 @@ docker compose up -d
 
 ### 主动停用 Pro
 
-如需主动停用 `Pro`，移除 `ZEALOT_PRO_LICENSE` 并重启 Zealot 即可。环境变量是权威开关：即使磁盘上存在缓存租约，Pro 也会被停用，所有已有数据都会保留。重新添加有效 License Token 并重启即可恢复 `Pro`（缓存租约仍有效时恢复同一绑定租约）。
+如需主动停用 Pro，移除 `ZEALOT_PRO_LICENSE` 并重启 Zealot 即可。环境变量是权威开关：即使磁盘上存在缓存租约，Pro 也会被停用，所有已有数据都会保留。重新添加有效 License Token 并重启即可恢复 Pro（缓存租约仍有效时恢复同一绑定租约）。
 
-安装期 `Pro` 组件（例如原生安装包解析器）会保持加载，直到容器被重建或在没有有效许可证的情况下重新安装。
+安装期 Pro 组件（例如原生安装包解析器）会保持加载，直到容器被重建或在没有有效许可证的情况下重新安装。
 
 ## 5. 续费
 

@@ -48,9 +48,7 @@ The supported commercial path is the official Docker image.
 
 Manual source installs are best-effort only and are not part of the commercial support promise.
 
-### Organization subdomains
-
-If you use organization subdomains in `Pro`, configure the canonical `ZEALOT_DOMAIN` base host plus real wildcard DNS (`*.<base-host>`), a wildcard TLS certificate covering the base host and wildcard, and a reverse proxy that preserves the `Host` header. See [Environment Variables](/docs/next/self-hosted/configuration/environment-variables) and [Organizations and roles](/docs/next/user-guide/organizations) for the routing behavior and prerequisites.
+If you use organization subdomains in Pro, the canonical `ZEALOT_DOMAIN` base host, real wildcard DNS/TLS, and a `Host`-preserving reverse proxy are prerequisites; see [Environment Variables](/docs/next/self-hosted/configuration/environment-variables) and [Organizations and roles](/docs/next/user-guide/organizations).
 
 ## 3. Activation and Automatic Renewal
 
@@ -62,7 +60,7 @@ You do not need to configure anything else for normal use.
 
 ## 4. Subscription Expiry and Downgrade
 
-If the subscription expires, Pro features keep working for a 14-day grace period. After the grace period ends, Zealot enters the downgraded Community behavior:
+If the subscription expires, Pro features keep working for a 14-day grace period. After the grace period ends, Zealot falls back to downgraded Community behavior:
 
 - Only the default organization is shown. Other organizations are hidden, not deleted; an existing non-default slug or subdomain returns 404 (System Admin keeps cross-organization access).
 - Pro-only actions, such as creating an organization, are unavailable. Organization memberships and roles are ignored and authorization falls back to the normalized global role.
@@ -71,9 +69,9 @@ If the subscription expires, Pro features keep working for a 14-day grace period
 
 ### Operator opt-out
 
-To disable `Pro` deliberately, remove `ZEALOT_PRO_LICENSE` and restart Zealot. The environment variable is authoritative: Pro is disabled even if a cached lease remains on disk, and all existing data is retained. Re-adding a valid License Token and restarting restores `Pro` (and the same bound lease when it is still valid).
+To disable Pro deliberately, remove `ZEALOT_PRO_LICENSE` and restart Zealot. The environment variable is authoritative: Pro is disabled even if a cached lease remains on disk, and all existing data is retained. Re-adding a valid License Token and restarting restores Pro (and the same bound lease when it is still valid).
 
-Install-time `Pro` components such as the native package parser remain active until the container is recreated or reinstalled without a valid license.
+Install-time Pro components such as the native package parser remain active until the container is recreated or reinstalled without a valid license.
 
 ## 5. Renewal
 
