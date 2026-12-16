@@ -48,7 +48,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/eslint-plugin-query": "^5.108.7",
     "postcss": "^8.5.35",
-    "prettier-plugin-tailwindcss": "^0.7.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7"
