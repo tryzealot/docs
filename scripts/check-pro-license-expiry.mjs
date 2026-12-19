@@ -33,8 +33,6 @@ const pages = {
       "current 14-day Lease snapshot expires",
       "past_due",
       "billing period end plus 14 days",
-      "data remain intact",
-      "without a migration",
     ],
   },
   zh: {
@@ -63,8 +61,6 @@ const pages = {
       "当前 14 天租约快照到期",
       "past_due",
       "计费周期结束后再加 14 天",
-      "数据都会保留",
-      "无需迁移",
     ],
   },
 };
