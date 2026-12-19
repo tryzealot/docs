@@ -66,7 +66,13 @@ You do not need to configure anything else for normal use.
 
 ## 4. Subscription Expiry and Downgrade
 
-If the subscription expires, Pro features keep working for a 14-day grace period. After the grace period ends, Zealot falls back to downgraded Community behavior:
+Entitlement follows the Paddle Subscription status of your License Token:
+
+- **`trialing` or `active`**: Pro is entitled and all Pro features remain available.
+- **`canceled` or `paused`**: Entitlement is lost. The deployment downgrades to Community behavior on the next successful daily license refresh, which takes up to 24 hours while the server is online. If the server stays offline, Pro features remain available at most until the current 14-day Lease snapshot expires; the deployment downgrades when that snapshot expires.
+- **`past_due`**: Entitlement is kept until the billing period end plus 14 days, leaving time to fix the failed payment.
+
+After a downgrade, Zealot falls back to Community behavior:
 
 - Only the default organization is shown. Other organizations are hidden, not deleted; an existing non-default slug or subdomain returns 404 (System Admin keeps cross-organization access).
 - Pro-only actions, such as creating an organization, are unavailable. Organization memberships and roles are ignored and authorization falls back to the normalized global role.
