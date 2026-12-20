@@ -19,6 +19,28 @@ export function readMain(html) {
   );
 }
 
+/**
+ * The hosted demo FAQ must state both facts: the demo runs Pro, and its data
+ * is reset daily. Kept as one rule so the two locales cannot drift apart.
+ */
+export const DEMO_FAQ_FACTS = {
+  en: [
+    { pattern: /\bruns?\s+Pro\b|\brunning\s+Pro\b|\bPro features\b/i, message: "must say the demo runs Pro" },
+    { pattern: /\breset\s+(?:every\s+day|daily)\b|\bdata is reset\b/i, message: "must say demo data is reset daily" },
+  ],
+  zh: [
+    { pattern: /运行的就是|运行\s*Pro|Pro\s*功能|专业版功能/, message: "必须说明演示站运行专业版" },
+    { pattern: /数据每天清零|每天清零|每日重置/, message: "必须说明演示数据每天清零" },
+  ],
+};
+
+/** Demo FAQ facts missing from a locale's answer. */
+export function missingDemoFaqFacts(answer, locale) {
+  return (DEMO_FAQ_FACTS[locale] ?? []).filter(
+    ({ pattern }) => !pattern.test(answer),
+  );
+}
+
 export const REVOKED_TRIAL_COPY = [
   {
     pattern: /\btrials?\b/i,

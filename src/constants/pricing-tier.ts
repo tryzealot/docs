@@ -184,7 +184,7 @@ export const PricingFaqs: PricingFaqItem[] = [
     answer: translate({
       id: "pricing.faq.try.a",
       message:
-        "Evaluate Zealot Pro on the hosted Pro demo at https://tryzealot.ews.im. If you prefer to self-host, start with the free self-hosted Community Edition.",
+        "Try Zealot Pro on the hosted demo at https://tryzealot.ews.im—it runs Pro, so you can use Pro features freely. The demo is for evaluation only and its data is reset every day; do not store real data there. If you prefer to self-host, start with the free self-hosted Community Edition.",
     }),
   },
   {
