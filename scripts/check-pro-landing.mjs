@@ -351,6 +351,32 @@ for (const [locale, config] of Object.entries(licenseGuides)) {
   }
 }
 
+const eulaPages = {
+  en: {
+    path: join(process.cwd(), "build", "eula", "index.html"),
+    forbidden: ["Trial Version"],
+  },
+  zh: {
+    path: join(process.cwd(), "build", "zh-Hans", "eula", "index.html"),
+    forbidden: ["试用版"],
+  },
+};
+
+for (const [locale, config] of Object.entries(eulaPages)) {
+  if (!existsSync(config.path)) {
+    problems.push(`${locale}: missing built /eula page.`);
+    continue;
+  }
+  const html = readFileSync(config.path, "utf8");
+  for (const marker of config.forbidden) {
+    if (html.includes(marker)) {
+      problems.push(
+        `${locale}: /eula still contains the retired trial section ("${marker}").`,
+      );
+    }
+  }
+}
+
 if (problems.length) {
   console.error("FAIL:");
   for (const problem of problems) console.error(`  - ${problem}`);

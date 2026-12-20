@@ -37,14 +37,6 @@ Zealot is a self-hosted application developed and licensed by the EWS team, desi
 - You agree that the licensor may access and adjust your downloaded Zealot content and personal information, subject to the privacy policy.
 - The licensor may periodically collect technical data about your device, system, application software, and peripherals for product support, updates, and service improvement, but not in a personally identifiable manner.
 
-## Trial Version
-
-- Zealot offers a 14-day trial version for evaluation only, not for commercial use. Purchase is required after the trial period.
-- Trial features may be limited and are subject to actual conditions.
-- After the trial period, the trial version may automatically deactivate and data may not be recoverable.
-- The trial version is provided "as is" without any express or implied warranty; use at your own risk.
-- To convert to the full version, purchase a license key or download the official version.
-
 ## Limitation of Liability
 
 - The licensor is only liable for intentional or gross negligence. For slight negligence, liability is limited to breaches of essential contractual obligations and to foreseeable, typical damages.
