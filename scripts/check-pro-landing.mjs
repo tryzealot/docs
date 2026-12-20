@@ -1,10 +1,17 @@
 // Guard for the localized upgrade landing page. Run after `pnpm build`.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  builtPage,
+  findRevokedTrialCopy,
+  HOSTED_PRO_DEMO,
+  HOSTED_PRO_DEMO_HREF,
+  readMain,
+} from "./pricing-guards.mjs";
 
 const pages = {
   en: {
-    path: join(process.cwd(), "build", "pro", "index.html"),
+    path: builtPage("en", ["pro"]),
     pricing: "/pricing",
     cta: "See pricing",
     headline: "Every team gets its own workspace.",
@@ -28,7 +35,7 @@ const pages = {
     compare: "Compare Plans",
   },
   zh: {
-    path: join(process.cwd(), "build", "zh-Hans", "pro", "index.html"),
+    path: builtPage("zh", ["pro"]),
     pricing: "/zh-Hans/pricing",
     cta: "查看价格",
     headline: "每个团队都有自己的空间",
@@ -64,13 +71,7 @@ const testedAt = `${benchmarkData.generatedAt.slice(0, 16).replace("T", " ")} UT
 
 const benchmarks = {
   en: {
-    path: join(
-      process.cwd(),
-      "build",
-      "pro",
-      "appinfo-benchmark",
-      "index.html",
-    ),
+    path: builtPage("en", ["pro", "appinfo-benchmark"]),
     markers: [
       "Package parsing benchmark",
       "Pure Ruby vs Ruby Native Extension",
@@ -84,14 +85,7 @@ const benchmarks = {
     ],
   },
   zh: {
-    path: join(
-      process.cwd(),
-      "build",
-      "zh-Hans",
-      "pro",
-      "appinfo-benchmark",
-      "index.html",
-    ),
+    path: builtPage("zh", ["pro", "appinfo-benchmark"]),
     markers: [
       "安装包解析基准",
       "纯 Ruby 与 Ruby 原生扩展",
@@ -108,7 +102,7 @@ const benchmarks = {
 
 const pricingPages = {
   en: {
-    path: join(process.cwd(), "build", "pricing", "index.html"),
+    path: builtPage("en", ["pricing"]),
     href: 'href="/pro"',
     entry: "More Pro features in active development",
     engine: "with the AppInfo engine",
@@ -119,11 +113,11 @@ const pricingPages = {
       "Available at launch",
       "Zealot Pro is coming soon",
     ],
-    demo: "https://tryzealot.ews.im",
+    demo: HOSTED_PRO_DEMO,
     purchaseButton: 'id="paddle-buy-btn"',
   },
   zh: {
-    path: join(process.cwd(), "build", "zh-Hans", "pricing", "index.html"),
+    path: builtPage("zh", ["pricing"]),
     href: 'href="/zh-Hans/pro"',
     entry: "更多专业版功能正在开发中",
     engine: "AppInfo 引擎让安装包解析",
@@ -134,19 +128,10 @@ const pricingPages = {
       "开售后可购买",
       "Zealot 专业版即将上线",
     ],
-    demo: "https://tryzealot.ews.im",
+    demo: HOSTED_PRO_DEMO,
     purchaseButton: 'id="paddle-buy-btn"',
   },
 };
-
-const revokedTrialCopy = [
-  { pattern: /\btrial\b/i, label: "trial wording" },
-  { pattern: /\bfree\s+for\s+14\s+days?\b/i, label: "14-day free offer" },
-  {
-    pattern: /免费试用|开放试用|14\s*天[^<。]{0,12}试用/,
-    label: "revoked trial wording",
-  },
-];
 
 const campaign = [
   "utm_source=zealot-ce",
@@ -162,8 +147,7 @@ for (const [locale, config] of Object.entries(pages)) {
   }
 
   const html = readFileSync(config.path, "utf8");
-  const decoded = html.replaceAll("&amp;", "&");
-  const main = decoded.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  const main = readMain(html);
   const pricingHrefs = main.match(/href="[^"]*pricing(?:\?[^"]*)?"/g) ?? [];
   if (pricingHrefs.length < 2) {
     problems.push(
@@ -221,6 +205,9 @@ for (const [locale, config] of Object.entries(pages)) {
   if (html.includes(config.compare) || html.includes("<table")) {
     problems.push(`${locale}: /pro duplicates the plan comparison table.`);
   }
+  for (const { message } of findRevokedTrialCopy(main)) {
+    problems.push(`${locale}: /pro ${message}.`);
+  }
 }
 
 for (const [locale, config] of Object.entries(benchmarks)) {
@@ -248,8 +235,7 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     continue;
   }
   const html = readFileSync(config.path, "utf8");
-  const decoded = html.replaceAll("&amp;", "&");
-  const main = decoded.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  const main = readMain(html);
   if (!main) {
     problems.push(`${locale}: /pricing is missing its main content.`);
   }
@@ -297,12 +283,8 @@ for (const [locale, config] of Object.entries(pricingPages)) {
       `${locale}: /pricing is missing the hosted Pro demo pointer (${config.demo}).`,
     );
   }
-  for (const { pattern, label } of revokedTrialCopy) {
-    if (pattern.test(main)) {
-      problems.push(
-        `${locale}: /pricing advertises the revoked trial (${label}).`,
-      );
-    }
+  for (const { message } of findRevokedTrialCopy(main)) {
+    problems.push(`${locale}: /pricing ${message}.`);
   }
 }
 
@@ -312,35 +294,26 @@ for (const [locale, config] of Object.entries(pricingPages)) {
 // trial that is no longer offered.
 const licenseGuides = {
   en: {
-    path: join(
-      process.cwd(),
-      "build",
+    path: builtPage("en", [
       "docs",
       "next",
       "self-hosted",
       "configuration",
       "license",
-      "index.html",
-    ),
-    demo: 'href="https://tryzealot.ews.im"',
+    ]),
+    demo: HOSTED_PRO_DEMO_HREF,
     community: "Community Edition",
-    trial: /\btrial(?:s|ing)?\b/i,
   },
   zh: {
-    path: join(
-      process.cwd(),
-      "build",
-      "zh-Hans",
+    path: builtPage("zh", [
       "docs",
       "next",
       "self-hosted",
       "configuration",
       "license",
-      "index.html",
-    ),
-    demo: 'href="https://tryzealot.ews.im"',
+    ]),
+    demo: HOSTED_PRO_DEMO_HREF,
     community: "社区版",
-    trial: /试用/,
   },
 };
 
@@ -350,7 +323,7 @@ for (const [locale, config] of Object.entries(licenseGuides)) {
     continue;
   }
   const html = readFileSync(config.path, "utf8");
-  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  const main = readMain(html);
   if (!main.includes(config.demo)) {
     problems.push(
       `${locale}: Pro License guide is missing the hosted Pro demo pointer.`,
@@ -361,19 +334,19 @@ for (const [locale, config] of Object.entries(licenseGuides)) {
       `${locale}: Pro License guide is missing the Community Edition pointer.`,
     );
   }
-  const visible = main.replace(/<[^>]+>/g, " ");
-  if (config.trial.test(visible)) {
-    problems.push(`${locale}: Pro License guide advertises a trial again.`);
+  const visibleText = main.replace(/<[^>]+>/g, " ");
+  for (const { message } of findRevokedTrialCopy(visibleText)) {
+    problems.push(`${locale}: Pro License guide ${message}.`);
   }
 }
 
 const eulaPages = {
   en: {
-    path: join(process.cwd(), "build", "eula", "index.html"),
+    path: builtPage("en", ["eula"]),
     forbidden: ["Trial Version"],
   },
   zh: {
-    path: join(process.cwd(), "build", "zh-Hans", "eula", "index.html"),
+    path: builtPage("zh", ["eula"]),
     forbidden: ["试用版"],
   },
 };

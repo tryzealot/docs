@@ -7,27 +7,15 @@
 // and in the UI string catalogues.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { findRevokedTrialCopy, HOSTED_PRO_DEMO } from "./pricing-guards.mjs";
 
 const SOURCE_DIR = join(process.cwd(), "src");
 const I18N_DIR = join(process.cwd(), "i18n");
+const FAQ_TRY_ID = "pricing.faq.try.a";
 const SOURCE_FILE = /\.(tsx?|jsx?)$/;
 const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
 const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
 const DISCOUNT_CLAIM = /\b(?:Save|节省)\s*\d+\s?%/i;
-const REVOKED_TRIAL_COPY = [
-  {
-    pattern: /\btrial\b/i,
-    message: "advertises the revoked self-hosted Pro trial",
-  },
-  {
-    pattern: /\bfree\s+for\s+14\s+days?\b/i,
-    message: "advertises the revoked 14-day Pro trial",
-  },
-  {
-    pattern: /免费试用|开放试用|14\s*天[^。\n]{0,12}试用/,
-    message: "advertises the revoked self-hosted Pro trial",
-  },
-];
 const REQUIRED_ZH_HANS_PRICING_KEYS = [
   "pricing.hero.subtitle",
   "pricing.plan.pro.button",
@@ -57,11 +45,21 @@ function walk(dir, matches) {
 
 // UI string catalogues only: the translated docs pages are full of shell
 // snippets where `$1` is a positional argument, not a price.
+const sourceFiles = walk(SOURCE_DIR, (name) => SOURCE_FILE.test(name));
 const uiCatalogues = walk(I18N_DIR, (name) => name === "code.json");
-const files = [
-  ...walk(SOURCE_DIR, (name) => SOURCE_FILE.test(name)),
-  ...uiCatalogues,
-];
+const files = [...sourceFiles, ...uiCatalogues];
+
+// The in-sale FAQ answer lives in the English source and in the localized
+// catalogue. Both seams must keep pointing at the hosted demo.
+function englishFaqTryAnswer() {
+  const pattern =
+    /id:\s*["']pricing\.faq\.try\.a["'][\s\S]{0,400}?message:\s*["']([^"']+)["']/;
+  for (const file of sourceFiles) {
+    const match = readFileSync(file, "utf8").match(pattern);
+    if (match) return { file, message: match[1] };
+  }
+  return undefined;
+}
 
 const problems = [];
 for (const file of files) {
@@ -87,8 +85,8 @@ for (const file of files) {
     if (line.includes('.replace(/\\.00$/')) {
       problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
     }
-    for (const { pattern, message } of REVOKED_TRIAL_COPY) {
-      if (pattern.test(line)) problems.push(`${where} ${message}.`);
+    for (const { message } of findRevokedTrialCopy(line)) {
+      problems.push(`${where} ${message}.`);
     }
     for (const { pattern, message } of FORBIDDEN_PATTERNS) {
       if (pattern.test(line)) problems.push(`${where} ${message}.`);
@@ -124,6 +122,15 @@ for (const catalogue of uiCatalogues) {
         );
       }
     }
+    const tryAnswer = messages?.[FAQ_TRY_ID]?.message;
+    if (
+      typeof tryAnswer === "string" &&
+      !tryAnswer.includes(HOSTED_PRO_DEMO)
+    ) {
+      problems.push(
+        `${cataloguePath} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+      );
+    }
   }
 
   for (const [key, entry] of Object.entries(messages ?? {})) {
@@ -149,6 +156,15 @@ for (const catalogue of uiCatalogues) {
 
 if (!uiCatalogues.length) {
   problems.push("no i18n/*/code.json catalogue found; the guard scanned nothing.");
+}
+
+const enFaq = englishFaqTryAnswer();
+if (!enFaq) {
+  problems.push(`src is missing the ${FAQ_TRY_ID} answer.`);
+} else if (!enFaq.message.includes(HOSTED_PRO_DEMO)) {
+  problems.push(
+    `${relative(process.cwd(), enFaq.file)} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+  );
 }
 
 if (problems.length) {
