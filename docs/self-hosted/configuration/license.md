@@ -6,6 +6,12 @@ sidebar_label: Pro License
 
 Zealot Pro unlocks multi-organization isolation, faster native app package analysis on Linux, priority support, and upcoming Pro features on your self-hosted Zealot instance.
 
+:::tip Where to try
+
+Try Zealot Pro on the [hosted Pro demo](https://tryzealot.ews.im), or use the free self-hosted [Community Edition](/docs/next/self-hosted).
+
+:::
+
 ## 1. Obtain Your License Token
 
 After completing checkout on the [Pricing](/pricing) page:

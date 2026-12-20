@@ -13,6 +13,7 @@ import {
   deriveDiscountPercent,
   findCompareAtPlan,
   formatPlanAmount,
+  isPaidTier,
   resolveCompareAtAmount,
   type CompareAtAmount,
 } from "@site/src/lib/pricing";
@@ -173,13 +174,11 @@ function PriceCard({
             <Translate id="pricing.plan.pro.availableAtLaunch">
               Available at launch
             </Translate>
-          ) : (
-            (tier.trial ?? (
-              <Translate id="pricing.plan.community.foreverFree">
-                Free forever under open-source license
-              </Translate>
-            ))
-          )}
+          ) : !isPaidTier(tier) ? (
+            <Translate id="pricing.plan.community.foreverFree">
+              Free forever under open-source license
+            </Translate>
+          ) : null}
         </p>
       </div>
 
@@ -376,7 +375,7 @@ export function PriceCards(): JSX.Element {
 
   // Prelaunch wins over the loading state on purpose: the initial status is
   // prelaunch, so the server-rendered card and the first paint never advertise
-  // a trial that the gateway has not confirmed is on sale. A failed read is
+  // a plan that the gateway has not confirmed is on sale. A failed read is
   // not prelaunch: that keeps the outage on the "unavailable + retry" path.
   const proPrice: CardPrice = plansFailed
     ? { state: "unavailable" }
@@ -429,8 +428,8 @@ export function PriceCards(): JSX.Element {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
         {PricingTier.map((tier) => {
-          // Only the Pro tier has a gateway price; Community shows static copy.
-          const priced = tier.key === "pro";
+          // Only the paid tier has a gateway price; Community shows static copy.
+          const priced = isPaidTier(tier);
           return (
             <PriceCard
               key={tier.key}

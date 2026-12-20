@@ -6,6 +6,12 @@ sidebar_label: Pro 许可证配置
 
 Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台更快的原生安装包解析、优先支持以及后续持续推出的 Pro 功能。
 
+:::tip 在哪里体验
+
+在[托管 Pro demo](https://tryzealot.ews.im)上体验 Zealot Pro，或使用免费自托管的[社区版](/docs/next/self-hosted)。
+
+:::
+
 ## 1. 获取 License Token
 
 在 [价格方案](/pricing) 页面完成购买后：

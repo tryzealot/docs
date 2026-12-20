@@ -7,13 +7,22 @@
 // and in the UI string catalogues.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { findRevokedTrialCopy, HOSTED_PRO_DEMO } from "./pricing-guards.mjs";
 
 const SOURCE_DIR = join(process.cwd(), "src");
 const I18N_DIR = join(process.cwd(), "i18n");
+const FAQ_TRY_ID = "pricing.faq.try.a";
 const SOURCE_FILE = /\.(tsx?|jsx?)$/;
 const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
 const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
 const DISCOUNT_CLAIM = /\b(?:Save|节省)\s*\d+\s?%/i;
+const REQUIRED_ZH_HANS_PRICING_KEYS = [
+  "pricing.hero.subtitle",
+  "pricing.plan.pro.button",
+  "pricing.plan.pro.availableAtLaunch",
+  "pricing.faq.try.q",
+  "pricing.faq.try.a",
+];
 const FORBIDDEN_PATTERNS = [
   { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
   { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
@@ -36,11 +45,21 @@ function walk(dir, matches) {
 
 // UI string catalogues only: the translated docs pages are full of shell
 // snippets where `$1` is a positional argument, not a price.
+const sourceFiles = walk(SOURCE_DIR, (name) => SOURCE_FILE.test(name));
 const uiCatalogues = walk(I18N_DIR, (name) => name === "code.json");
-const files = [
-  ...walk(SOURCE_DIR, (name) => SOURCE_FILE.test(name)),
-  ...uiCatalogues,
-];
+const files = [...sourceFiles, ...uiCatalogues];
+
+// The in-sale FAQ answer lives in the English source and in the localized
+// catalogue. Both seams must keep pointing at the hosted demo.
+function englishFaqTryAnswer() {
+  const pattern =
+    /id:\s*["']pricing\.faq\.try\.a["'][\s\S]{0,400}?message:\s*["']([^"']+)["']/;
+  for (const file of sourceFiles) {
+    const match = readFileSync(file, "utf8").match(pattern);
+    if (match) return { file, message: match[1] };
+  }
+  return undefined;
+}
 
 const problems = [];
 for (const file of files) {
@@ -66,6 +85,9 @@ for (const file of files) {
     if (line.includes('.replace(/\\.00$/')) {
       problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
     }
+    for (const { message } of findRevokedTrialCopy(line)) {
+      problems.push(`${where} ${message}.`);
+    }
     for (const { pattern, message } of FORBIDDEN_PATTERNS) {
       if (pattern.test(line)) problems.push(`${where} ${message}.`);
     }
@@ -73,22 +95,42 @@ for (const file of files) {
 }
 
 for (const catalogue of uiCatalogues) {
+  const cataloguePath = relative(process.cwd(), catalogue);
   let messages;
   try {
     messages = JSON.parse(readFileSync(catalogue, "utf8"));
   } catch {
-    problems.push(`${relative(process.cwd(), catalogue)} is not valid JSON.`);
+    problems.push(`${cataloguePath} is not valid JSON.`);
     continue;
   }
   const saveMessage = messages?.["pricing.plan.pro.save"]?.message;
   if (saveMessage === undefined) {
     problems.push(
-      `${relative(process.cwd(), catalogue)} is missing pricing.plan.pro.save.`,
+      `${cataloguePath} is missing pricing.plan.pro.save.`,
     );
   } else if (!saveMessage.includes("{percent}")) {
     problems.push(
-      `${relative(process.cwd(), catalogue)} pricing.plan.pro.save is not parameterized with {percent}.`,
+      `${cataloguePath} pricing.plan.pro.save is not parameterized with {percent}.`,
     );
+  }
+  if (cataloguePath.includes("zh-Hans")) {
+    for (const key of REQUIRED_ZH_HANS_PRICING_KEYS) {
+      const message = messages?.[key]?.message;
+      if (typeof message !== "string" || !message.trim()) {
+        problems.push(
+          `${cataloguePath} is missing the Simplified Chinese ${key} message.`,
+        );
+      }
+    }
+    const tryAnswer = messages?.[FAQ_TRY_ID]?.message;
+    if (
+      typeof tryAnswer === "string" &&
+      !tryAnswer.includes(HOSTED_PRO_DEMO)
+    ) {
+      problems.push(
+        `${cataloguePath} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+      );
+    }
   }
 
   for (const [key, entry] of Object.entries(messages ?? {})) {
@@ -106,7 +148,7 @@ for (const catalogue of uiCatalogues) {
       !message.includes("{percent}")
     ) {
       problems.push(
-        `${relative(process.cwd(), catalogue)} ${key} hardcodes a discount number.`,
+        `${cataloguePath} ${key} hardcodes a discount number.`,
       );
     }
   }
@@ -116,6 +158,15 @@ if (!uiCatalogues.length) {
   problems.push("no i18n/*/code.json catalogue found; the guard scanned nothing.");
 }
 
+const enFaq = englishFaqTryAnswer();
+if (!enFaq) {
+  problems.push(`src is missing the ${FAQ_TRY_ID} answer.`);
+} else if (!enFaq.message.includes(HOSTED_PRO_DEMO)) {
+  problems.push(
+    `${relative(process.cwd(), enFaq.file)} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+  );
+}
+
 if (problems.length) {
   console.error("FAIL:");
   for (const problem of problems) console.error(`  - ${problem}`);
@@ -123,5 +174,5 @@ if (problems.length) {
 }
 
 console.log(
-  `OK: no hardcoded Paddle price ID or amount in ${files.length} source and catalogue files.`,
+  `OK: no hardcoded Paddle price, revoked trial claim, or missing localization in ${files.length} source and catalogue files.`,
 );

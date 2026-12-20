@@ -438,9 +438,6 @@
   "pricing.plan.pro": {
     "message": "专业版"
   },
-  "pricing.plan.pro.trial": {
-    "message": "包含 14 天免费试用"
-  },
   "pricing.plan.pro.save": {
     "message": "节省 {percent}%"
   },
@@ -466,7 +463,7 @@
     "message": "更多专业版功能正在开发中"
   },
   "pricing.plan.pro.button": {
-    "message": "开始 14 天免费试用"
+    "message": "购买 Zealot 专业版"
   },
   "pricing.plan.pro.frequency": {
     "message": "年"
@@ -699,11 +696,11 @@
   "pricing.compare.support.pro": {
     "message": "优先邮件支持"
   },
-  "pricing.faq.trial.q": {
-    "message": "14 天免费试用如何计费？"
+  "pricing.faq.try.q": {
+    "message": "在哪里可以试用 Zealot 专业版？"
   },
-  "pricing.faq.trial.a": {
-    "message": "通过 Paddle 开启 Zealot Pro 的 14 天免费试用期间不会扣费。试用结束前，你可以随时通过 Paddle 收据链接或联系支持取消订阅。"
+  "pricing.faq.try.a": {
+    "message": "在托管专业版 Demo https://tryzealot.ews.im 评估 Zealot 专业版；如果你更倾向自托管，可以从免费自托管的社区版开始。"
   },
   "pricing.faq.activate.q": {
     "message": "如何在自托管的 Zealot 实例上激活 Pro？"
@@ -805,7 +802,7 @@
     "message": "简单透明的自托管定价"
   },
   "pricing.hero.subtitle": {
-    "message": "所有方案均不限用户数与应用上传量。免费使用开源社区版，或开启 14 天 Zealot Pro 免费试用。"
+    "message": "所有方案均不限用户数与应用上传量。从免费开源的社区版开始，或直接购买 Zealot 专业版。"
   },
   "pricing.hero.version": {
     "message": "专业版运行于 Zealot 7.0 及更新版本。"
@@ -2299,19 +2296,13 @@
     "message": "即将开售"
   },
   "pricing.plan.pro.availableAtLaunch": {
-    "message": "开售后开放试用"
+    "message": "开售后可购买"
   },
   "pricing.plan.pro.buttonComingSoon": {
     "message": "即将开售"
   },
   "pricing.hero.subtitleComingSoon": {
     "message": "从开源社区版开始，Zealot 专业版即将上线。"
-  },
-  "pricing.faq.prelaunch.q": {
-    "message": "什么时候可以购买专业版？"
-  },
-  "pricing.faq.prelaunch.a": {
-    "message": "专业版仍在开发中，开售时会在定价页面公布价格与购买方式。"
   },
   "checkout.prelaunch.title": {
     "message": "专业版尚未开售"

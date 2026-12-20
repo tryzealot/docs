@@ -1,10 +1,17 @@
 // Guard for the localized upgrade landing page. Run after `pnpm build`.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  builtPage,
+  findRevokedTrialCopy,
+  HOSTED_PRO_DEMO,
+  HOSTED_PRO_DEMO_HREF,
+  readMain,
+} from "./pricing-guards.mjs";
 
 const pages = {
   en: {
-    path: join(process.cwd(), "build", "pro", "index.html"),
+    path: builtPage("en", ["pro"]),
     pricing: "/pricing",
     cta: "See pricing",
     headline: "Every team gets its own workspace.",
@@ -28,7 +35,7 @@ const pages = {
     compare: "Compare Plans",
   },
   zh: {
-    path: join(process.cwd(), "build", "zh-Hans", "pro", "index.html"),
+    path: builtPage("zh", ["pro"]),
     pricing: "/zh-Hans/pricing",
     cta: "查看价格",
     headline: "每个团队都有自己的空间",
@@ -64,13 +71,7 @@ const testedAt = `${benchmarkData.generatedAt.slice(0, 16).replace("T", " ")} UT
 
 const benchmarks = {
   en: {
-    path: join(
-      process.cwd(),
-      "build",
-      "pro",
-      "appinfo-benchmark",
-      "index.html",
-    ),
+    path: builtPage("en", ["pro", "appinfo-benchmark"]),
     markers: [
       "Package parsing benchmark",
       "Pure Ruby vs Ruby Native Extension",
@@ -84,14 +85,7 @@ const benchmarks = {
     ],
   },
   zh: {
-    path: join(
-      process.cwd(),
-      "build",
-      "zh-Hans",
-      "pro",
-      "appinfo-benchmark",
-      "index.html",
-    ),
+    path: builtPage("zh", ["pro", "appinfo-benchmark"]),
     markers: [
       "安装包解析基准",
       "纯 Ruby 与 Ruby 原生扩展",
@@ -108,7 +102,7 @@ const benchmarks = {
 
 const pricingPages = {
   en: {
-    path: join(process.cwd(), "build", "pricing", "index.html"),
+    path: builtPage("en", ["pricing"]),
     href: 'href="/pro"',
     entry: "More Pro features in active development",
     engine: "with the AppInfo engine",
@@ -118,15 +112,12 @@ const pricingPages = {
       "Coming soon",
       "Available at launch",
       "Zealot Pro is coming soon",
-      "When can I buy Zealot Pro",
     ],
-    onSaleClaims: [
-      "Start 14-Day Free Trial",
-      "How does the 14-day free trial work?",
-    ],
+    demo: HOSTED_PRO_DEMO,
+    purchaseButton: 'id="paddle-buy-btn"',
   },
   zh: {
-    path: join(process.cwd(), "build", "zh-Hans", "pricing", "index.html"),
+    path: builtPage("zh", ["pricing"]),
     href: 'href="/zh-Hans/pro"',
     entry: "更多专业版功能正在开发中",
     engine: "AppInfo 引擎让安装包解析",
@@ -134,14 +125,11 @@ const pricingPages = {
     version: "专业版运行于 Zealot 7.0 及更新版本。",
     prelaunch: [
       "即将开售",
-      "开售后开放试用",
+      "开售后可购买",
       "Zealot 专业版即将上线",
-      "什么时候可以购买专业版",
     ],
-    onSaleClaims: [
-      "开始 14 天免费试用",
-      "14 天免费试用如何计费？",
-    ],
+    demo: HOSTED_PRO_DEMO,
+    purchaseButton: 'id="paddle-buy-btn"',
   },
 };
 
@@ -159,8 +147,7 @@ for (const [locale, config] of Object.entries(pages)) {
   }
 
   const html = readFileSync(config.path, "utf8");
-  const decoded = html.replaceAll("&amp;", "&");
-  const main = decoded.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  const main = readMain(html);
   const pricingHrefs = main.match(/href="[^"]*pricing(?:\?[^"]*)?"/g) ?? [];
   if (pricingHrefs.length < 2) {
     problems.push(
@@ -218,6 +205,9 @@ for (const [locale, config] of Object.entries(pages)) {
   if (html.includes(config.compare) || html.includes("<table")) {
     problems.push(`${locale}: /pro duplicates the plan comparison table.`);
   }
+  for (const { message } of findRevokedTrialCopy(main)) {
+    problems.push(`${locale}: /pro ${message}.`);
+  }
 }
 
 for (const [locale, config] of Object.entries(benchmarks)) {
@@ -245,6 +235,10 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     continue;
   }
   const html = readFileSync(config.path, "utf8");
+  const main = readMain(html);
+  if (!main) {
+    problems.push(`${locale}: /pricing is missing its main content.`);
+  }
   if (!html.includes('id="comparison"')) {
     problems.push(
       `${locale}: /pricing comparison table is missing the "comparison" anchor.`,
@@ -272,8 +266,8 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     );
   }
   // The static build has no gateway to ask, so it must render the fail-safe
-  // prelaunch state. If this ever flips, a visitor without JavaScript sees a
-  // trial prompt for a store that may not be on sale.
+  // prelaunch state. If this ever flips, a visitor without JavaScript sees an
+  // on-sale claim for a store that may not be open yet.
   for (const marker of config.prelaunch) {
     if (!html.includes(marker)) {
       problems.push(
@@ -281,10 +275,92 @@ for (const [locale, config] of Object.entries(pricingPages)) {
       );
     }
   }
-  for (const marker of config.onSaleClaims) {
+  if (!main.includes(config.purchaseButton)) {
+    problems.push(`${locale}: /pricing is missing the Pro purchase entry.`);
+  }
+  if (!main.includes(config.demo)) {
+    problems.push(
+      `${locale}: /pricing is missing the hosted Pro demo pointer (${config.demo}).`,
+    );
+  }
+  for (const { message } of findRevokedTrialCopy(main)) {
+    problems.push(`${locale}: /pricing ${message}.`);
+  }
+}
+
+// The Pro License guide is the reader's path from evaluating Pro to buying it.
+// Both locales must point to the hosted Pro demo and the free self-hosted
+// Community Edition, and must not drift back into advertising a self-hosted
+// trial that is no longer offered.
+const licenseGuides = {
+  en: {
+    path: builtPage("en", [
+      "docs",
+      "next",
+      "self-hosted",
+      "configuration",
+      "license",
+    ]),
+    demo: HOSTED_PRO_DEMO_HREF,
+    community: "Community Edition",
+  },
+  zh: {
+    path: builtPage("zh", [
+      "docs",
+      "next",
+      "self-hosted",
+      "configuration",
+      "license",
+    ]),
+    demo: HOSTED_PRO_DEMO_HREF,
+    community: "社区版",
+  },
+};
+
+for (const [locale, config] of Object.entries(licenseGuides)) {
+  if (!existsSync(config.path)) {
+    problems.push(`${locale}: missing built Pro License guide.`);
+    continue;
+  }
+  const html = readFileSync(config.path, "utf8");
+  const main = readMain(html);
+  if (!main.includes(config.demo)) {
+    problems.push(
+      `${locale}: Pro License guide is missing the hosted Pro demo pointer.`,
+    );
+  }
+  if (!main.includes(config.community)) {
+    problems.push(
+      `${locale}: Pro License guide is missing the Community Edition pointer.`,
+    );
+  }
+  const visibleText = main.replace(/<[^>]+>/g, " ");
+  for (const { message } of findRevokedTrialCopy(visibleText)) {
+    problems.push(`${locale}: Pro License guide ${message}.`);
+  }
+}
+
+const eulaPages = {
+  en: {
+    path: builtPage("en", ["eula"]),
+    forbidden: ["Trial Version"],
+  },
+  zh: {
+    path: builtPage("zh", ["eula"]),
+    forbidden: ["试用版"],
+  },
+};
+
+for (const [locale, config] of Object.entries(eulaPages)) {
+  if (!existsSync(config.path)) {
+    problems.push(`${locale}: missing built /eula page.`);
+    continue;
+  }
+  const html = readFileSync(config.path, "utf8");
+  for (const marker of config.forbidden) {
     if (html.includes(marker)) {
       problems.push(
-        `${locale}: /pricing static build advertises a purchase ("${marker}") before the gateway confirms it is on sale.`,
+        `${locale}: /eula still contains the retired trial section ("${marker}").`,
       );
     }
   }
