@@ -7,7 +7,11 @@
 // and in the UI string catalogues.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { findRevokedTrialCopy, HOSTED_PRO_DEMO } from "./pricing-guards.mjs";
+import {
+  findRevokedTrialCopy,
+  HOSTED_PRO_DEMO,
+  missingDemoFaqFacts,
+} from "./pricing-guards.mjs";
 
 const SOURCE_DIR = join(process.cwd(), "src");
 const I18N_DIR = join(process.cwd(), "i18n");
@@ -123,13 +127,15 @@ for (const catalogue of uiCatalogues) {
       }
     }
     const tryAnswer = messages?.[FAQ_TRY_ID]?.message;
-    if (
-      typeof tryAnswer === "string" &&
-      !tryAnswer.includes(HOSTED_PRO_DEMO)
-    ) {
-      problems.push(
-        `${cataloguePath} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
-      );
+    if (typeof tryAnswer === "string") {
+      if (!tryAnswer.includes(HOSTED_PRO_DEMO)) {
+        problems.push(
+          `${cataloguePath} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+        );
+      }
+      for (const { message } of missingDemoFaqFacts(tryAnswer, "zh")) {
+        problems.push(`${cataloguePath} ${FAQ_TRY_ID} ${message}.`);
+      }
     }
   }
 
@@ -161,10 +167,17 @@ if (!uiCatalogues.length) {
 const enFaq = englishFaqTryAnswer();
 if (!enFaq) {
   problems.push(`src is missing the ${FAQ_TRY_ID} answer.`);
-} else if (!enFaq.message.includes(HOSTED_PRO_DEMO)) {
-  problems.push(
-    `${relative(process.cwd(), enFaq.file)} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
-  );
+} else {
+  if (!enFaq.message.includes(HOSTED_PRO_DEMO)) {
+    problems.push(
+      `${relative(process.cwd(), enFaq.file)} ${FAQ_TRY_ID} must point to the hosted Pro demo.`,
+    );
+  }
+  for (const { message } of missingDemoFaqFacts(enFaq.message, "en")) {
+    problems.push(
+      `${relative(process.cwd(), enFaq.file)} ${FAQ_TRY_ID} ${message}.`,
+    );
+  }
 }
 
 if (problems.length) {

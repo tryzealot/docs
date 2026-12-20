@@ -700,7 +700,7 @@
     "message": "在哪里可以试用 Zealot 专业版？"
   },
   "pricing.faq.try.a": {
-    "message": "在托管专业版 Demo https://tryzealot.ews.im 评估 Zealot 专业版；如果你更倾向自托管，可以从免费自托管的社区版开始。"
+    "message": "托管演示站 https://tryzealot.ews.im 运行的就是 Zealot 专业版，你可以自由体验 Pro 功能；演示站仅供评估，数据每天清零，请勿存放真实数据。如果你更倾向自托管，可以从免费自托管的社区版开始。"
   },
   "pricing.faq.activate.q": {
     "message": "如何在自托管的 Zealot 实例上激活 Pro？"
