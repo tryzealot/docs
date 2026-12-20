@@ -1,6 +1,7 @@
 import type {
   GatewayPricingResponse,
   GatewayPlan,
+  PricingTierItem,
   StorefrontStatus,
 } from "@site/src/types";
 
@@ -13,6 +14,11 @@ export const FEATURED_PLAN_CODE = "pro_yearly";
 
 /** List-price plan used only as the compare-at source. */
 export const COMPARE_AT_PLAN_CODE = "pro_yearly_full";
+
+/** The only tier with a gateway price and a checkout button. */
+export function isPaidTier(tier: Pick<PricingTierItem, "key">): boolean {
+  return tier.key === "pro";
+}
 
 /**
  * Resolve storefront availability from a gateway response.

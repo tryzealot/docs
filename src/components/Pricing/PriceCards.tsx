@@ -13,6 +13,7 @@ import {
   deriveDiscountPercent,
   findCompareAtPlan,
   formatPlanAmount,
+  isPaidTier,
   resolveCompareAtAmount,
   type CompareAtAmount,
 } from "@site/src/lib/pricing";
@@ -173,7 +174,7 @@ function PriceCard({
             <Translate id="pricing.plan.pro.availableAtLaunch">
               Available at launch
             </Translate>
-          ) : tier.key === "community" ? (
+          ) : !isPaidTier(tier) ? (
             <Translate id="pricing.plan.community.foreverFree">
               Free forever under open-source license
             </Translate>
@@ -427,8 +428,8 @@ export function PriceCards(): JSX.Element {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
         {PricingTier.map((tier) => {
-          // Only the Pro tier has a gateway price; Community shows static copy.
-          const priced = tier.key === "pro";
+          // Only the paid tier has a gateway price; Community shows static copy.
+          const priced = isPaidTier(tier);
           return (
             <PriceCard
               key={tier.key}
