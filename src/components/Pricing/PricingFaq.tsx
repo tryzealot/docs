@@ -1,10 +1,6 @@
 import { useState } from "react";
 import Translate from "@docusaurus/Translate";
-import {
-  PricingFaqs,
-  PricingPrelaunchFaq,
-} from "@site/src/constants/pricing-tier";
-import { usePricingPlansContext } from "@site/src/components/Pricing/PricingPlansProvider";
+import { PricingFaqs } from "@site/src/constants/pricing-tier";
 import { ChevronDownIcon } from "@site/src/components/ui/Icons";
 
 export function PricingFaq(): JSX.Element {
@@ -12,14 +8,8 @@ export function PricingFaq(): JSX.Element {
   // default. That keeps the first item collapsed-on-demand instead of forcing
   // it open every time the status resolves.
   const [openKey, setOpenKey] = useState<string | null | undefined>(undefined);
-  const { prelaunch } = usePricingPlansContext();
-
-  // The trial answer describes a checkout flow that does not exist yet. Hide
-  // it while prelaunch instead of publishing instructions nobody can follow.
-  const items = prelaunch
-    ? [PricingPrelaunchFaq, ...PricingFaqs.filter((item) => item.key !== "trial")]
-    : PricingFaqs;
-  const activeKey = openKey === undefined ? (items[0]?.key ?? null) : openKey;
+  const activeKey =
+    openKey === undefined ? (PricingFaqs[0]?.key ?? null) : openKey;
 
   return (
     <section className="w-full max-w-4xl mx-auto">
@@ -38,7 +28,7 @@ export function PricingFaq(): JSX.Element {
       </div>
 
       <div className="divide-y divide-[var(--zealot-border)] rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] overflow-hidden">
-        {items.map((item) => {
+        {PricingFaqs.map((item) => {
           const isOpen = activeKey === item.key;
           return (
             <div key={item.key}>

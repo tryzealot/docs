@@ -255,7 +255,6 @@ export interface PricingTierItem {
   /** Display text for a tier that has no gateway price, such as "Free". */
   price?: string;
   frequency?: string;
-  trial?: string;
   features: string[];
   more?: { text: string; href: string };
   button: PricingButtonConfig;

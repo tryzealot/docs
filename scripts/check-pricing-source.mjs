@@ -14,6 +14,27 @@ const SOURCE_FILE = /\.(tsx?|jsx?)$/;
 const PRICE_ID = /\bpri_[a-z0-9]{10,}\b/i;
 const PRICE_AMOUNT = /\$\s?\d|[¥€£]\s?\d/;
 const DISCOUNT_CLAIM = /\b(?:Save|节省)\s*\d+\s?%/i;
+const REVOKED_TRIAL_COPY = [
+  {
+    pattern: /\btrial\b/i,
+    message: "advertises the revoked self-hosted Pro trial",
+  },
+  {
+    pattern: /\bfree\s+for\s+14\s+days?\b/i,
+    message: "advertises the revoked 14-day Pro trial",
+  },
+  {
+    pattern: /免费试用|开放试用|14\s*天[^。\n]{0,12}试用/,
+    message: "advertises the revoked self-hosted Pro trial",
+  },
+];
+const REQUIRED_ZH_HANS_PRICING_KEYS = [
+  "pricing.hero.subtitle",
+  "pricing.plan.pro.button",
+  "pricing.plan.pro.availableAtLaunch",
+  "pricing.faq.try.q",
+  "pricing.faq.try.a",
+];
 const FORBIDDEN_PATTERNS = [
   { pattern: /\bcountry\s*:/, message: "uses the unsupported PricePreview country field" },
   { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
@@ -66,6 +87,9 @@ for (const file of files) {
     if (line.includes('.replace(/\\.00$/')) {
       problems.push(`${where} rewrites Paddle's formatted total; display it verbatim.`);
     }
+    for (const { pattern, message } of REVOKED_TRIAL_COPY) {
+      if (pattern.test(line)) problems.push(`${where} ${message}.`);
+    }
     for (const { pattern, message } of FORBIDDEN_PATTERNS) {
       if (pattern.test(line)) problems.push(`${where} ${message}.`);
     }
@@ -73,22 +97,33 @@ for (const file of files) {
 }
 
 for (const catalogue of uiCatalogues) {
+  const cataloguePath = relative(process.cwd(), catalogue);
   let messages;
   try {
     messages = JSON.parse(readFileSync(catalogue, "utf8"));
   } catch {
-    problems.push(`${relative(process.cwd(), catalogue)} is not valid JSON.`);
+    problems.push(`${cataloguePath} is not valid JSON.`);
     continue;
   }
   const saveMessage = messages?.["pricing.plan.pro.save"]?.message;
   if (saveMessage === undefined) {
     problems.push(
-      `${relative(process.cwd(), catalogue)} is missing pricing.plan.pro.save.`,
+      `${cataloguePath} is missing pricing.plan.pro.save.`,
     );
   } else if (!saveMessage.includes("{percent}")) {
     problems.push(
-      `${relative(process.cwd(), catalogue)} pricing.plan.pro.save is not parameterized with {percent}.`,
+      `${cataloguePath} pricing.plan.pro.save is not parameterized with {percent}.`,
     );
+  }
+  if (cataloguePath.includes("zh-Hans")) {
+    for (const key of REQUIRED_ZH_HANS_PRICING_KEYS) {
+      const message = messages?.[key]?.message;
+      if (typeof message !== "string" || !message.trim()) {
+        problems.push(
+          `${cataloguePath} is missing the Simplified Chinese ${key} message.`,
+        );
+      }
+    }
   }
 
   for (const [key, entry] of Object.entries(messages ?? {})) {
@@ -106,7 +141,7 @@ for (const catalogue of uiCatalogues) {
       !message.includes("{percent}")
     ) {
       problems.push(
-        `${relative(process.cwd(), catalogue)} ${key} hardcodes a discount number.`,
+        `${cataloguePath} ${key} hardcodes a discount number.`,
       );
     }
   }
@@ -123,5 +158,5 @@ if (problems.length) {
 }
 
 console.log(
-  `OK: no hardcoded Paddle price ID or amount in ${files.length} source and catalogue files.`,
+  `OK: no hardcoded Paddle price, revoked trial claim, or missing localization in ${files.length} source and catalogue files.`,
 );

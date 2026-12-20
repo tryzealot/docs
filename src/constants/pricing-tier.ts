@@ -74,10 +74,6 @@ export const PricingTier: PricingTierItem[] = [
       id: "pricing.plan.pro.frequency",
       message: "year",
     }),
-    trial: translate({
-      id: "pricing.plan.pro.trial",
-      message: "Includes a 14-day free trial",
-    }),
     features: [
       translate({
         id: "pricing.plan.pro.all_community_edition_features",
@@ -106,7 +102,7 @@ export const PricingTier: PricingTierItem[] = [
     button: {
       text: translate({
         id: "pricing.plan.pro.button",
-        message: "Start 14-Day Free Trial",
+        message: "Buy Zealot Pro",
       }),
       id: "paddle-buy-btn",
       type: "paddle",
@@ -180,15 +176,15 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
 
 export const PricingFaqs: PricingFaqItem[] = [
   {
-    key: "trial",
+    key: "try",
     question: translate({
-      id: "pricing.faq.trial.q",
-      message: "How does the 14-day free trial work?",
+      id: "pricing.faq.try.q",
+      message: "Where can I try Zealot Pro?",
     }),
     answer: translate({
-      id: "pricing.faq.trial.a",
+      id: "pricing.faq.try.a",
       message:
-        "Start Zealot Pro with a 14-day free trial through Paddle. You will not be charged until the trial ends, and you can cancel anytime before the trial expires via your Paddle receipt or by contacting support.",
+        "Evaluate Zealot Pro on the hosted Pro demo at https://tryzealot.ews.im. If you prefer to self-host, start with the free self-hosted Community Edition.",
     }),
   },
   {
@@ -241,20 +237,3 @@ export const PricingFaqs: PricingFaqItem[] = [
     }),
   },
 ];
-
-/**
- * Replaces the trial question while the storefront is prelaunch: the trial
- * answer describes a checkout flow that does not exist yet.
- */
-export const PricingPrelaunchFaq: PricingFaqItem = {
-  key: "prelaunch",
-  question: translate({
-    id: "pricing.faq.prelaunch.q",
-    message: "When can I buy Zealot Pro?",
-  }),
-  answer: translate({
-    id: "pricing.faq.prelaunch.a",
-    message:
-      "Pro is still in development. We will announce pricing and availability on this page when it is ready to purchase.",
-  }),
-};

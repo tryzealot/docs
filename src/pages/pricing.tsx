@@ -15,8 +15,7 @@ import { ArrowRightIcon, KeyIcon } from "@site/src/components/ui/Icons";
 /**
  * Hero copy depends on availability. It starts from the prelaunch wording
  * (the provider's initial state) and switches only after the gateway confirms
- * the store is on sale, so a static render never advertises a trial that does
- * not exist yet.
+ * the store is on sale, so a static render never claims the store is open.
  */
 function PricingHeader(): ReactNode {
   const { prelaunch } = usePricingPlansContext();
@@ -36,8 +35,8 @@ function PricingHeader(): ReactNode {
           </Translate>
         ) : (
           <Translate id="pricing.hero.subtitle">
-            Unlimited users and app uploads on every plan. Start with the
-            open-source Community edition or try Zealot Pro free for 14 days.
+            Unlimited users and app uploads on every plan. Start with the free
+            open-source Community edition or buy Zealot Pro.
           </Translate>
         )}
       </p>

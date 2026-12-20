@@ -118,12 +118,9 @@ const pricingPages = {
       "Coming soon",
       "Available at launch",
       "Zealot Pro is coming soon",
-      "When can I buy Zealot Pro",
     ],
-    onSaleClaims: [
-      "Start 14-Day Free Trial",
-      "How does the 14-day free trial work?",
-    ],
+    demo: "https://tryzealot.ews.im",
+    purchaseButton: 'id="paddle-buy-btn"',
   },
   zh: {
     path: join(process.cwd(), "build", "zh-Hans", "pricing", "index.html"),
@@ -134,16 +131,22 @@ const pricingPages = {
     version: "专业版运行于 Zealot 7.0 及更新版本。",
     prelaunch: [
       "即将开售",
-      "开售后开放试用",
+      "开售后可购买",
       "Zealot 专业版即将上线",
-      "什么时候可以购买专业版",
     ],
-    onSaleClaims: [
-      "开始 14 天免费试用",
-      "14 天免费试用如何计费？",
-    ],
+    demo: "https://tryzealot.ews.im",
+    purchaseButton: 'id="paddle-buy-btn"',
   },
 };
+
+const revokedTrialCopy = [
+  { pattern: /\btrial\b/i, label: "trial wording" },
+  { pattern: /\bfree\s+for\s+14\s+days?\b/i, label: "14-day free offer" },
+  {
+    pattern: /免费试用|开放试用|14\s*天[^<。]{0,12}试用/,
+    label: "revoked trial wording",
+  },
+];
 
 const campaign = [
   "utm_source=zealot-ce",
@@ -245,6 +248,11 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     continue;
   }
   const html = readFileSync(config.path, "utf8");
+  const decoded = html.replaceAll("&amp;", "&");
+  const main = decoded.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  if (!main) {
+    problems.push(`${locale}: /pricing is missing its main content.`);
+  }
   if (!html.includes('id="comparison"')) {
     problems.push(
       `${locale}: /pricing comparison table is missing the "comparison" anchor.`,
@@ -272,8 +280,8 @@ for (const [locale, config] of Object.entries(pricingPages)) {
     );
   }
   // The static build has no gateway to ask, so it must render the fail-safe
-  // prelaunch state. If this ever flips, a visitor without JavaScript sees a
-  // trial prompt for a store that may not be on sale.
+  // prelaunch state. If this ever flips, a visitor without JavaScript sees an
+  // on-sale claim for a store that may not be open yet.
   for (const marker of config.prelaunch) {
     if (!html.includes(marker)) {
       problems.push(
@@ -281,10 +289,18 @@ for (const [locale, config] of Object.entries(pricingPages)) {
       );
     }
   }
-  for (const marker of config.onSaleClaims) {
-    if (html.includes(marker)) {
+  if (!main.includes(config.purchaseButton)) {
+    problems.push(`${locale}: /pricing is missing the Pro purchase entry.`);
+  }
+  if (!main.includes(config.demo)) {
+    problems.push(
+      `${locale}: /pricing is missing the hosted Pro demo pointer (${config.demo}).`,
+    );
+  }
+  for (const { pattern, label } of revokedTrialCopy) {
+    if (pattern.test(main)) {
       problems.push(
-        `${locale}: /pricing static build advertises a purchase ("${marker}") before the gateway confirms it is on sale.`,
+        `${locale}: /pricing advertises the revoked trial (${label}).`,
       );
     }
   }
