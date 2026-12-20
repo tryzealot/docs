@@ -173,13 +173,11 @@ function PriceCard({
             <Translate id="pricing.plan.pro.availableAtLaunch">
               Available at launch
             </Translate>
-          ) : (
-            (tier.trial ?? (
-              <Translate id="pricing.plan.community.foreverFree">
-                Free forever under open-source license
-              </Translate>
-            ))
-          )}
+          ) : tier.key === "community" ? (
+            <Translate id="pricing.plan.community.foreverFree">
+              Free forever under open-source license
+            </Translate>
+          ) : null}
         </p>
       </div>
 
@@ -376,7 +374,7 @@ export function PriceCards(): JSX.Element {
 
   // Prelaunch wins over the loading state on purpose: the initial status is
   // prelaunch, so the server-rendered card and the first paint never advertise
-  // a trial that the gateway has not confirmed is on sale. A failed read is
+  // a plan that the gateway has not confirmed is on sale. A failed read is
   // not prelaunch: that keeps the outage on the "unavailable + retry" path.
   const proPrice: CardPrice = plansFailed
     ? { state: "unavailable" }
