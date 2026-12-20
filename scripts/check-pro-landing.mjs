@@ -290,6 +290,67 @@ for (const [locale, config] of Object.entries(pricingPages)) {
   }
 }
 
+// The Pro License guide is the reader's path from evaluating Pro to buying it.
+// Both locales must point to the hosted Pro demo and the free self-hosted
+// Community Edition, and must not drift back into advertising a self-hosted
+// trial that is no longer offered.
+const licenseGuides = {
+  en: {
+    path: join(
+      process.cwd(),
+      "build",
+      "docs",
+      "next",
+      "self-hosted",
+      "configuration",
+      "license",
+      "index.html",
+    ),
+    demo: 'href="https://tryzealot.ews.im"',
+    community: "Community Edition",
+    trial: /\btrial(?:s|ing)?\b/i,
+  },
+  zh: {
+    path: join(
+      process.cwd(),
+      "build",
+      "zh-Hans",
+      "docs",
+      "next",
+      "self-hosted",
+      "configuration",
+      "license",
+      "index.html",
+    ),
+    demo: 'href="https://tryzealot.ews.im"',
+    community: "社区版",
+    trial: /试用/,
+  },
+};
+
+for (const [locale, config] of Object.entries(licenseGuides)) {
+  if (!existsSync(config.path)) {
+    problems.push(`${locale}: missing built Pro License guide.`);
+    continue;
+  }
+  const html = readFileSync(config.path, "utf8");
+  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  if (!main.includes(config.demo)) {
+    problems.push(
+      `${locale}: Pro License guide is missing the hosted Pro demo pointer.`,
+    );
+  }
+  if (!main.includes(config.community)) {
+    problems.push(
+      `${locale}: Pro License guide is missing the Community Edition pointer.`,
+    );
+  }
+  const visible = main.replace(/<[^>]+>/g, " ");
+  if (config.trial.test(visible)) {
+    problems.push(`${locale}: Pro License guide advertises a trial again.`);
+  }
+}
+
 if (problems.length) {
   console.error("FAIL:");
   for (const problem of problems) console.error(`  - ${problem}`);
