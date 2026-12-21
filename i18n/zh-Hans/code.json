@@ -718,7 +718,7 @@
     "message": "订阅到期或服务器短暂离线会怎样？"
   },
   "pricing.faq.expiration.a": {
-    "message": "Zealot Pro 会在本地缓存签名的离线租约并在后台自动刷新。订阅到期后仍有 14 天宽限期，宽限期结束后 Pro 专属功能会平滑回退为社区版行为，不会删除你的任何数据。"
+    "message": "Zealot Pro 会在本地缓存签名的离线租约并在后台自动刷新。订阅状态为 canceled 或 paused 时，会在下一次成功的每日许可证刷新后失去授权并降级（在线最多 24 小时）；服务器离线时，最多可用到当前 14 天租约快照到期。订阅状态为 past_due 时，授权保留到计费周期结束后再加 14 天，你的数据会保留。"
   },
   "pricing.faq.migration.q": {
     "message": "可以将 License Token 迁移到新服务器吗？"
