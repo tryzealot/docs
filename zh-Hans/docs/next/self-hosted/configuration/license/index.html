@@ -6,8 +6,8 @@
 <title data-rh="true">Pro 许可证配置 | Zealot</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://zealot.ews.im/zh-Hans/docs/next/self-hosted/configuration/license"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Pro 许可证配置 | Zealot"><meta data-rh="true" name="description" content="Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台更快的原生安装包解析、优先支持以及后续持续推出的 Pro 功能。"><meta data-rh="true" property="og:description" content="Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台更快的原生安装包解析、优先支持以及后续持续推出的 Pro 功能。"><link data-rh="true" rel="icon" href="/zh-Hans/img/zealot.png"><link data-rh="true" rel="canonical" href="https://zealot.ews.im/zh-Hans/docs/next/self-hosted/configuration/license"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/self-hosted/configuration/license" hreflang="en"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/zh-Hans/docs/next/self-hosted/configuration/license" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/self-hosted/configuration/license" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"配置","item":"https://zealot.ews.im/zh-Hans/docs/next/category/configuration"},{"@type":"ListItem","position":2,"name":"Pro 许可证配置","item":"https://zealot.ews.im/zh-Hans/docs/next/self-hosted/configuration/license"}]}</script><link rel="preconnect" href="https://www.clarity.ms">
 <script>!function(e,t,n,c,r,a,i){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},(a=t.createElement(c)).async=1,a.src="https://www.clarity.ms/tag/mgce1iwvr4",(i=t.getElementsByTagName(c)[0]).parentNode.insertBefore(a,i)}(window,document,"clarity","script")</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer="defer"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.c0c0fbec.css">
-<script src="/zh-Hans/assets/js/runtime~main.eaf39754.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.c19919fb.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.944f4a1d.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.0e42cbc0.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -46,7 +46,13 @@
 </ul>
 <p>正常使用不需要额外配置。</p>
 <h2 class="anchor anchorTargetStickyNavbar_oMxn" id="4-订阅到期与降级">4. 订阅到期与降级<a href="#4-订阅到期与降级" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
-<p>订阅到期后，Pro 功能仍可继续使用 14 天宽限期。宽限期结束后，Zealot 会进入降级后的社区版行为：</p>
+<p>授权状态取决于 License Token 对应的 Paddle 订阅状态：</p>
+<ul>
+<li class=""><strong><code>trialing</code> 或 <code>active</code></strong>：保有 Pro 授权，所有 Pro 功能可用。</li>
+<li class=""><strong><code>canceled</code> 或 <code>paused</code></strong>：失去 Pro 授权。服务器在线时，部署会在下一次成功的每日许可证刷新后降级为社区版行为，最多 24 小时；服务器离线时，Pro 功能最多可用到当前 14 天租约快照到期，届时部署会降级。</li>
+<li class=""><strong><code>past_due</code></strong>：授权保留到计费周期结束后再加 14 天，留出修复付款失败的时间。</li>
+</ul>
+<p>降级后，Zealot 会回退到社区版行为：</p>
 <ul>
 <li class="">只显示默认组织。其他组织会被隐藏但不会被删除；既有非默认 slug 或子域名返回 404（系统管理员仍可跨组织访问）。</li>
 <li class="">仅 <code>Pro</code> 可用的操作（例如新建组织）将不可用。组织成员关系与角色会被忽略，授权回退到归一化后的全局角色。</li>
