@@ -221,7 +221,7 @@ export const PricingFaqs: PricingFaqItem[] = [
     answer: translate({
       id: "pricing.faq.expiration.a",
       message:
-        "Zealot Pro caches a signed offline lease and refreshes it automatically in the background. After a subscription expires, there is a 14-day grace period before Pro-only features gracefully fall back to Community behavior without deleting your data.",
+        "Zealot Pro caches a signed offline lease and refreshes it automatically in the background. A canceled or paused subscription loses entitlement on the next successful daily license refresh (up to 24 hours while online), or when the current 14-day Lease snapshot expires while offline. A past_due subscription keeps entitlement until the billing period end plus 14 days, and your data is retained.",
     }),
   },
   {

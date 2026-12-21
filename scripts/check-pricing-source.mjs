@@ -32,6 +32,14 @@ const FORBIDDEN_PATTERNS = [
   { pattern: /getCountryCodeFromLocale/, message: "maps locale to country instead of letting Paddle detect it" },
   { pattern: /\bdata\.data\?\.error\b/, message: "reads a nonexistent error object from checkout.payment.failed" },
   { pattern: /as\s+"sandbox"\s*\|\s*"production"/, message: "casts PADDLE_ENV instead of validating it" },
+  {
+    pattern: /14[- ]days?(?:\s+of)?\s+grace/i,
+    message: "claims a blanket 14-day grace after subscription expiry",
+  },
+  {
+    pattern: /14\s*天[^。<]{0,8}宽限/,
+    message: "claims a blanket 14-day grace after subscription expiry",
+  },
 ];
 
 function walk(dir, matches) {
