@@ -67,8 +67,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       '@tanstack/eslint-plugin-query':
-        specifier: ^5.108.7
-        version: 5.108.7(eslint@9.39.2(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.8.2)
+        specifier: ^5.108.9
+        version: 5.108.9(eslint@9.39.2(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.8.2)
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -1349,6 +1349,7 @@ packages:
 
   '@gracefullight/docusaurus-plugin-microsoft-clarity@1.0.0':
     resolution: {integrity: sha512-tOFMgF8GdWL4VgdkuPiT/mDYbi4GgtOpq4hVWCg4O3XfSUd7TNGSrzNXnLiOzcO64gQSrBMpB3aQwIpi4gshdw==}
+    deprecated: 'Moved to @gracefullight/docusaurus-plugin-scripts (use the "clarity" key or the /clarity subpath); this package is no longer updated. Versions before 1.0.1 were released under the MIT license; 1.0.1 and the new package are MITNC-1.0. Guide: https://gracefullight.dev/docusaurus-plugins/plugins/docusaurus-plugin-scripts#moving-from-the-standalone-packages'
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -1781,8 +1782,8 @@ packages:
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
-  '@tanstack/eslint-plugin-query@5.108.7':
-    resolution: {integrity: sha512-acjT5n+B2hEy9tFcdMfOwldVh/qwlwocux+XeSRurxcIfhkclzhEVybYTx0casD8AkSNa6Blsjii4qe2faOr6A==}
+  '@tanstack/eslint-plugin-query@5.108.9':
+    resolution: {integrity: sha512-rrujhkb+jY5GO1ugGNXBvLokbSQLu9nswvz9bJFmNsseu2ii7fTSDL/tHwPuHZKP4B3567vqomLRo1WjVSYb+Q==}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: ^5.6.0 || ^6.0.0 || ^7.0.0
@@ -8716,7 +8717,7 @@ snapshots:
       postcss: 8.5.35
       tailwindcss: 4.3.5
 
-  '@tanstack/eslint-plugin-query@5.108.7(eslint@9.39.2(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.8.2)':
+  '@tanstack/eslint-plugin-query@5.108.9(eslint@9.39.2(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.8.2)':
     dependencies:
       '@typescript-eslint/utils': 8.75.0(eslint@9.39.2(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.8.2)
       eslint: 9.39.2(jiti@2.7.0)(supports-color@8.1.1)
