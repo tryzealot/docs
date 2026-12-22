@@ -27,11 +27,11 @@ importers:
         specifier: ^1.6.6
         version: 1.6.6
       '@tanstack/react-query':
-        specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.2.14)(react@19.0.0)
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.2.14)(react@19.0.0)
       '@tanstack/react-query-devtools':
         specifier: ^5.108.7
-        version: 5.108.7(@tanstack/react-query@5.108.7(@types/react@19.2.14)(react@19.0.0))(@types/react@19.2.14)(react@19.0.0)
+        version: 5.108.7(@tanstack/react-query@5.108.9(@types/react@19.2.14)(react@19.0.0))(@types/react@19.2.14)(react@19.0.0)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1349,6 +1349,7 @@ packages:
 
   '@gracefullight/docusaurus-plugin-microsoft-clarity@1.0.0':
     resolution: {integrity: sha512-tOFMgF8GdWL4VgdkuPiT/mDYbi4GgtOpq4hVWCg4O3XfSUd7TNGSrzNXnLiOzcO64gQSrBMpB3aQwIpi4gshdw==}
+    deprecated: 'Moved to @gracefullight/docusaurus-plugin-scripts (use the "clarity" key or the /clarity subpath); this package is no longer updated. Versions before 1.0.1 were released under the MIT license; 1.0.1 and the new package are MITNC-1.0. Guide: https://gracefullight.dev/docusaurus-plugins/plugins/docusaurus-plugin-scripts#moving-from-the-standalone-packages'
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -1797,6 +1798,9 @@ packages:
   '@tanstack/query-core@5.108.7':
     resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
 
+  '@tanstack/query-core@5.108.9':
+    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
+
   '@tanstack/query-devtools@5.108.7':
     resolution: {integrity: sha512-DgiE1iKQII3hkONq63F44HsZr+QJ0O/TZSyECP55onl/t5KiiOqjJP7r0sJwBH9UKAOVbZf7ezp4DjIf/VgkKA==}
 
@@ -1810,8 +1814,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/react-query@5.108.7':
-    resolution: {integrity: sha512-vM3UWn7Q+0GYWrYl3ijwJMr6M77tbZfxNZjnsgT2yYAbr3D5jL7JqfLS/yWCICeAc3TWLCIvshTxH0i3+vqL5A==}
+  '@tanstack/react-query@5.108.9':
+    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -8732,6 +8736,8 @@ snapshots:
 
   '@tanstack/query-core@5.108.7': {}
 
+  '@tanstack/query-core@5.108.9': {}
+
   '@tanstack/query-devtools@5.108.7':
     dependencies:
       '@kobalte/core': 0.13.15(solid-js@1.9.21)
@@ -8745,17 +8751,17 @@ snapshots:
       solid-transition-group: 0.2.3(solid-js@1.9.21)
       superjson: 2.2.7
 
-  '@tanstack/react-query-devtools@5.108.7(@tanstack/react-query@5.108.7(@types/react@19.2.14)(react@19.0.0))(@types/react@19.2.14)(react@19.0.0)':
+  '@tanstack/react-query-devtools@5.108.7(@tanstack/react-query@5.108.9(@types/react@19.2.14)(react@19.0.0))(@types/react@19.2.14)(react@19.0.0)':
     dependencies:
       '@tanstack/query-devtools': 5.108.7
-      '@tanstack/react-query': 5.108.7(@types/react@19.2.14)(react@19.0.0)
+      '@tanstack/react-query': 5.108.9(@types/react@19.2.14)(react@19.0.0)
       react: 19.0.0
     optionalDependencies:
       '@types/react': 19.2.14
 
-  '@tanstack/react-query@5.108.7(@types/react@19.2.14)(react@19.0.0)':
+  '@tanstack/react-query@5.108.9(@types/react@19.2.14)(react@19.0.0)':
     dependencies:
-      '@tanstack/query-core': 5.108.7
+      '@tanstack/query-core': 5.108.9
       react: 19.0.0
     optionalDependencies:
       '@types/react': 19.2.14
