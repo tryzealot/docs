@@ -1000,7 +1000,7 @@
     "message": "解析更快，占用更低"
   },
   "pro.performance.description": {
-    "message": "全新构造的应用解析引擎 AppInfo 让安装包分析快得多。在 Ruby 4.0 基准中最高提升 154.6 倍，平均 26.3 倍；对象分配平均减少 98.2%，真实上传中内存占用和对象分配也明显下降。"
+    "message": "全新构造的应用解析引擎 AppInfo 让安装包分析快得多。在 Ruby 4.0 基准中最高提升 139.2 倍，平均 26.8 倍；对象分配平均减少 98.3%，真实上传中内存占用和对象分配也明显下降。"
   },
   "pro.future.title": {
     "message": "更多权益正在准备中"
@@ -1048,7 +1048,7 @@
     "message": "纯 Ruby 与 Ruby 原生扩展在 Ruby 4.0.10 上的对比。相同的 Ruby API、相同的样本，放在一起测量。"
   },
   "pro.benchmark.headline": {
-    "message": "同一台机器上，4 MB 的 Android APK 从约 1.6 秒降到约 10 毫秒。对象分配从数百万降到几十个。"
+    "message": "同一台机器上，4 MB 的 Android APK 从约 1.0 秒降到约 7 毫秒。对象分配从数百万降到几十个。"
   },
   "pro.benchmark.table.package": {
     "message": "安装包"
@@ -1072,7 +1072,7 @@
     "message": "这些数字怎么测出来的"
   },
   "pro.benchmark.method.body": {
-    "message": "Ruby 4.0.10 快照，5 次预热、30 次测量，每个样本记录中位数。Ruby 原生扩展保持与纯 Ruby gem 相同的 API，应用无需改动。12 个样本中最高 154.6 倍、平均 26.3 倍。"
+    "message": "Ruby 4.0.10 快照，5 次预热、30 次测量，每个样本记录中位数。Ruby 原生扩展保持与纯 Ruby gem 相同的 API，应用无需改动。12 个样本中最高 139.2 倍、平均 26.8 倍。"
   },
   "pro.benchmark.caveat.title": {
     "message": "怎么理解这些数字"

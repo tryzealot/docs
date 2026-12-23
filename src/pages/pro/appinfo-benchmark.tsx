@@ -36,8 +36,8 @@ export default function AppinfoBenchmarkPage(): ReactNode {
           </p>
           <p className="m-0 w-full text-base leading-relaxed text-[var(--ifm-font-color-base)]">
             <Translate id="pro.benchmark.headline">
-              On this machine a 4 MB Android APK went from about 1.6 seconds to
-              about 10 milliseconds. Object allocations fell from millions to
+              On this machine a 4 MB Android APK went from about 1.0 seconds to
+              about 7 milliseconds. Object allocations fell from millions to
               dozens.
             </Translate>
           </p>
@@ -125,7 +125,7 @@ export default function AppinfoBenchmarkPage(): ReactNode {
               A Ruby 4.0.10 snapshot with 5 warmup and 30 measured iterations
               per fixture. The Ruby Native Extension keeps the same Ruby API as
               the pure-Ruby gem, so no application changes are needed. The
-              native extension was up to 154.6× and 26.3× on average across all
+              native extension was up to 139.2× and 26.8× on average across all
               12 fixtures.
             </Translate>
           </p>
