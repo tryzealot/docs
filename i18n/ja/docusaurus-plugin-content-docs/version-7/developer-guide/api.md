@@ -8,7 +8,7 @@ API には `REST API` と `GraphQL` の 2 種類があります。
 
 現在の API バージョンは `1.x` です。Zealot と連携する際の推奨手段です。バージョン 1 では、クライアント側で URL パスに `v1` を含める必要はありません。
 
-[API ドキュメント](/api/v1/ja)を開く。
+[API ドキュメント](/api/v1)を開く。
 
 ### 認証 {#authentication}
 

@@ -94,23 +94,14 @@ const config: Config = {
     ],
 
     [
-      "redocusaurus",
-      /** @type {import('redocusaurus').PresetOptions} */
+      require.resolve("./src/presets/redocusaurus-i18n.js"),
       {
-        specs: [
-          {
-            spec: "openapi_v1_en.json",
-            route: "/api/v1/en",
-          },
-          {
-            spec: "openapi_v1_zh-Hans.json",
-            route: "api/v1/zh-Hans",
-          },
-          {
-            spec: "openapi_v1_ja.json",
-            route: "/api/v1/ja",
-          },
-        ],
+        route: "/api/v1",
+        specsByLocale: {
+          en: "openapi_v1_en.json",
+          "zh-Hans": "openapi_v1_zh-Hans.json",
+          ja: "openapi_v1_ja.json",
+        },
         theme: {
           primaryColor: "#1890ff",
         },
