@@ -9,7 +9,7 @@ Use the [Discord Webhooks Guide](https://birdie0.github.io/discord-webhooks-guid
 ## Prerequisites
 
 - A webhook has been created in Discord and its native URL (`https://discord.com/api/webhooks/...`) saved.
-- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/next/user-guide/webhooks) for general setup.
+- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/user-guide/webhooks) for general setup.
 
 ## Steps
 
@@ -22,7 +22,7 @@ Use the [Discord Webhooks Guide](https://birdie0.github.io/discord-webhooks-guid
 
 Discord accepts these top-level fields in a webhook body: `content` (plain text, up to 2000 characters), `embeds` (an array of embed objects), `poll`, `tts`, `allowed_mentions`, plus `username` and `avatar_url` to override the sender. A request must contain at least one of `content`, `embeds`, `poll` or an attachment. Each embed can carry `title`, `url`, `description`, `color` (a decimal number), `fields`, `author`, `thumbnail`, `image`, `footer` and `timestamp`. See the [Discord Webhooks Guide](https://birdie0.github.io/discord-webhooks-guide) for the complete structure.
 
-Templates use `@key` or `{{key}}` placeholders. Values are JSON-escaped before insertion, so the rendered `Body` must still be a valid JSON object. Available keys are listed under [Custom payload](/docs/next/user-guide/webhooks#custom-payload).
+Templates use `@key` or `{{key}}` placeholders. Values are JSON-escaped before insertion, so the rendered `Body` must still be a valid JSON object. Available keys are listed under [Custom payload](/docs/user-guide/webhooks#custom-payload).
 
 ### Text message
 

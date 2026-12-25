@@ -11,5 +11,5 @@
 
 我们将会从如下指南帮助准备和部署本地 Zealot 开发环境：
 
-- [VSCode devcontainer 开发部署](/docs/contributing-guide/local-development/devcontainer) （**简单便捷，强烈推荐**）
-- [源代码部署](/docs/contributing-guide/local-development/source-code)
+- [VSCode devcontainer 开发部署](/docs/4.7.1/contributing-guide/local-development/devcontainer) （**简单便捷，强烈推荐**）
+- [源代码部署](/docs/4.7.1/contributing-guide/local-development/source-code)

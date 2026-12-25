@@ -44,7 +44,7 @@ To use organization subdomains, configure:
 - a wildcard TLS certificate covering both `<base-host>` and `*.<base-host>` (or a certificate with equivalent SANs);
 - a reverse proxy that forwards the original `Host` header unchanged — do not rewrite `acme.zealot.example.com` to the base host.
 
-For `www` handling, host/path fallback and post-downgrade 404 behavior, see [Organizations and roles](/docs/next/user-guide/organizations).
+For `www` handling, host/path fallback and post-downgrade 404 behavior, see [Organizations and roles](/docs/user-guide/organizations).
 
 ## Database configuration
 

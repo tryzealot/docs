@@ -6,7 +6,7 @@ sidebar_label: "权限矩阵"
 
 ## 适用场景
 
-想知道某个具体动作谁能执行时，查下面的表格。表中的「有效角色」不是固定的账号标签，它按[组织与角色](/docs/next/user-guide/organizations)里描述的规则解析，并会叠加[应用协作者](/docs/next/user-guide/collaborators)的授权。
+想知道某个具体动作谁能执行时，查下面的表格。表中的「有效角色」不是固定的账号标签，它按[组织与角色](/docs/user-guide/organizations)里描述的规则解析，并会叠加[应用协作者](/docs/user-guide/collaborators)的授权。
 
 ## 角色说明
 

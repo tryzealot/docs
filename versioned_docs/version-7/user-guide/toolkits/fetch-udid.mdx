@@ -1,0 +1,40 @@
+---
+sidebar_label: "Fetch UDID"
+---
+
+# Fetch an iOS device UDID
+
+## When this applies
+
+To register an iOS or iPadOS device for Ad-Hoc testing you first need its UDID. Toolbox → Fetch UDID obtains the UDID and shows which apps the device can install. Apple silicon macOS uses the same entry point. The flow works in any sign-in state, including guest mode.
+
+## Prerequisites
+
+- Open the page on an iOS device. On a computer you are prompted to scan a QR code with your phone.
+- The device can reach your Zealot service.
+- To see the Register to Apple Developer action, a system admin must have configured an Apple Developer account; see [Apple Team](/docs/user-guide/administrator/apple-team).
+
+## Steps
+
+1. On the device, open Toolbox → Fetch UDID and choose Fetch your UDID now. This opens `/udid/install` and downloads a temporary profile.
+2. The profile may be shown as Unsigned or Not Verified. That is normal and does not block installation.
+3. Open the downloaded profile in Settings and install it. The browser opens `/udid/retrieve` with the result, and the system removes the profile automatically.
+4. Read the resulting state and copy the UDID or register the device as appropriate.
+
+## Three result states
+
+| State | What the page shows | Action |
+| --- | --- | --- |
+| New device | A prompt to copy the UDID; no registration form | Copy the UDID for your administrator |
+| New device eligible for Apple Developer registration | A registration form with device name and Apple team, plus a Register button per configured team | Enter a name and submit, or register to one team directly |
+| Already registered | No Register action; instead Related Apple Developers and related apps | Open a related app to install it |
+
+Device stats (channel count, upload count, Apple Developer count), device metadata and related apps appear on the new-device and already-registered pages. Metadata values are copyable: UDID, device name, platform, model, product, version, serial, status and registration time.
+
+:::tip
+Registering to Apple Developer only adds the device under the account's Devices list. To actually install an Ad-Hoc app, the device must also be added to the matching Ad-Hoc profile; the app then needs to be signed and packaged again before upload.
+:::
+
+## Expected result
+
+You have the device UDID, know whether it is already registered, and can register a new device to the right Apple Developer team when one is configured.

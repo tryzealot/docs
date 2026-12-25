@@ -8,7 +8,7 @@ Zealot Pro unlocks multi-organization isolation, faster native app package analy
 
 :::tip Where to try
 
-Try Zealot Pro on the [hosted Pro demo](https://tryzealot.ews.im), or use the free self-hosted [Community Edition](/docs/next/self-hosted).
+Try Zealot Pro on the [hosted Pro demo](https://tryzealot.ews.im), or use the free self-hosted [Community Edition](/docs/self-hosted).
 
 :::
 
@@ -54,7 +54,7 @@ The supported commercial path is the official Docker image.
 
 Manual source installs are best-effort only and are not part of the commercial support promise.
 
-If you use organization subdomains in Pro, the canonical `ZEALOT_DOMAIN` base host, real wildcard DNS/TLS, and a `Host`-preserving reverse proxy are prerequisites; see [Environment Variables](/docs/next/self-hosted/configuration/environment-variables) and [Organizations and roles](/docs/next/user-guide/organizations).
+If you use organization subdomains in Pro, the canonical `ZEALOT_DOMAIN` base host, real wildcard DNS/TLS, and a `Host`-preserving reverse proxy are prerequisites; see [Environment Variables](/docs/self-hosted/configuration/environment-variables) and [Organizations and roles](/docs/user-guide/organizations).
 
 ## 3. Activation and Automatic Renewal
 

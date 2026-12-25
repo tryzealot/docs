@@ -13,15 +13,6 @@ try {
   // No .env file (CI / deploy previews): rely on the shell environment.
 }
 
-const isDev = process.env.NODE_ENV === "development";
-
-const isDeployPreview =
-  !!process.env.NETLIFY && process.env.CONTEXT === "deploy-preview";
-
-// Netlify branch deploy like "docusaurus-v2"
-const isBranchDeploy =
-  !!process.env.NETLIFY && process.env.CONTEXT === "branch-deploy";
-
 /** @type {Array<string>} */
 const versions = require("./versions.json");
 
@@ -83,10 +74,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: "https://github.com/tryzealot/docs/tree/main/",
-          lastVersion:
-            isDev || isDeployPreview || isBranchDeploy
-              ? "current"
-              : getLastVersion(),
+          lastVersion: getLastVersion(),
           versions: {
             current: {
               label: `${getNextVersionName()} 🚧`,

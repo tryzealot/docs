@@ -7,7 +7,7 @@ A Slack channel needs build notifications and you already have the channel's Inc
 ## Prerequisites
 
 - An Incoming Webhook has been created in Slack and its URL saved.
-- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/next/user-guide/webhooks) for general setup.
+- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/user-guide/webhooks) for general setup.
 
 ## Steps
 

@@ -8,7 +8,7 @@ Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台�
 
 :::tip 在哪里体验
 
-在[托管 Pro demo](https://tryzealot.ews.im)上体验 Zealot Pro，或使用免费自托管的[社区版](/docs/next/self-hosted)。
+在[托管 Pro demo](https://tryzealot.ews.im)上体验 Zealot Pro，或使用免费自托管的[社区版](/docs/self-hosted)。
 
 :::
 
@@ -54,7 +54,7 @@ docker compose up -d
 
 手工源码安装仅为尽力而为，不属于商用支持承诺。
 
-如果在 Pro 中使用组织子域名，规范的 `ZEALOT_DOMAIN` 主站域名、真实通配 DNS/TLS 与保留 `Host` 头的反向代理是必要前提；见[环境变量](/docs/next/self-hosted/configuration/environment-variables)与[组织与角色](/docs/next/user-guide/organizations)。
+如果在 Pro 中使用组织子域名，规范的 `ZEALOT_DOMAIN` 主站域名、真实通配 DNS/TLS 与保留 `Host` 头的反向代理是必要前提；见[环境变量](/docs/self-hosted/configuration/environment-variables)与[组织与角色](/docs/user-guide/organizations)。
 
 ## 3. 激活与自动续订
 

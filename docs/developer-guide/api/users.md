@@ -5,7 +5,7 @@ sidebar_label: "Users"
 # User API
 
 :::note
-Global roles are `member` and `admin`. `developer` is a legacy value: the API rejects it on write and normalizes it to `member` on read. Per-app `developer` grants are managed through [application collaborators](/docs/next/user-guide/collaborators).
+Global roles are `member` and `admin`. `developer` is a legacy value: the API rejects it on write and normalizes it to `member` on read. Per-app `developer` grants are managed through [application collaborators](/docs/user-guide/collaborators).
 :::
 
 ## User List

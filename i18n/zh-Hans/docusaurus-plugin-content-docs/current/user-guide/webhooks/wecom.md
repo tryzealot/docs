@@ -7,7 +7,7 @@
 ## 前提
 
 - 已在企业微信群添加机器人并拿到网络钩子URL。
-- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见 [网络钩子主文档](/docs/next/user-guide/webhooks)。
+- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见 [网络钩子主文档](/docs/user-guide/webhooks)。
 
 ## 步骤
 

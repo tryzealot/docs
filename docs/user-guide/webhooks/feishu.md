@@ -8,7 +8,7 @@ A Lark (Feishu) group has a custom bot and should receive Zealot build notificat
 
 - A custom bot has been added to the group and its webhook URL saved.
 - Because of Lark's receiving restrictions, a keyword or IP allowlist is recommended as well.
-- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/next/user-guide/webhooks) for general setup.
+- The app is not archived, and you have an effective `developer` role or higher on it or are a system admin. See the [main webhook page](/docs/user-guide/webhooks) for general setup.
 
 ## Steps
 

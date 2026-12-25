@@ -9,7 +9,7 @@ Discord 频道需要接收版本通知，且已经有该频道的 Incoming Webho
 ## 前提
 
 - 已在 Discord 创建网络钩子，并拿到原生 URL（`https://discord.com/api/webhooks/...`）。
-- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见[网络钩子主文档](/docs/next/user-guide/webhooks)。
+- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见[网络钩子主文档](/docs/user-guide/webhooks)。
 
 ## 步骤
 
@@ -22,7 +22,7 @@ Discord 频道需要接收版本通知，且已经有该频道的 Incoming Webho
 
 Discord 网络钩子的请求体支持这些顶层字段：`content`（纯文本，最多 2000 字符）、`embeds`（嵌入对象数组）、`poll`、`tts`、`allowed_mentions`，另有 `username` 和 `avatar_url` 用于覆盖发送者名称与头像。一个请求至少要包含 `content`、`embeds`、`poll` 或附件之一。每个 embed 可以带 `title`、`url`、`description`、`color`（十进制数字）、`fields`、`author`、`thumbnail`、`image`、`footer` 和 `timestamp`。完整结构见[非官方文档 Discord Webhooks Guide](https://birdie0.github.io/discord-webhooks-guide)。
 
-模板使用 `@key` 或 `{{key}}` 占位符。值会以 JSON 转义后插入，因此渲染后的 `Body` 必须仍是合法 JSON 对象。可用字段见[网络钩子主文档的自定义消息体](/docs/next/user-guide/webhooks#custom-payload)一节。
+模板使用 `@key` 或 `{{key}}` 占位符。值会以 JSON 转义后插入，因此渲染后的 `Body` 必须仍是合法 JSON 对象。可用字段见[网络钩子主文档的自定义消息体](/docs/user-guide/webhooks#custom-payload)一节。
 
 ### 文本消息
 
