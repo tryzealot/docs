@@ -28,13 +28,20 @@
 - `CVE-2026-144270`（中危）修复类型接口的授权判断错误，导致可读取不属于自己应用的渠道密钥。
 - `CVE-2026-144271`（中危）修复应用接口的授权判断错误，导致 member 用户可创建本无权创建的应用。
 - `API` 在应用、类型、渠道、版本、协作者和调试文件上强制执行 fail-closed 授权（`verify_authorized`、`show?` 以及保存前校验）。
-- `API` GraphQL 查询现在要求有效的 Bearer Token，并通过 Pundit 授权。
+- `API` GraphQL 查询现在要求有效的 Bearer Token，携带租户上下文执行 Pundit 授权，并移除无效的字段级授权钩子。
 - `API` 修复下载接口密码绕过。
+- `API` 调试文件存在性查询（`GET /api/debug_files/exists/binary` 与 `GET /api/debug_files/exists/uuid`）现在强制要求传入 `channel_key`、限定在渠道所属应用范围内，并改用标准序列化结构返回（不再暴露内部原始列）。
+- `Web` 全站浏览器控制器默认开启 CSRF 防护（`protect_from_forgery`），仅对非浏览器端点（`/graphql` 与 `POST /udid/retrieve`）保留显式豁免。
+- `Web` 强制 `Collaborator`、`Channel`、`Scheme`、`Release`、`DebugFile` 创建后归属键不可变，封堵跨应用协作者篡改与跨类型渠道迁移。
+- `Web` 加固 UDID 注册模块：`GET /udid/:udid` 对非系统管理员仅展示无状态 URL 参数，不再查询或泄露 `Device` 与 `AppleTeam` 数据；`POST /udid/:udid/register` 现在要求系统管理员授权。
+- `Web` 补全拆解（Teardown）创建时的授权校验，命中已有 checksum 记录时不再覆写原归属用户或应用。
+- `Web` 将只读配置与 Demo 模式敏感配置的可编辑性校验下沉到 `Setting` 模型与策略层，封堵 `PATCH /admin/settings/:id` 绕过。
+- `Web` 渠道密码不再作为渠道 `/versions`、`/branches`、`/release_types` 页面的访问授权放行条件。
 - `Webhook` 通过用安全的载荷构建器与校验器替换内联 `jb` 渲染，修复模板 RCE。
 
 #### 新增
 
-- `Web/API` 新增组织功能。应用和调试元数据现在归属于组织，权限通过组织角色（`member`、`developer`、`admin`、`owner`）解析，并叠加在原有的应用协作者之上。社区版运行单个隐式默认组织。
+- `Web/API` 新增可插拔的组织架构。社区版运行单个隐式默认组织，Zealot Pro 在此基础上提供多组织工作区以及叠加在应用协作者之上的组织角色（`member`、`developer`、`admin`、`owner`）。
 - `Web` 全新界面：应用感知的多级侧边栏、自动面包屑、亮/暗主题设置、响应式移动端表格、应用活动快捷筛选，以及本地化的确认弹窗。
 - `Web` 新增日语（`ja`）本地化。
 - `Web/API` 新增 Android APK v2/v3 签名校验。
@@ -57,6 +64,7 @@
 #### 变更
 
 - `Permissions` 遗留的全局 `developer` 账号会在 7.0 首次启动时转换成应用级 `developer` 授权；可用 `zealot:permissions:backfill DRY_RUN=1` 预览，或设置 `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off` 跳过。
+- `API` 不兼容变更：使用 `GET /api/debug_files/exists/binary` 或 `GET /api/debug_files/exists/uuid` 的 CI 与崩溃符号化脚本现在必须补传 `channel_key`。
 - `Web` 网络钩子现在通过 `WebHookService` 门面执行。
 - `API` 版本上传现在通过统一的 `ReleaseUploadService` 解析上下文执行。
 - `Development` Ruby 升级到 4.0，Rails 升级到 8.1。

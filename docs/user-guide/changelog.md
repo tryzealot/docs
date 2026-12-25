@@ -28,13 +28,20 @@ Full [commit changes][7.0.0].
 - `CVE-2026-144270` (Medium) Fixed an incorrect authorization check in the scheme API that exposed the channel keys of apps the caller does not belong to.
 - `CVE-2026-144271` (Medium) Fixed an incorrect authorization check in the apps API that let a member create apps they were not allowed to create.
 - `API` Enforced fail-closed authorization (`verify_authorized`, `show?`, and pre-save checks) across apps, schemes, channels, releases, collaborators, and debug files.
-- `API` GraphQL queries now require a valid Bearer token and run through Pundit authorization.
+- `API` GraphQL queries now require a valid Bearer token, enforce Pundit authorization with tenant context, and remove dead field-level authorization hooks.
 - `API` Fixed a download endpoint password bypass.
+- `API` Debug-file existence lookups (`GET /api/debug_files/exists/binary` and `GET /api/debug_files/exists/uuid`) now require `channel_key`, are scoped to the channel's app, and return the standard serialized debug-file payload instead of raw internal columns.
+- `Web` Enabled CSRF protection (`protect_from_forgery`) by default across browser controllers, leaving explicit opt-outs only for non-browser endpoints (`/graphql` and `POST /udid/retrieve`).
+- `Web` Made ownership keys immutable after creation (`Collaborator`, `Channel`, `Scheme`, `Release`, and `DebugFile`), preventing cross-app collaborator reassignment and cross-scheme channel moves.
+- `Web` Hardened the UDID enrollment module: `GET /udid/:udid` renders only stateless query parameters for non-admin visitors without querying `Device` or `AppleTeam` data, and `POST /udid/:udid/register` now requires System Admin authorization.
+- `Web` Enforced authorization on teardown creation and prevented checksum-matched uploads from overwriting an existing record's owner or app.
+- `Web` Moved readonly and demo-mode sensitive setting editability checks into the `Setting` model and policy so `PATCH /admin/settings/:id` cannot bypass them.
+- `Web` Stopped treating a channel password as an access grant on channel `/versions`, `/branches`, and `/release_types` views.
 - `Webhook` Prevented a template RCE by replacing inline `jb` rendering with a safe payload builder and validator.
 
 #### Added
 
-- `Web/API` Added organizations. Apps and debug metadata now belong to an organization, and permissions resolve through an organization role (`member`, `developer`, `admin`, `owner`) layered on top of per-app collaborators. Community Edition runs a single implicit default organization.
+- `Web/API` Added pluggable organization architecture. Community Edition runs a single implicit default organization, while Zealot Pro adds multi-organization workspaces with organization roles (`member`, `developer`, `admin`, `owner`) layered on top of per-app collaborators.
 - `Web` New interface: app-aware multi-level sidebar, automatic breadcrumbs, light/dark theme settings, responsive mobile tables, app activity quick filters, and localized confirmation dialogs.
 - `Web` Added Japanese (`ja`) localization.
 - `Web/API` Added Android APK signature scheme v2/v3 verification.
@@ -57,6 +64,7 @@ Full [commit changes][7.0.0].
 #### Changed
 
 - `Permissions` Legacy global `developer` accounts are converted into per-app `developer` grants on the first start of 7.0; preview the conversion with `zealot:permissions:backfill DRY_RUN=1` or skip it with `ZEALOT_LEGACY_DEVELOPER_BACKFILL=off`.
+- `API` Breaking: CI and crash-symbolication callers using `GET /api/debug_files/exists/binary` or `GET /api/debug_files/exists/uuid` must now pass `channel_key`.
 - `Web` Web hooks now go through a `WebHookService` facade.
 - `API` Release uploads now run through a single `ReleaseUploadService` parse context.
 - `Development` Ruby upgraded to 4.0 and Rails upgraded to 8.1.
