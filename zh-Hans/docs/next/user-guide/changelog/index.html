@@ -6,7 +6,7 @@
 <title data-rh="true">变更日志 | Zealot</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://zealot.ews.im/zh-Hans/docs/next/user-guide/changelog"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="变更日志 | Zealot"><meta data-rh="true" name="description" content="所有用户必须立即升级到 7.0.0 或更高版本。5.3.0 到 6.2.2 的版本存在高危和中危问题：应用包解析中的 Zip-Slip 路径穿越可能导致远程代码执行，协作者、版本、类型和应用接口存在授权缺失或判断错误，下载接口存在密码绕过，GraphQL 认证与 Pundit 授权也存在缺陷。详见下方 7.0.0 的安全条目。"><meta data-rh="true" property="og:description" content="所有用户必须立即升级到 7.0.0 或更高版本。5.3.0 到 6.2.2 的版本存在高危和中危问题：应用包解析中的 Zip-Slip 路径穿越可能导致远程代码执行，协作者、版本、类型和应用接口存在授权缺失或判断错误，下载接口存在密码绕过，GraphQL 认证与 Pundit 授权也存在缺陷。详见下方 7.0.0 的安全条目。"><link data-rh="true" rel="icon" href="/zh-Hans/img/zealot.png"><link data-rh="true" rel="canonical" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/changelog"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/changelog" hreflang="en"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/zh-Hans/docs/next/user-guide/changelog" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/next/user-guide/changelog" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"参考文档","item":"https://zealot.ews.im/zh-Hans/docs/next/category/reference"},{"@type":"ListItem","position":2,"name":"变更日志","item":"https://zealot.ews.im/zh-Hans/docs/next/user-guide/changelog"}]}</script><link rel="preconnect" href="https://www.clarity.ms">
 <script>!function(e,t,n,c,r,a,i){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},(a=t.createElement(c)).async=1,a.src="https://www.clarity.ms/tag/mgce1iwvr4",(i=t.getElementsByTagName(c)[0]).parentNode.insertBefore(a,i)}(window,document,"clarity","script")</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer="defer"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.c0c0fbec.css">
-<script src="/zh-Hans/assets/js/runtime~main.b8be5d10.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.b92efef5.js" defer="defer"></script>
 <script src="/zh-Hans/assets/js/main.74bd1abe.js" defer="defer"></script>
 </head>
 <body>
@@ -28,13 +28,20 @@
 <li class=""><code>CVE-2026-144270</code>（中危）修复类型接口的授权判断错误，导致可读取不属于自己应用的渠道密钥。</li>
 <li class=""><code>CVE-2026-144271</code>（中危）修复应用接口的授权判断错误，导致 member 用户可创建本无权创建的应用。</li>
 <li class=""><code>API</code> 在应用、类型、渠道、版本、协作者和调试文件上强制执行 fail-closed 授权（<code>verify_authorized</code>、<code>show?</code> 以及保存前校验）。</li>
-<li class=""><code>API</code> GraphQL 查询现在要求有效的 Bearer Token，并通过 Pundit 授权。</li>
+<li class=""><code>API</code> GraphQL 查询现在要求有效的 Bearer Token，携带租户上下文执行 Pundit 授权，并移除无效的字段级授权钩子。</li>
 <li class=""><code>API</code> 修复下载接口密码绕过。</li>
+<li class=""><code>API</code> 调试文件存在性查询（<code>GET /api/debug_files/exists/binary</code> 与 <code>GET /api/debug_files/exists/uuid</code>）现在强制要求传入 <code>channel_key</code>、限定在渠道所属应用范围内，并改用标准序列化结构返回（不再暴露内部原始列）。</li>
+<li class=""><code>Web</code> 全站浏览器控制器默认开启 CSRF 防护（<code>protect_from_forgery</code>），仅对非浏览器端点（<code>/graphql</code> 与 <code>POST /udid/retrieve</code>）保留显式豁免。</li>
+<li class=""><code>Web</code> 强制 <code>Collaborator</code>、<code>Channel</code>、<code>Scheme</code>、<code>Release</code>、<code>DebugFile</code> 创建后归属键不可变，封堵跨应用协作者篡改与跨类型渠道迁移。</li>
+<li class=""><code>Web</code> 加固 UDID 注册模块：<code>GET /udid/:udid</code> 对非系统管理员仅展示无状态 URL 参数，不再查询或泄露 <code>Device</code> 与 <code>AppleTeam</code> 数据；<code>POST /udid/:udid/register</code> 现在要求系统管理员授权。</li>
+<li class=""><code>Web</code> 补全拆解（Teardown）创建时的授权校验，命中已有 checksum 记录时不再覆写原归属用户或应用。</li>
+<li class=""><code>Web</code> 将只读配置与 Demo 模式敏感配置的可编辑性校验下沉到 <code>Setting</code> 模型与策略层，封堵 <code>PATCH /admin/settings/:id</code> 绕过。</li>
+<li class=""><code>Web</code> 渠道密码不再作为渠道 <code>/versions</code>、<code>/branches</code>、<code>/release_types</code> 页面的访问授权放行条件。</li>
 <li class=""><code>Webhook</code> 通过用安全的载荷构建器与校验器替换内联 <code>jb</code> 渲染，修复模板 RCE。</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_oMxn" id="新增">新增<a href="#新增" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h4>
 <ul>
-<li class=""><code>Web/API</code> 新增组织功能。应用和调试元数据现在归属于组织，权限通过组织角色（<code>member</code>、<code>developer</code>、<code>admin</code>、<code>owner</code>）解析，并叠加在原有的应用协作者之上。社区版运行单个隐式默认组织。</li>
+<li class=""><code>Web/API</code> 新增可插拔的组织架构。社区版运行单个隐式默认组织，Zealot Pro 在此基础上提供多组织工作区以及叠加在应用协作者之上的组织角色（<code>member</code>、<code>developer</code>、<code>admin</code>、<code>owner</code>）。</li>
 <li class=""><code>Web</code> 全新界面：应用感知的多级侧边栏、自动面包屑、亮/暗主题设置、响应式移动端表格、应用活动快捷筛选，以及本地化的确认弹窗。</li>
 <li class=""><code>Web</code> 新增日语（<code>ja</code>）本地化。</li>
 <li class=""><code>Web/API</code> 新增 Android APK v2/v3 签名校验。</li>
@@ -57,6 +64,7 @@
 <h4 class="anchor anchorTargetStickyNavbar_oMxn" id="变更">变更<a href="#变更" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h4>
 <ul>
 <li class=""><code>Permissions</code> 遗留的全局 <code>developer</code> 账号会在 7.0 首次启动时转换成应用级 <code>developer</code> 授权；可用 <code>zealot:permissions:backfill DRY_RUN=1</code> 预览，或设置 <code>ZEALOT_LEGACY_DEVELOPER_BACKFILL=off</code> 跳过。</li>
+<li class=""><code>API</code> 不兼容变更：使用 <code>GET /api/debug_files/exists/binary</code> 或 <code>GET /api/debug_files/exists/uuid</code> 的 CI 与崩溃符号化脚本现在必须补传 <code>channel_key</code>。</li>
 <li class=""><code>Web</code> 网络钩子现在通过 <code>WebHookService</code> 门面执行。</li>
 <li class=""><code>API</code> 版本上传现在通过统一的 <code>ReleaseUploadService</code> 解析上下文执行。</li>
 <li class=""><code>Development</code> Ruby 升级到 4.0，Rails 升级到 8.1。</li>
