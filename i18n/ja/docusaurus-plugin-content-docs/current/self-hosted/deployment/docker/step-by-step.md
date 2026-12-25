@@ -8,7 +8,7 @@ Docker を用いた手軽なデプロイ手順であり、[オンプレミスデ
 
 ## バージョン
 
-- 安定版（Stable） - 6.2.2/latest - `ghcr.io/tryzealot/zealot:latest`
+- 安定版（Stable） - 7.0.0/latest - `ghcr.io/tryzealot/zealot:latest`
 - ナイトリー版（Nightly） - develop - `ghcr.io/tryzealot/zealot:nightly` - `develop` ブランチのコミットごとにビルドされます。
 
 ## レジストリ
