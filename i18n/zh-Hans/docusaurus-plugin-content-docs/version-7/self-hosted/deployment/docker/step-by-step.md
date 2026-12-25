@@ -13,8 +13,6 @@ sidebar_label: "详细步骤"
 
 ## 镜像仓库
 
-> Docker hub [取消了免费组织计划](https://web.docker.com/rs/790-SSB-375/images/privatereposfaq.pdf)，不再同步更新推送。
-
 - Docker Container Registry: https://hub.docker.com/r/tryzealot/zealot/
 - Github Container Registry: https://github.com/tryzealot/zealot/pkgs/container/zealot (**推荐**)
 
@@ -225,7 +223,6 @@ volumes:
 :::note PostgreSQL 版本
 新安装使用 PostgreSQL 18，数据库存放在按版本划分的目录中。已有部署保留安装时的 PostgreSQL 版本；升级已有数据库需要单独做数据迁移。
 :::
-
 
 ## 已有部署升级 PostgreSQL
 

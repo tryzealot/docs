@@ -1,11 +1,5 @@
 # 变更日志
 
-:::danger
-
-所有用户必须立即升级到 `7.0.0` 或更高版本。`5.3.0` 到 `6.2.2` 的版本存在高危和中危问题：应用包解析中的 Zip-Slip 路径穿越可能导致远程代码执行，协作者、版本、类型和应用接口存在授权缺失或判断错误，下载接口存在密码绕过，GraphQL 认证与 Pundit 授权也存在缺陷。详见下方 `7.0.0` 的安全条目。
-
-:::
-
 ## 未发布
 
 :::tip
@@ -71,7 +65,6 @@
 - `Development` 前端迁移到 Vite、Tailwind CSS 和 daisyUI；移除旧的 AdminLTE 样式和未使用的 JavaScript。
 - `Development` 移除内置的数据库分析页面。
 - `Development` Docker 镜像改用 Alpine 的 musl 原生 gem 构建。
-
 
 ---
 

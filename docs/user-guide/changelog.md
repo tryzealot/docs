@@ -1,11 +1,5 @@
 # Changelog
 
-:::danger
-
-All users must upgrade to `7.0.0` or later immediately. Versions from `5.3.0` through `6.2.2` contain high and medium severity issues: a Zip-Slip path traversal in app-binary parsing that can lead to remote code execution, missing or incorrect authorization checks in the collaborators, releases, scheme, and apps APIs, a download endpoint password bypass, and GraphQL authentication and Pundit authorization gaps. See the security entries under `7.0.0` below.
-
-:::
-
 ## Unreleased
 
 :::tip
@@ -71,7 +65,6 @@ Full [commit changes][7.0.0].
 - `Development` Migrated the frontend to Vite, Tailwind CSS, and daisyUI; removed the legacy AdminLTE stylesheets and unused JavaScript.
 - `Development` Removed the built-in database analytics page.
 - `Development` Built Docker images from musl native gems for Alpine.
-
 
 ---
 
