@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Zealot",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Zealot ロゴ",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Self Hosted": {
+    "message": "セルフホスト",
+    "description": "Navbar item with label Self Hosted"
+  },
+  "item.label.Developer Guide": {
+    "message": "開発者ガイド",
+    "description": "Navbar item with label Developer Guide"
+  },
+  "item.label.User Guide": {
+    "message": "ユーザーガイド",
+    "description": "Navbar item with label User Guide"
+  },
+  "item.label.Donate": {
+    "message": "寄付",
+    "description": "Navbar item with label Donate"
+  }
+}

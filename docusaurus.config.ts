@@ -53,7 +53,7 @@ const config: Config = {
   favicon: "img/zealot.png",
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "zh-Hans"],
+    locales: ["en", "zh-Hans", "ja"],
   },
   markdown: {
     hooks: {
@@ -105,6 +105,10 @@ const config: Config = {
           {
             spec: "openapi_v1_zh-Hans.json",
             route: "api/v1/zh-Hans",
+          },
+          {
+            spec: "openapi_v1_ja.json",
+            route: "/api/v1/ja",
           },
         ],
         theme: {

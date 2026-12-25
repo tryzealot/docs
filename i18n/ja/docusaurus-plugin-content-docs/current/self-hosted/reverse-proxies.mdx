@@ -1,0 +1,277 @@
+# リバースプロキシ
+
+SSL 証明書の一元管理と配布、サービスの拡張、既存のゲートウェイサービスとの連携を容易にするため、
+ゲートウェイ向けのリバースプロキシ設定例をいくつか提供しています。
+
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<ThemedImage
+  alt="アーキテクチャ"
+  sources={{
+    light: useBaseUrl('/img/5.0.0/reverse-proxies-light.png'),
+    dark: useBaseUrl('/img/5.0.0/reverse-proxies-dark.png'),
+  }}
+/>
+
+## 事前準備
+
+リバースプロキシを設定するには、以下の情報をあらかじめ用意しておく必要があります。
+
+項目 | サンプル値 | 説明
+---|---|---
+ドメイン | zealot.example.com |
+リバースプロキシの IP アドレス | 172.16.56.1 |
+Zealot の IP アドレス | 172.16.56.100 | リバースプロキシからアクセス可能なアドレス<br />リバースプロキシと Zealot が同一ホスト上にある場合は `127.0.0.1` に変更します。
+Zealot の公開ポート | 8901 | リバースプロキシからアクセス可能なポート
+Zealot の内部ポート | 80 | 変更不要
+Let's Encrypt のメールアドレス | your-email@example.com |
+
+## Traefik
+
+[Traefik](https://doc.traefik.io/traefik/) はオープンソースのリバースプロキシおよびロードバランシングツールです。
+さまざまな Provider を利用してリバースプロキシへのアクセスや SSL の設定を行えます。
+
+### 設定
+
+使用する Provider の種類にかかわらず、中核となる設定項目は同じです。リバースプロキシサービスの設定は主に 3 つの要素（検出ポート番号、ルーティングルール（アクセスポート番号、ドメイン名のバインディング、SSL を含む））で構成されます。
+
+### Traefik サービス
+
+```mdx-code-block
+<Tabs groupId="yaml">
+<TabItem value="yaml">
+```
+
+```yaml
+entryPoints:
+  web:
+    address: ":80"
+
+  websecure:
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: your-email@example.com
+      storage: acme.json
+      httpChallenge:
+        entryPoint: web
+```
+
+```mdx-code-block
+</TabItem>
+<TabItem value="toml">
+```
+
+```toml
+[entryPoints]
+  [entryPoints.web]
+    address = ":80"
+
+  [entryPoints.websecure]
+    address = ":443"
+
+[certificatesResolvers.letsencrypt.acme]
+  email = "your-email@example.com"
+  storage = "acme.json"
+  [certificatesResolvers.letsencrypt.acme.httpChallenge]
+    # used during the challenge
+    entryPoint = "web"
+```
+
+```mdx-code-block
+</TabItem>
+<TabItem value="cli">
+```
+
+```bash
+--entrypoints.web.address=:80
+--entrypoints.websecure.address=:443
+
+--certificatesresolvers.letsencrypt.acme.email=your-email@example.com
+--certificatesresolvers.letsencrypt.acme.storage=acme.json
+--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+```
+
+```mdx-code-block
+</TabItem>
+</Tabs>
+```
+
+### Docker
+
+[Docker provider](https://doc.traefik.io/traefik/providers/docker/#configuration-examples) を有効にしてから、Docker Compose ファイルを編集します。
+
+```yaml title="docker-compose.yml"
+version: '3'
+services:
+  zealot:
+    <<: *defaults
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.zealot.loadbalancer.server.port=80"
+      - "traefik.http.routers.zealot.service=zealot"
+      - "traefik.http.routers.zealot.rule=Host(`zealot.example.com`)"
+      - "traefik.http.routers.zealot.tls=true"
+      - "traefik.http.routers.zealot.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.zealot.tls.domains[0].main=icyleaf.dev"
+      - "traefik.http.routers.zealot.tls.domains[0].sans=zealot.example.com"
+    # Comment port, no need to public
+    # ports:
+    #   - "8901:80"
+    network:
+      # Change the network what traefik service is
+      - traefik-services
+
+networks:
+  # Change the network what traefik service is
+  traefik-services:
+    external: true
+```
+
+Docker を使用したデプロイでは、通常 Traefik と Zealot サービスが同一マシンの同一 OS 上に配置される必要があり、
+マシンをまたいだ通信はできません。複数マシン構成の場合は、以下の 2 つの設定オプションを参照してください。
+
+### Consul
+
+[Consul provider](https://doc.traefik.io/traefik/providers/consul/) または [Consul Catalog provider](https://doc.traefik.io/traefik/providers/consul-catalog/) を有効にし、以下のキーと値を追加します。
+
+```shell
+consul kv put traefik/http/services/zealot/loadbalancer/server/port 5
+consul kv put traefik/http/routers/zealot/service zealot
+consul kv put traefik/http/routers/zealot/rule 'Host(`zealot.example.com`)'
+consul kv put traefik/http/routers/zealot/tls/certresolver letsencrypt
+consul kv put traefik/http/routers/zealot/tls/domains/0/main icyleaf.dev
+consul kv put traefik/http/routers/zealot/tls/domains/0/sans zealot.example.com
+```
+
+### Nomad
+
+[Nomad provider](https://doc.traefik.io/traefik/providers/nomad/) を有効にし、Nomad のバージョンが 1.3 以上であることを確認します。
+
+```hcl title="zealot.nomad"
+job "zealot" {
+  datacenters = ["dc1"]
+  type        = "service"
+
+  group "zealot" {
+    count = 1
+
+    network {
+      port  "http"{
+        static = 80
+      }
+    }
+
+    service {
+      name = "zealot-http"
+      provider = "nomad"
+      port = "http"
+    }
+
+    task "server" {
+      driver = "docker"
+      config {
+        image = "ghcr.io/tryzealot/zealot:nightly"
+        ports = ["http"]
+        args = [
+          - "traefik.http.routers.zealot.rule=Host(`zealot.example.com`)",
+          - "traefik.http.routers.zealot.tls=true",
+          - "traefik.http.routers.zealot.tls.certresolver=letsencrypt",
+          - "traefik.http.routers.zealot.tls.domains[0].main=icyleaf.dev",
+          - "traefik.http.routers.zealot.tls.domains[0].sans=zealot.example.com"
+        ]
+      }
+    }
+  }
+}
+```
+
+## Caddy 2
+
+設定は `tls` と `reverse_proxy` の後ろのアドレス部分を指定するだけです。
+
+```nginx title="Caddyfile"
+:443
+
+log
+
+# Use Let's Encrypt service
+tls your-email@example.com
+
+reverse_proxy 172.16.56.100:8901
+```
+
+## Nginx
+
+以下は一般的な設定例です。期待どおりに動作しない場合は、[Issue を報告](https://github.com/tryzealot/docs/issues/new)してください。
+
+```nginx title="conf.d/zealot.conf"
+upstream zealot {
+  zone upstreams 64K;
+  server 172.16.56.100:8901;
+  keepalive 32;
+}
+
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  '' close;
+}
+
+server {
+  listen 80;
+  listen [::]:80;
+  server_name zealot.example.com;
+  location /.well-known/acme-challenge/ { allow all; }
+  location / { return 301 https://$host$request_uri; }
+}
+
+server {
+  listen 443 ssl http2;              # Optional: http2 may needs install extension
+  listen [::]:443 ssl http2;
+  server_name zealot.example.com;
+
+  ssl_certificate       /etc/certs/zealot-cert.pem;
+  ssl_certificate_key   /etc/certs/zealot.pem;
+
+  # Optional
+  # ssl_ciphers           HIGH:!MEDIUM:!LOW:!aNULL:!NULL:!SHA;
+  # ssl_session_timeout   5m;
+  # ssl_session_cache     shared:SSL:1m;
+  # ssl_prefer_server_ciphers  on;
+
+  location / {
+    proxy_pass http://zealot;
+    proxy_redirect off;
+
+    proxy_pass_header Authorization;
+    proxy_set_header Host $host;
+    # proxy_set_header X-Forwarded-Ssl on; # Optional
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+
+    client_max_body_size 0;
+    proxy_read_timeout 36000s;
+  }
+}
+```
+
+また、`http` ブロック内の最大ボディサイズも更新する必要があります。推奨値は 200MB ですが、ゲームなどの大容量アプリを扱う場合は、
+実際のファイルサイズに対して 50% 程度の余裕を持たせることをおすすめします。
+
+```nginx title="nginx.conf"
+http {
+  [...]
+
+  client_max_body_size 200M;
+}
+```

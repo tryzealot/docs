@@ -1,0 +1,2318 @@
+{
+  "pricing.plan.community": {
+    "message": "コミュニティ版"
+  },
+  "pricing.plan.community.subtitle": {
+    "message": "個人やチーム向けのオープンソース・セルフホスト型アプリ配信。"
+  },
+  "pricing.plan.free.price": {
+    "message": "無料"
+  },
+  "pricing.plan.free.unlimited_users": {
+    "message": "ユーザー数無制限"
+  },
+  "pricing.plan.free.unlimited_apps_and_team_members": {
+    "message": "アプリ数・チームメンバー数無制限"
+  },
+  "pricing.plan.free.unlimited_app_version_uploads": {
+    "message": "アプリバージョンのアップロード数無制限"
+  },
+  "pricing.plan.free.unlimited_app_installations": {
+    "message": "アプリのインストール回数無制限"
+  },
+  "pricing.plan.free.self_hosted_no_storage_limits": {
+    "message": "セルフホスト・ストレージ制限なし"
+  },
+  "pricing.plan.free.community_support": {
+    "message": "コミュニティサポート"
+  },
+  "pricing.plan.free.open_source_license": {
+    "message": "オープンソースライセンス"
+  },
+  "pricing.plan.free.button": {
+    "message": "はじめる"
+  },
+  "pricing.plan.pro": {
+    "message": "Pro"
+  },
+  "pricing.plan.pro.subtitle": {
+    "message": "マルチ組織、高速なパッケージ解析、優先サポート。"
+  },
+  "pricing.plan.pro.badge": {
+    "message": "おすすめ"
+  },
+  "pricing.plan.pro.frequency": {
+    "message": "年"
+  },
+  "pricing.plan.pro.all_community_edition_features": {
+    "message": "コミュニティ版のすべての機能"
+  },
+  "pricing.plan.pro.unlimited_organizations": {
+    "message": "組織数無制限とロール分離"
+  },
+  "pricing.plan.pro.faster_package_analysis": {
+    "message": "AppInfo エンジンによる高速なパッケージ解析"
+  },
+  "pricing.plan.pro.priority_support": {
+    "message": "優先サポート"
+  },
+  "pricing.plan.pro.more_in_development": {
+    "message": "さらなる Pro 機能を鋭意開発中"
+  },
+  "pricing.plan.pro.button": {
+    "message": "Zealot Pro を購入"
+  },
+  "pricing.compare.selfHosted": {
+    "message": "セルフホストデプロイ（Docker、Kubernetes、Nomad）"
+  },
+  "pricing.compare.unlimitedApps": {
+    "message": "ユーザー・アプリ・リリース・インストール回数無制限"
+  },
+  "pricing.compare.organizations": {
+    "message": "組織数無制限とロール分離"
+  },
+  "pricing.compare.packageAnalysis": {
+    "message": "AppInfo エンジンによる高速なパッケージ解析"
+  },
+  "pricing.compare.upcoming": {
+    "message": "今後の Pro 機能（開発中）"
+  },
+  "pricing.compare.support": {
+    "message": "サポート"
+  },
+  "pricing.compare.support.community": {
+    "message": "コミュニティ"
+  },
+  "pricing.compare.support.pro": {
+    "message": "優先メールサポート"
+  },
+  "pricing.faq.try.q": {
+    "message": "Zealot Pro はどこで試せますか？"
+  },
+  "pricing.faq.try.a": {
+    "message": "ホスト版デモ（https://tryzealot.ews.im）で Zealot Pro をお試しいただけます。Pro が動作しているため、Pro 機能を自由にご利用いただけます。デモは評価専用で毎日データがリセットされるため、本番データは保存しないでください。セルフホストをご希望の場合は、無料のコミュニティ版から始めていただけます。"
+  },
+  "pricing.faq.activate.q": {
+    "message": "セルフホストの Zealot インスタンスで Pro を有効化するにはどうすればよいですか？"
+  },
+  "pricing.faq.activate.a": {
+    "message": "購入手続き完了後、確認ページにライセンストークン（License Token）が即座に表示され、アクセスリンクがメールでも届きます。環境変数 ZEALOT_PRO_LICENSE を設定して Zealot を再起動すると、自動的に有効化および更新が行われます。"
+  },
+  "pricing.faq.orders.q": {
+    "message": "後からライセンストークンや注文履歴を確認するにはどうすればよいですか？"
+  },
+  "pricing.faq.orders.a": {
+    "message": "受信トレイで Zealot の購入確認メールを検索し、記載されたアクセスリンク（有効期限 30 日間）を開くと、ライセンストークン、サブスクリプションの状態、注文履歴を確認できます。決済の領収書は Paddle から直接メールで送信されます。"
+  },
+  "pricing.faq.expiration.q": {
+    "message": "サブスクリプションの期限が切れた場合や、サーバーがオフラインになった場合はどうなりますか？"
+  },
+  "pricing.faq.expiration.a": {
+    "message": "Zealot Pro は署名済みのオフラインリースをキャッシュし、バックグラウンドで自動更新します。サブスクリプションの期限が切れた場合、Pro はコミュニティ版の動作にフォールバックしますが、データはそのまま保持されます。"
+  },
+  "pricing.faq.migration.q": {
+    "message": "ライセンストークンを新しいサーバーに移行できますか？"
+  },
+  "pricing.faq.migration.a": {
+    "message": "各 Pro ライセンストークンは同時に 1 つのアクティブな Zealot インスタンスに紐付けられます。異なるインスタンス ID を持つ新しいサーバーへ移行する場合は、zealot@ews.im までご連絡いただければ、旧デプロイの紐付けを解除し新しいトークンを発行いたします。"
+  },
+  "claim.error.tryAgain": {
+    "message": "再試行"
+  },
+  "claim.contactSupportShort": {
+    "message": "サポートに連絡"
+  },
+  "claim.backToPricing": {
+    "message": "料金プランへ戻る"
+  },
+  "claim.error.forbidden.title": {
+    "message": "リンクが無効または期限切れです"
+  },
+  "claim.error.forbidden.desc": {
+    "message": "このアクセスリンクは無効または有効期限が切れています（リンクの有効期限は 30 日間です）。購入確認メールから最新のリンクを開くか、サポートまでお問い合わせのうえ新しいリンクをご請求ください。"
+  },
+  "claim.error.notFound.title": {
+    "message": "ライセンスが見つかりません"
+  },
+  "claim.error.notFound.desc": {
+    "message": "このメールアドレスに紐付くライセンストークンが見つかりませんでした。"
+  },
+  "claim.error.generic.title": {
+    "message": "ライセンスを取得できませんでした"
+  },
+  "claim.error.generic.desc": {
+    "message": "ライセンストークンの読み込み中にエラーが発生しました。もう一度お試しください。"
+  },
+  "claim.order.status.completed": {
+    "message": "完了"
+  },
+  "claim.order.status.failed": {
+    "message": "失敗"
+  },
+  "claim.order.status.pending": {
+    "message": "処理中"
+  },
+  "claim.subscription.status.active": {
+    "message": "有効"
+  },
+  "claim.subscription.status.trialing": {
+    "message": "トライアル中"
+  },
+  "claim.subscription.status.paused": {
+    "message": "一時停止"
+  },
+  "claim.subscription.status.cancelled": {
+    "message": "解約済み"
+  },
+  "claim.landing.invalidEmail": {
+    "message": "有効なメールアドレスを入力してください。"
+  },
+  "claim.landing.sendError": {
+    "message": "現在アクセスリンクを送信できませんでした。もう一度お試しいただくか、サポートまでお問い合わせください。"
+  },
+  "claim.landing.title": {
+    "message": "ライセンスと注文履歴を確認"
+  },
+  "claim.landing.subtitle": {
+    "message": "購入時に使用したメールアドレスを入力すると、ライセンストークンと注文履歴を確認するためのアクセスリンクを送信します。"
+  },
+  "claim.landing.sentTitle": {
+    "message": "受信トレイをご確認ください"
+  },
+  "claim.landing.sentDesc": {
+    "message": "このメールアドレスに Zealot Pro の購入履歴がある場合、新しいアクセスリンクを送信しました。到着まで 1 分ほどかかる場合があります。迷惑メールフォルダやプロモーションタブもご確認ください。"
+  },
+  "claim.landing.sendAnother": {
+    "message": "別のメールアドレスに送信"
+  },
+  "claim.landing.emailLabel": {
+    "message": "購入時のメールアドレス"
+  },
+  "claim.landing.emailPlaceholder": {
+    "message": "you@example.com"
+  },
+  "claim.landing.sending": {
+    "message": "送信中..."
+  },
+  "claim.landing.send": {
+    "message": "アクセスリンクを送信"
+  },
+  "claim.landing.formHint": {
+    "message": "このメールアドレスに Zealot Pro の購入履歴がある場合、アクセスリンクをメールで送信します。"
+  },
+  "claim.landing.helpTitle": {
+    "message": "確認メールの見つけ方"
+  },
+  "claim.landing.helpTip1": {
+    "message": "購入時に使用したメールの受信トレイを開き、「Zealot」で検索してください（迷惑メールフォルダやプロモーションタブもご確認ください）。"
+  },
+  "claim.landing.helpTip2": {
+    "message": "Zealot の確認メール内にあるアクセスリンクをクリックすると、ライセンストークン、サブスクリプション期間、注文履歴を確認できます。"
+  },
+  "claim.landing.helpTip3": {
+    "message": "アクセスリンクの有効期限は 30 日間です。数分経っても届かない場合は、購入時のメールアドレスからサポートまでお問い合わせください。"
+  },
+  "claim.error.invalidToken.title": {
+    "message": "無効なアクセスリンク"
+  },
+  "claim.error.invalidToken.desc": {
+    "message": "このアクセスリンクは無効または不完全です。Zealot の購入確認メールから直接リンクを開いてください。"
+  },
+  "claim.loading.text": {
+    "message": "ライセンストークンと注文履歴を取得中..."
+  },
+  "claim.license.heading": {
+    "message": "ライセンスと注文履歴"
+  },
+  "claim.refreshing": {
+    "message": "更新中..."
+  },
+  "claim.refresh": {
+    "message": "更新"
+  },
+  "claim.license.tokenLabel": {
+    "message": "ライセンストークン"
+  },
+  "claim.license.status.active": {
+    "message": "有効"
+  },
+  "claim.license.status.inactive": {
+    "message": "無効"
+  },
+  "claim.subscription.overview": {
+    "message": "サブスクリプションとアカウント"
+  },
+  "claim.customer.email": {
+    "message": "メールアドレス"
+  },
+  "claim.customer.id": {
+    "message": "顧客 ID"
+  },
+  "claim.subscription.activeAt": {
+    "message": "現在の期間開始日"
+  },
+  "claim.subscription.expiresAt": {
+    "message": "現在の期間終了日"
+  },
+  "claim.subscription.cancelWarning": {
+    "message": "このサブスクリプションは、現在の請求期間の終了時に解約される予定です。"
+  },
+  "claim.orders.title": {
+    "message": "注文履歴"
+  },
+  "claim.orders.empty": {
+    "message": "このアカウントの注文履歴はまだありません。"
+  },
+  "claim.order.id": {
+    "message": "注文 ID"
+  },
+  "claim.order.created": {
+    "message": "作成日時"
+  },
+  "claim.order.paidAt": {
+    "message": "支払日時"
+  },
+  "claim.order.amount": {
+    "message": "金額"
+  },
+  "claim.order.status": {
+    "message": "ステータス"
+  },
+  "claim.configureGuide": {
+    "message": "Zealot Pro を設定する"
+  },
+  "claim.title": {
+    "message": "ライセンスと注文履歴"
+  },
+  "claim.loading": {
+    "message": "読み込み中..."
+  },
+  "contact.error.unavailable": {
+    "message": "お問い合わせサービスは現在利用できません。しばらくしてからもう一度お試しください。"
+  },
+  "contact.error.verification": {
+    "message": "送信前に認証を完了してください。"
+  },
+  "contact.error.failed": {
+    "message": "お問い合わせを送信できませんでした。もう一度お試しください。"
+  },
+  "contact.seo.title": {
+    "message": "お問い合わせ"
+  },
+  "contact.seo.description": {
+    "message": "エンタープライズ向けのご要望を Zealot チームまでお知らせください。"
+  },
+  "contact.title": {
+    "message": "お問い合わせ"
+  },
+  "contact.subtitle": {
+    "message": "ご要望をお知らせいただければ、チームに合わせたプランをご提案します。"
+  },
+  "contact.success": {
+    "message": "お問い合わせありがとうございます。内容を受け付けました。追ってご連絡いたします。"
+  },
+  "contact.name": {
+    "message": "お名前"
+  },
+  "contact.email": {
+    "message": "メールアドレス"
+  },
+  "contact.content": {
+    "message": "お問い合わせ内容"
+  },
+  "contact.submit": {
+    "message": "送信する"
+  },
+  "donate.title": {
+    "message": "Zealot を支援する"
+  },
+  "donate.description": {
+    "message": "Zealot は、モバイルアプリ開発者向けにシンプルで使いやすい社内アプリ配信プラットフォームを提供することを目的としたオープンソースプロジェクトです。Zealot が業務のお役に立ちましたら、以下の方法からプロジェクトの継続的な保守・開発をご支援いただけますと幸いです。"
+  },
+  "donate.channels": {
+    "message": "支援方法"
+  },
+  "donate.githubSponsor": {
+    "message": "GitHub Sponsor"
+  },
+  "donate.buyMeACoffee": {
+    "message": "Buy Me a Coffee"
+  },
+  "donate.afdian": {
+    "message": "Afdian（爱发电）"
+  },
+  "donate.wechatAlipay": {
+    "message": "WeChat / Alipay"
+  },
+  "donate.wechat": {
+    "message": "WeChat"
+  },
+  "donate.alipay": {
+    "message": "Alipay"
+  },
+  "donate.thankYou": {
+    "message": "アプリ配信ソリューションとして Zealot をお選びいただき、ありがとうございます。"
+  },
+  "homepage.seo.title": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS 向けセルフホスト型アプリ配信プラットフォーム"
+  },
+  "homepage.seo.description": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS 向けセルフホスト型アプリ配信プラットフォーム。"
+  },
+  "homepage.editions.kicker": {
+    "message": "2 つの導入スタイル"
+  },
+  "homepage.editions.title": {
+    "message": "コミュニティ版から始めて、必要に応じて Pro を追加。"
+  },
+  "homepage.editions.community": {
+    "message": "コミュニティ版"
+  },
+  "homepage.editions.communityLink": {
+    "message": "はじめにガイドを読む →"
+  },
+  "homepage.editions.pro": {
+    "message": "Pro"
+  },
+  "homepage.editions.proLink": {
+    "message": "Zealot Pro を詳しく見る →"
+  },
+  "homepage.cta.title": {
+    "message": "リリースは、自社のインフラ上に。"
+  },
+  "homepage.cta.body": {
+    "message": "ビルド、チャンネル、テスターを 1 つのセルフホストサービスに集約。アカウント登録不要ですぐに始められます。"
+  },
+  "homepage.button.getStarted": {
+    "message": "はじめる"
+  },
+  "pricing.hero.title": {
+    "message": "シンプルで透明性の高いセルフホスト料金プラン"
+  },
+  "pricing.hero.subtitleComingSoon": {
+    "message": "オープンソースのコミュニティ版から始めましょう。Zealot Pro は近日公開予定です。"
+  },
+  "pricing.hero.subtitle": {
+    "message": "すべてのプランでユーザー数・アプリのアップロード数が無制限です。無料のオープンソース・コミュニティ版から始めるか、Zealot Pro をご購入ください。"
+  },
+  "pricing.hero.version": {
+    "message": "Pro は Zealot 7.0 以降で動作します。"
+  },
+  "pricing.seo.title": {
+    "message": "料金プラン"
+  },
+  "pricing.seo.description": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS 向けベータアプリ配信の手頃な料金プラン。"
+  },
+  "pricing.hero.manageLicense": {
+    "message": "すでに購入済みですか？ライセンストークンと注文履歴を確認"
+  },
+  "pro.cta.pricing": {
+    "message": "料金プランを見る"
+  },
+  "pro.seo.title": {
+    "message": "Zealot Pro: すべてのチームに専用のワークスペースを"
+  },
+  "pro.seo.description": {
+    "message": "同じセルフホスト Zealot インスタンス上で、チームやクライアントごとに分離された組織を提供できます。"
+  },
+  "pro.hero.title": {
+    "message": "すべてのチームに、専用のワークスペースを。"
+  },
+  "pro.hero.subtitle": {
+    "message": "コミュニティ版では、全員が単一のデフォルト組織に所属します。Pro では、同じインスタンス上でチームやクライアントごとに分離された組織を作成できます。"
+  },
+  "pro.version": {
+    "message": "Pro は Zealot 7.0 以降で動作します。"
+  },
+  "pro.hero.compare": {
+    "message": "コミュニティ版と Pro を比較"
+  },
+  "pro.contrast.title": {
+    "message": "同じインスタンス、異なる構造"
+  },
+  "pro.contrast.ce.title": {
+    "message": "コミュニティ版の場合"
+  },
+  "pro.contrast.ce.description": {
+    "message": "すべてのアプリ、チャンネル、メンバーが単一のデフォルト組織内に配置されます。"
+  },
+  "pro.contrast.pro.title": {
+    "message": "Pro の場合"
+  },
+  "pro.contrast.pro.description": {
+    "message": "チームやクライアントごとに独立した組織を持ち、それぞれ専用のアプリ、チャンネル、ロール、メンバーを管理できます。スコープ付きロールにより、各ワークスペースを確実に分離します。"
+  },
+  "pro.performance.title": {
+    "message": "より高速な解析、より軽量なフットプリント"
+  },
+  "pro.performance.description": {
+    "message": "一新された Zealot の AppInfo 解析エンジンにより、パッケージ解析が大幅に高速化されます。Ruby 4.0 のスナップショット計測では最大 139.2 倍、平均 26.8 倍高速化し、オブジェクト割り当て数は平均 98.3% 削減されたため、実際のアップロード時のメモリ使用量も大幅に抑えられます。"
+  },
+  "pro.performance.details": {
+    "message": "ベンチマークデータを見る"
+  },
+  "pro.future.title": {
+    "message": "さらなる特典を順次提供予定"
+  },
+  "pro.future": {
+    "message": "追加料金なしで、さらなる特典を順次提供していく予定です。"
+  },
+  "pro.stay.title": {
+    "message": "以下に当てはまる場合はコミュニティ版のままご利用いただけます"
+  },
+  "pro.stay.oneTeam": {
+    "message": "1 つのチームがすべてのアプリを管理しており、全員がそれらを閲覧できる。"
+  },
+  "pro.stay.spaces": {
+    "message": "クライアントや部署ごとにスペースを分離する必要がない。"
+  },
+  "pro.stay.support": {
+    "message": "コミュニティサポートで運用に十分対応できる。"
+  },
+  "pro.assurance.title": {
+    "message": "変わらないこと"
+  },
+  "pro.continuity": {
+    "message": "既存のアプリ、リリース、データはすべてそのまま維持されます。"
+  },
+  "pro.activation": {
+    "message": "同じデプロイ環境に環境変数を 1 つ設定するだけで Pro を有効化できます。"
+  },
+  "pro.activation.link": {
+    "message": "ライセンス設定ガイド"
+  },
+  "compare.index.title": {
+    "message": "Zealot と他社サービスの比較"
+  },
+  "compare.index.intro": {
+    "message": "セルフホスト・オープンソースのアプリ配信と、ホスト型サービスやプラットフォーム標準のベータチャンネルを比較します。記載された事実は各製品の公式ページに基づいており、すべての比較に確認日を明記しています。"
+  },
+  "compare.index.checked": {
+    "message": "確認日: {date}"
+  },
+  "compare.index.col.comparison": {
+    "message": "比較対象"
+  },
+  "compare.index.col.type": {
+    "message": "形態"
+  },
+  "compare.index.col.bestFor": {
+    "message": "適しているケース"
+  },
+  "compare.vs": {
+    "message": "Zealot vs {name}"
+  },
+  "compare.index.method.title": {
+    "message": "比較ページの執筆方針"
+  },
+  "compare.index.method.body": {
+    "message": "Zealot コミュニティ版を基準とし、Pro 限定機能は別途明記しています。事実は各製品の公式ページを出典としており、競合製品の公式ドキュメントに記載がない項目は「記載なし」としています。価格は変更される場合があるため、決定前に必ず公式ページでご確認ください。"
+  },
+  "compare.byline": {
+    "message": "Zealot チーム著 · 確認日: {date} · "
+  },
+  "compare.report": {
+    "message": "誤りを報告する"
+  },
+  "compare.shortAnswer": {
+    "message": "要約"
+  },
+  "compare.atGlance": {
+    "message": "ひと目でわかる比較"
+  },
+  "compare.advantage.legend": {
+    "message": "ハイライトされたセルは、その項目で公式情報に基づく優位性があることを示します。ハイライトがない場合は同等です。"
+  },
+  "compare.col.fact": {
+    "message": "項目"
+  },
+  "compare.col.zealot": {
+    "message": "Zealot CE"
+  },
+  "compare.col.other": {
+    "message": "{name}"
+  },
+  "compare.whichFits": {
+    "message": "どちらが適しているか"
+  },
+  "compare.chooseZealot": {
+    "message": "Zealot CE を選ぶべきケース"
+  },
+  "compare.faq": {
+    "message": "よくある質問"
+  },
+  "compare.sources": {
+    "message": "出典"
+  },
+  "compare.sources.note": {
+    "message": "特記がない限り公式ページを出典としています。競合製品の公式ドキュメントに記載がない項目は「記載なし」としています。価格は変更される場合があるため、公式ページでご確認ください。"
+  },
+  "compare.all": {
+    "message": "すべての比較を見る"
+  },
+  "homepage.features.kicker": {
+    "message": "機能"
+  },
+  "homepage.features.title": {
+    "message": "リリースに必要なすべてを、1 か所に。"
+  },
+  "homepage.dev.kicker": {
+    "message": "開発者フレンドリー"
+  },
+  "homepage.dev.title": {
+    "message": "普段使っているツールから、リリースを自動化。"
+  },
+  "homepage.hero.stars.label": {
+    "message": "GitHub スター数"
+  },
+  "homepage.hero.kicker.open": {
+    "message": "オープンソース"
+  },
+  "homepage.hero.kicker.selfHosted": {
+    "message": "セルフホスト"
+  },
+  "homepage.hero.kicker.platforms": {
+    "message": "6 プラットフォーム対応"
+  },
+  "homepage.hero.title.1": {
+    "message": "あらゆる配信を継続的に。"
+  },
+  "homepage.hero.title.2": {
+    "message": "アプリのライフサイクルを自動化。"
+  },
+  "homepage.hero.lead": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS 向けのセルフホスト型アプリ配信サービス。ビルドのアップロード、テストチャンネルの整理、インストールリンクの共有、CI や通知との連携をスムーズに実現します。"
+  },
+  "homepage.hero.fact.deploy": {
+    "message": "Docker · Kubernetes · Nomad"
+  },
+  "homepage.hero.fact.unlimited": {
+    "message": "ユーザー・アプリ・インストール回数無制限"
+  },
+  "pricing.enterprise.title": {
+    "message": "エンタープライズ"
+  },
+  "pricing.enterprise.desc": {
+    "message": "カスタム開発、専用ソリューション、または SLA が必要ですか？お気軽にお問い合わせください。チームのニーズに合わせたプランをご提案します。"
+  },
+  "pricing.enterprise.button": {
+    "message": "お問い合わせ"
+  },
+  "pricing.compare.title": {
+    "message": "プラン比較"
+  },
+  "pricing.compare.subtitle": {
+    "message": "すべてのプランはお客様自身のインフラ上にセルフホストでき、データを完全に管理できます。"
+  },
+  "pricing.compare.col.feature": {
+    "message": "機能"
+  },
+  "pricing.plan.pro.comingSoon": {
+    "message": "近日公開"
+  },
+  "pricing.plan.pro.priceUnavailable": {
+    "message": "現在価格を取得できません。"
+  },
+  "pricing.plan.pro.priceRetry": {
+    "message": "再試行"
+  },
+  "pricing.plan.pro.availableAtLaunch": {
+    "message": "リリース時に利用可能"
+  },
+  "pricing.plan.community.foreverFree": {
+    "message": "オープンソースライセンスのもと永久無料"
+  },
+  "pricing.plan.pro.buttonComingSoon": {
+    "message": "近日公開"
+  },
+  "pricing.plan.pro.save": {
+    "message": "{percent}% オフ"
+  },
+  "pricing.checkout.unavailable": {
+    "message": "現在決済ページを利用できません。ページを再読み込みするか、しばらくしてからもう一度お試しください。"
+  },
+  "pricing.faq.title": {
+    "message": "よくある質問"
+  },
+  "pricing.faq.subtitle": {
+    "message": "ライセンス、請求、セルフホストでの有効化について知っておきたいことをまとめました。"
+  },
+  "license.token.copied": {
+    "message": "コピーしました"
+  },
+  "license.token.copy": {
+    "message": "コピー"
+  },
+  "license.token.saveReminder": {
+    "message": "ライセンストークンは安全なシークレットストアまたは環境設定に保管してください。"
+  },
+  "license.token.setupGuideLink": {
+    "message": "ライセンストークンの設定方法"
+  },
+  "license.activation.title": {
+    "message": "次のステップ: Zealot Pro を有効化する"
+  },
+  "license.activation.fullGuide": {
+    "message": "設定ガイドの全文を読む"
+  },
+  "license.activation.step1": {
+    "message": "セルフホストの Zealot の環境変数にライセンストークンを追加します。"
+  },
+  "license.activation.step2": {
+    "message": "Zealot コンテナまたはサービスを再起動します。Zealot が自動的にライセンストークンを検証し、インスタンスに紐付けます。"
+  },
+  "license.activation.step3": {
+    "message": "直接アクセスできるリンク付きの確認メールも送信しましたので、いつでもライセンストークンと注文履歴を確認できます。"
+  },
+  "checkout.failed.title": {
+    "message": "決済に失敗しました"
+  },
+  "checkout.failed.desc": {
+    "message": "決済を完了できませんでした。請求は発生していません。"
+  },
+  "checkout.failed.retryHint": {
+    "message": "もう一度お試しいただくか、問題が解決しない場合はサポートまでご連絡ください。"
+  },
+  "checkout.failed.tryAgain": {
+    "message": "再試行"
+  },
+  "checkout.failed.backToPricing": {
+    "message": "料金プランへ戻る"
+  },
+  "checkout.contactSupport": {
+    "message": "サポートに連絡"
+  },
+  "checkout.failed.pageTitle": {
+    "message": "決済失敗"
+  },
+  "checkout.failed.loading": {
+    "message": "読み込み中..."
+  },
+  "checkout.catalogError.title": {
+    "message": "決済を利用できません"
+  },
+  "checkout.catalogError.desc": {
+    "message": "プランカタログを読み込めませんでした。ページを再読み込みするか、しばらくしてからもう一度お試しください。"
+  },
+  "checkout.initError.retry": {
+    "message": "再試行"
+  },
+  "checkout.prelaunch.title": {
+    "message": "Pro はまだ販売を開始していません"
+  },
+  "checkout.prelaunch.desc": {
+    "message": "Zealot Pro は現在開発中です。価格と提供開始時期は料金プランページにてお知らせします。"
+  },
+  "checkout.error.goBack": {
+    "message": "料金プランを見る"
+  },
+  "checkout.error.invalidCheckout": {
+    "message": "無効な決済リンクです"
+  },
+  "checkout.error.unknownPlan": {
+    "message": "このプランはこのストアでは利用できません。料金プランページからプランを選択してください。"
+  },
+  "checkout.error.invalidCheckoutDesc": {
+    "message": "この決済セッションにはプランが指定されていません。料金プランページからプランを選択してください。"
+  },
+  "checkout.initError.title": {
+    "message": "決済を開始できませんでした"
+  },
+  "checkout.initError.configuration": {
+    "message": "このストアでは決済プロバイダーが設定されていません。しばらくしてからもう一度お試しください。"
+  },
+  "checkout.initError.network": {
+    "message": "決済プロバイダーに接続できませんでした。ネットワーク接続を確認してもう一度お試しください。"
+  },
+  "checkout.initError.unknown": {
+    "message": "決済の開始中にエラーが発生しました。ページを再読み込みしてもう一度お試しください。"
+  },
+  "checkout.closed.title": {
+    "message": "決済画面が閉じられました"
+  },
+  "checkout.closed.desc": {
+    "message": "決済は処理されませんでした。いつでも決済画面を再度開くか、料金プランページに戻ることができます。"
+  },
+  "checkout.closed.reopen": {
+    "message": "決済画面を再度開く"
+  },
+  "checkout.loading.preparing": {
+    "message": "決済を準備中..."
+  },
+  "checkout.loading.hint": {
+    "message": "安全な Paddle 決済ウィンドウを開いています。"
+  },
+  "checkout.title": {
+    "message": "決済"
+  },
+  "checkout.success.loadingTitle": {
+    "message": "決済を確認中..."
+  },
+  "checkout.success.noSession.title": {
+    "message": "ライセンストークンをお探しですか？"
+  },
+  "checkout.success.noSession.desc": {
+    "message": "確認画面は決済直後の同一ブラウザセッションでのみ表示されます。購入確認メールに記載されたアクセスリンクは、どのブラウザからでもご利用いただけます。"
+  },
+  "checkout.success.noSession.manageLicense": {
+    "message": "ライセンスと注文履歴を確認"
+  },
+  "checkout.success.successTitle": {
+    "message": "決済が完了しました"
+  },
+  "checkout.success.emailOnly": {
+    "message": "決済が完了しました。ライセンストークンとアクセスリンクをメールで送信しましたので、すぐにご利用いただけます。"
+  },
+  "checkout.success.transactionId": {
+    "message": "参照 ID"
+  },
+  "checkout.success.portal.sent.title": {
+    "message": "メールをご確認ください"
+  },
+  "checkout.success.portal.sent.desc": {
+    "message": "購入時のメールアドレスにサブスクリプションが存在する場合、安全なワンタイムサインインリンクを送信しています。受信トレイと迷惑メールフォルダをご確認ください。"
+  },
+  "checkout.success.portal.done": {
+    "message": "完了"
+  },
+  "checkout.success.portal.error": {
+    "message": "サインインリンクをリクエストできませんでした。もう一度お試しください。"
+  },
+  "checkout.success.portal.retry": {
+    "message": "再試行"
+  },
+  "checkout.success.manageSubscription": {
+    "message": "サブスクリプションを管理"
+  },
+  "checkout.success.configureNow": {
+    "message": "Zealot Pro を設定する"
+  },
+  "checkout.success.title": {
+    "message": "決済完了"
+  },
+  "checkout.success.loading": {
+    "message": "読み込み中..."
+  },
+  "compare.index.seo.title": {
+    "message": "Zealot と他社サービスの比較"
+  },
+  "compare.index.seo.description": {
+    "message": "セルフホスト型 Zealot と、ホスト型アプリ配信サービス、プラットフォームのベータチャンネル、エンタープライズアプリストアを比較します。"
+  },
+  "pro.benchmark.seo.title": {
+    "message": "パッケージ解析ベンチマーク | Zealot Pro"
+  },
+  "pro.benchmark.seo.description": {
+    "message": "Pure Ruby の app_info と Ruby ネイティブ拡張を比較した Ruby 4.0 ベンチマークデータ。"
+  },
+  "pro.benchmark.title": {
+    "message": "パッケージ解析ベンチマーク"
+  },
+  "pro.benchmark.intro": {
+    "message": "Ruby 4.0.10 における Pure Ruby と Ruby ネイティブ拡張の比較。同一の Ruby API、同一のフィクスチャで並列計測しました。"
+  },
+  "pro.benchmark.headline": {
+    "message": "このマシン上では、4 MB の Android APK の解析時間が約 1.0 秒から約 7 ミリ秒に短縮され、オブジェクト割り当て数は数百万個から数十個に減少しました。"
+  },
+  "pro.benchmark.table.package": {
+    "message": "パッケージ"
+  },
+  "pro.benchmark.table.ruby": {
+    "message": "Pure Ruby (ms)"
+  },
+  "pro.benchmark.table.native": {
+    "message": "ネイティブ拡張 (ms)"
+  },
+  "pro.benchmark.table.speedup": {
+    "message": "高速化倍率"
+  },
+  "pro.benchmark.table.allocations": {
+    "message": "オブジェクト割り当て数"
+  },
+  "pro.benchmark.table.note": {
+    "message": "レイテンシはパッケージごとの中央値です。オブジェクト割り当て数は 1 回の解析呼び出しあたりの変更前後を示します。"
+  },
+  "pro.benchmark.method.title": {
+    "message": "計測方法"
+  },
+  "pro.benchmark.method.body": {
+    "message": "Ruby 4.0.10 スナップショット上で、各フィクスチャにつきウォームアップ 5 回、計測 30 回を実施しました。Ruby ネイティブ拡張は Pure Ruby gem と同じ Ruby API を維持しているため、アプリケーション側の変更は不要です。全 12 フィクスチャで最大 139.2 倍、平均 26.8 倍の高速化を達成しました。"
+  },
+  "pro.benchmark.caveat.title": {
+    "message": "数値を読む際の注意点"
+  },
+  "pro.benchmark.caveat.body": {
+    "message": "これは特定の 1 台のマシン・一時点での計測結果であり、性能を保証するものではありません。ピークメモリはプロセス全体の最大値であり一律に低くなるわけではなく、大規模な合成 Android バンドルではネイティブ拡張の方がピークメモリが大きくなるケースがありました。また、macOS ZIP の行が示すように、改善幅はフォーマットによって異なります。"
+  },
+  "pro.benchmark.tested": {
+    "message": "計測日: {date}"
+  },
+  "pro.benchmark.back": {
+    "message": "Zealot Pro に戻る"
+  },
+  "homepage.coverage.kicker": {
+    "message": "シナリオ網羅性"
+  },
+  "homepage.coverage.title": {
+    "message": "多数のアプリ、多数のチャンネル、すべてのプラットフォームへ。"
+  },
+  "homepage.coverage.pause": {
+    "message": "アニメーションを一時停止"
+  },
+  "homepage.coverage.play": {
+    "message": "アニメーションを再生"
+  },
+  "homepage.coverage.aria": {
+    "message": "1 つの Zealot インスタンス上で複数のアプリが稼働し、リクエストがチャンネルを経由して Android、iOS、macOS、Windows、Linux、HarmonyOS のテスターへ配信されます。"
+  },
+  "homepage.coverage.intro": {
+    "message": "シンプルな配信"
+  },
+  "homepage.coverage.introSub": {
+    "message": "1 つのアプリ · 1 つのチャンネル"
+  },
+  "homepage.coverage.panelTitle": {
+    "message": "Zealot — シナリオ網羅性"
+  },
+  "homepage.coverage.tag.apps": {
+    "message": "複数のアプリ"
+  },
+  "homepage.coverage.tag.channels": {
+    "message": "複数のチャンネル"
+  },
+  "pro.benchmark.figure.legend.ruby": {
+    "message": "Pure Ruby"
+  },
+  "pro.benchmark.figure.legend.native": {
+    "message": "ネイティブ拡張"
+  },
+  "pro.benchmark.figure.note": {
+    "message": "各行はそれぞれの Pure Ruby の所要時間を基準にスケーリングされているため、同じ行内でバーの長さを比較できます。短いほど高速です。"
+  },
+  "homepage.flow.kicker": {
+    "message": "仕組み"
+  },
+  "homepage.flow.title": {
+    "message": "1 つのアプリ。複数のチャンネル。完結したフィードバックループ。"
+  },
+  "homepage.flow.pause": {
+    "message": "アニメーションを一時停止"
+  },
+  "homepage.flow.play": {
+    "message": "アニメーションを再生"
+  },
+  "homepage.flow.aria": {
+    "message": "ビルドが CI から 1 つのアプリへ送られ、テスター向けのチャンネルコンテナへ展開されます。フィードバックはテスターから開発者へ、そして再び CI へと循環します。"
+  },
+  "homepage.flow.ci.kicker": {
+    "message": "CI / ビルド"
+  },
+  "homepage.flow.ci.title": {
+    "message": "お使いのパイプライン"
+  },
+  "homepage.flow.artifact": {
+    "message": "リリースビルド"
+  },
+  "homepage.flow.app.kicker": {
+    "message": "ZEALOT · アプリ"
+  },
+  "homepage.flow.app.title": {
+    "message": "1 つのアプリ"
+  },
+  "homepage.flow.app.chip": {
+    "message": "スキーム · チャンネル · リリース"
+  },
+  "homepage.flow.app.meta": {
+    "message": "チャンネルキー · ビルド保持"
+  },
+  "homepage.flow.app.install": {
+    "message": "インストールリンク · QR コード"
+  },
+  "homepage.flow.app.hooks": {
+    "message": "Webhook · デバッグファイル"
+  },
+  "homepage.flow.builds.kicker": {
+    "message": "チャンネル"
+  },
+  "homepage.flow.dev.kicker": {
+    "message": "開発者"
+  },
+  "homepage.flow.dev.body": {
+    "message": "フィードバック確認 · コード修正"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "エラーが発生しました",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "先頭へ戻る",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "アーカイブ",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "アーカイブ",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ブログ記事一覧のナビゲーション",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "新しい記事",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "過去の記事",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ブログ記事のナビゲーション",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "新しい記事",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "過去の記事",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "全てのタグを見る",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "システムモード",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "ライトモード",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "ダークモード",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "ダークモードを切り替える(現在は{mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "パンくずリストのナビゲーション",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ドキュメントページ",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "前へ",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "次へ",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count}記事",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "「{tagName}」タグのついた{nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "バージョン: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "これはリリース前のバージョン{versionLabel}の{siteTitle}のドキュメントです。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "これはバージョン{versionLabel}の{siteTitle}のドキュメントで現在はメンテナンスされていません",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新のドキュメントは{latestVersionLink} ({versionLabel}) を見てください",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新バージョン",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "このページを編集",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} への直接リンク",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "{date}に",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "{user}が",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "{atDate}{byUser}最終更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "他のバージョン",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "ページが見つかりません",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "タグ:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "注意",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危険",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "備考",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "注記",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "ヒント",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "警告",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "閉じる",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近のブログ記事のナビゲーション",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "'{label}'の目次を開く",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "'{label}'の目次を隠す",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(新しいタブで開く)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "ナビゲーション",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "他の言語",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "お探しのページが見つかりませんでした",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "このページにリンクしているサイトの所有者にリンクが壊れていることを伝えてください",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "このページの見出し",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "もっと見る",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title}についてもっと見る",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "約{readingTime}分",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "コピー",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "コピーしました",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "クリップボードにコードをコピー",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "折り返し",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "ホームページ",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ドキュメントのサイドバー",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを閉じる",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← メインメニューに戻る",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを開く",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ドロップダウンを展開",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ドロップダウンを折りたたむ",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count}件",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "「{tagName}」タグの記事が{nPosts}件あります",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "著者一覧",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "すべての著者を見る",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "この著者による投稿はまだありません。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "非公開のページ",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "このページは非公開です。 検索対象外となり、このページのリンクに直接アクセスできるユーザーのみに公開されます。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "下書きのページ",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "このページは下書きです。開発環境でのみ表示され、本番環境のビルドには含まれません。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count}項目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "もう一度試してください",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "メインコンテンツまでスキップ",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "タグ",
+    "description": "The title of the tag list page"
+  },
+  "homepage.header.title": {
+    "message": "Zealot",
+    "description": "The main title for homepage"
+  },
+  "homepage.header.subtitle": {
+    "message": "オープンソースのセルフホスト型アプリ配信プラットフォーム。あらゆる CI システムと連携し、ビルドからアップロード・配信までの全工程を自動化します。",
+    "description": "The subtitle description for homepage"
+  },
+  "homepage.button.viewOnGitHub": {
+    "message": "GitHub で見る",
+    "description": "View on GitHub button text"
+  },
+  "homepage.showcase.dashboardAlt": {
+    "message": "Zealot ダッシュボードのプレビュー",
+    "description": "Alt text for dashboard preview image"
+  },
+  "homepage.showcase.platforms": {
+    "message": "プラットフォーム",
+    "description": "Supported platforms count"
+  },
+  "homepage.showcase.apps": {
+    "message": "アプリ",
+    "description": "Unlimited apps"
+  },
+  "homepage.showcase.openSource": {
+    "message": "オープンソース",
+    "description": "Open source"
+  },
+  "homepage.feature.deployment.title": {
+    "message": "簡単なデプロイ",
+    "description": "Easy Deployment feature title"
+  },
+  "homepage.feature.deployment.description": {
+    "message": "Docker、Kubernetes、Nomad や各種クラウドサービスを使って、専用のアプリ配信プラットフォームをすばやく構築できます。",
+    "description": "Easy Deployment feature description"
+  },
+  "homepage.feature.multiPlatform.title": {
+    "message": "マルチプラットフォーム対応",
+    "description": "Multi-Platform feature title"
+  },
+  "homepage.feature.multiPlatform.description": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS に対応。1 つのプラットフォームですべてのニーズを満たします。"
+  },
+  "homepage.feature.cicd.title": {
+    "message": "CI/CD 継続的インテグレーション",
+    "description": "CI/CD Integration feature title"
+  },
+  "homepage.feature.cicd.description": {
+    "message": "既存の CI/CD パイプラインとシームレスに連携し、アプリの配信を自動化します。",
+    "description": "CI/CD Integration feature description"
+  },
+  "homepage.feature.teamManagement.title": {
+    "message": "チーム管理",
+    "description": "Team Management feature title"
+  },
+  "homepage.feature.teamManagement.description": {
+    "message": "チームメンバーとアクセス権限を管理。チャンネルでアプリを整理し、ユーザーロールを適切に制御できます。",
+    "description": "Team Management feature description"
+  },
+  "homepage.feature.developerFriendly.title": {
+    "message": "開発者フレンドリー",
+    "description": "Developer Friendly feature title"
+  },
+  "homepage.feature.developerFriendly.description": {
+    "message": "豊富な SDK と RESTful API を提供し、さまざまなプログラミング言語やプラットフォームとシームレスに連携できます。",
+    "description": "Developer Friendly feature description"
+  },
+  "homepage.feature.security.title": {
+    "message": "安全でプライベート",
+    "description": "Secure & Private feature title"
+  },
+  "homepage.feature.security.description": {
+    "message": "エンタープライズレベルのセキュリティとプライバシー制御により、アプリとデータを安全に保ちます。",
+    "description": "Secure & Private feature description"
+  },
+  "checkout.success.processing": {
+    "message": "ライセンストークンを発行中..."
+  },
+  "checkout.success.processingDesc": {
+    "message": "注文を確認し、ライセンストークンを生成しています。しばらくお待ちください。"
+  },
+  "checkout.success.failed.title": {
+    "message": "ライセンストークンを表示できませんでした"
+  },
+  "checkout.success.failed.desc": {
+    "message": "決済は完了しています。下のボタンから再試行するか、購入確認メールをご確認いただくか、参照 ID を添えてサポートまでご連絡ください。"
+  },
+  "checkout.success.failed.tryAgain": {
+    "message": "再試行"
+  },
+  "checkout.success.successDesc": {
+    "message": "Zealot Pro をお選びいただきありがとうございます。ライセンストークンの準備が整いました。後からいつでも確認できるよう、確認メールも送信しています。"
+  },
+  "checkout.success.license.title": {
+    "message": "ライセンストークン"
+  },
+  "checkout.success.order.id": {
+    "message": "注文 ID"
+  },
+  "checkout.success.order.email": {
+    "message": "メールアドレス"
+  },
+  "checkout.success.order.expires": {
+    "message": "現在の期間終了日"
+  },
+  "checkout.success.returnHome": {
+    "message": "ホームへ戻る"
+  },
+  "checkout.success.order.amount": {
+    "message": "金額"
+  },
+  "homepage.hero.step.0": {
+    "message": "アプリ"
+  },
+  "homepage.hero.step.1": {
+    "message": "チャンネル"
+  },
+  "homepage.hero.step.2": {
+    "message": "リリース"
+  },
+  "homepage.hero.log.upload": {
+    "message": "POST /apps/demo/channels/beta"
+  },
+  "homepage.hero.log.install": {
+    "message": "GET /install?channel=beta"
+  },
+  "homepage.hero.log.notify": {
+    "message": "webhook → 通知サービス"
+  },
+  "homepage.flow.zealot.kicker": {
+    "message": "ZEALOT"
+  },
+  "homepage.flow.zealot.title": {
+    "message": "リリースとチャンネル"
+  },
+  "homepage.flow.testers.kicker": {
+    "message": "テスター"
+  },
+  "homepage.flow.loop": {
+    "message": "フィードバック → 開発者 → CI"
+  },
+  "homepage.flow.caption.0": {
+    "message": "1 つのアプリにすべてのスキーム、チャンネル、リリースをまとめます。"
+  },
+  "homepage.flow.caption.1": {
+    "message": "1 回のアップロードで、専用キーを持つチャンネルコンテナに届きます。"
+  },
+  "homepage.flow.caption.2": {
+    "message": "テスターは自分のチャンネルにアップロードされたビルドを取得します。"
+  },
+  "homepage.flow.caption.3": {
+    "message": "フィードバックが開発者へ戻り、再び CI で次のリリースがビルドされます。"
+  },
+  "homepage.hero.out.ready": {
+    "message": "Zealot がポート 8080 で待機中"
+  },
+  "homepage.hero.cmd.upload": {
+    "message": "curl -F file=@release.zip /api/channels/beta"
+  },
+  "homepage.hero.cmd.install": {
+    "message": "share https://zealot.example.com/install/8f3c"
+  },
+  "homepage.flow.channel.0": {
+    "message": "Android · Beta"
+  },
+  "homepage.flow.channel.1": {
+    "message": "iOS · Internal"
+  },
+  "homepage.flow.channel.2": {
+    "message": "macOS · Stable"
+  },
+  "homepage.flow.zealot.meta": {
+    "message": "署名済み · 変更履歴 · メタデータ"
+  },
+  "homepage.flow.zealot.ops": {
+    "message": "保持ポリシー · ロールバック"
+  },
+  "homepage.hero.app.line.0": {
+    "message": "名前: Zealot Demo"
+  },
+  "homepage.hero.app.line.1": {
+    "message": "識別子: com.zealot.demo"
+  },
+  "homepage.hero.app.line.2": {
+    "message": "スキーム: Debug · Release"
+  },
+  "homepage.hero.app.out.0": {
+    "message": "アプリ作成完了 · プリセット生成済み"
+  },
+  "homepage.hero.channel.line.0": {
+    "message": "Android Production · key 1XmpC"
+  },
+  "homepage.hero.channel.line.1": {
+    "message": "iOS AdHoc · key 7Kq2B"
+  },
+  "homepage.hero.channel.line.2": {
+    "message": "macOS Stable · key 3Rt9A"
+  },
+  "homepage.hero.channel.out.0": {
+    "message": "3 チャンネル · 1 アプリ · 個別キー"
+  },
+  "homepage.hero.release.line.0": {
+    "message": "リリース v1.4.2 (128)"
+  },
+  "homepage.hero.release.line.1": {
+    "message": "配信先: Android Production · iOS AdHoc"
+  },
+  "homepage.hero.release.line.2": {
+    "message": "URL: /channels/1XmpC/releases/42"
+  },
+  "homepage.hero.release.out.0": {
+    "message": "テスターがリリース詳細を開く"
+  },
+  "homepage.hero.release.out.1": {
+    "message": "QR コード · インストールリンク · Webhook"
+  },
+  "homepage.coverage.appLabel": {
+    "message": "アプリ"
+  },
+  "homepage.coverage.channelsLabel": {
+    "message": "チャンネル"
+  },
+  "homepage.coverage.app.0": {
+    "message": "一般向けアプリ"
+  },
+  "homepage.coverage.app.1": {
+    "message": "社内ツール"
+  },
+  "homepage.coverage.app.2": {
+    "message": "クライアント SDK"
+  },
+  "homepage.coverage.channel.0": {
+    "message": "Android · Beta"
+  },
+  "homepage.coverage.channel.1": {
+    "message": "iOS · Internal"
+  },
+  "homepage.coverage.channel.2": {
+    "message": "macOS · Stable"
+  },
+  "homepage.coverage.channel.3": {
+    "message": "Windows · Release"
+  },
+  "homepage.coverage.channel.4": {
+    "message": "Linux · Stable"
+  },
+  "homepage.coverage.channel.5": {
+    "message": "HarmonyOS · Beta"
+  },
+  "homepage.coverage.caption.0": {
+    "message": "シンプルな配信は、1 つのアプリと 1 つのチャンネルから始まります。"
+  },
+  "homepage.coverage.caption.1": {
+    "message": "Zealot は 1 つのインスタンス上で複数のアプリを運用できます。"
+  },
+  "homepage.coverage.caption.2": {
+    "message": "各アプリのチャンネルから、テスターが使うあらゆるプラットフォームへ配信されます。"
+  },
+  "homepage.coverage.mobile.0": {
+    "message": "1 つの Zealot インスタンスで複数のアプリを運用。"
+  },
+  "homepage.coverage.mobile.1": {
+    "message": "各アプリで複数のチャンネルを管理。"
+  },
+  "homepage.coverage.mobile.2": {
+    "message": "主要プラットフォームすべてに対応。"
+  },
+  "homepage.dev.rest.title": {
+    "message": "REST API"
+  },
+  "homepage.dev.rest.body": {
+    "message": "独自のスクリプトや社内ツールからビルドをアップロードし、リリースを照会できます。"
+  },
+  "homepage.dev.channelKey.title": {
+    "message": "チャンネルキー"
+  },
+  "homepage.dev.channelKey.body": {
+    "message": "ユーザー API トークンを使わずに、CI からのアップロードやチャンネル参照を行うためのスコープ付き認証情報です。"
+  },
+  "homepage.dev.sdk.title": {
+    "message": "SDK と Fastlane"
+  },
+  "homepage.dev.sdk.body": {
+    "message": "iOS・Android 向け SDK と Fastlane プラグインを提供し、ビルドから公開までを自動化できます。"
+  },
+  "homepage.dev.webhook.title": {
+    "message": "Webhook"
+  },
+  "homepage.dev.webhook.body": {
+    "message": "アップロードやダウンロードのイベントを JSON POST リクエストで任意のサービスへ送信します。"
+  },
+  "homepage.coverage.row.0": {
+    "message": "1 つのアプリ"
+  },
+  "homepage.coverage.row.1": {
+    "message": "1 つのチャンネル"
+  },
+  "homepage.coverage.row.2": {
+    "message": "1 つのプラットフォーム"
+  },
+  "homepage.coverage.node.0": {
+    "message": "Beta"
+  },
+  "homepage.coverage.node.1": {
+    "message": "Internal"
+  },
+  "homepage.coverage.node.2": {
+    "message": "Stable"
+  },
+  "homepage.coverage.caption.3": {
+    "message": "すべてのインストールが、対応するプラットフォームのビルドに正確に届きます。"
+  },
+  "compare.z.deployment": {
+    "message": "セルフホスト: Docker、Kubernetes、Nomad"
+  },
+  "compare.z.license": {
+    "message": "オープンソース CE / Pro は商用ライセンス"
+  },
+  "compare.z.channels": {
+    "message": "アプリ → スキーム → チャンネル → リリース"
+  },
+  "compare.z.install": {
+    "message": "インストールリンク、QR コード、チャンネルパスワード"
+  },
+  "compare.z.devices": {
+    "message": "UDID 取得および Apple Developer への登録"
+  },
+  "compare.z.api": {
+    "message": "REST v1、GraphQL v2、チャンネルキー"
+  },
+  "compare.z.ci": {
+    "message": "Fastlane プラグイン、Webhook、REST アップロード"
+  },
+  "compare.z.sdk": {
+    "message": "アプリ内バージョンチェック機能付き iOS・Android SDK"
+  },
+  "compare.z.teams": {
+    "message": "CE はロールとゲスト対応 / Pro はマルチ組織分離対応"
+  },
+  "compare.z.data": {
+    "message": "ビルド成果物・データベースともに自社インフラに保管"
+  },
+  "compare.z.diagnostics": {
+    "message": "クラッシュ診断機能は内蔵なし"
+  },
+  "compare.z.teardown": {
+    "message": "パッケージ解析、dSYM・ProGuard マッピング解析"
+  },
+  "compare.z.limits": {
+    "message": "CE はユーザー数・アプリ数・インストール回数無制限"
+  },
+  "compare.z.pricing": {
+    "message": "無料セルフホスト CE / オプションの商用 Pro"
+  },
+  "compare.type.appcircle": {
+    "message": "SaaS、プライベートクラウド、またはセルフホスト"
+  },
+  "compare.appcircle.deployment": {
+    "message": "SaaS、プライベートクラウド、またはセルフホスト（Corporate）"
+  },
+  "compare.appcircle.license": {
+    "message": "プロプライエタリ商用 / オープンソースライセンス記載なし"
+  },
+  "compare.appcircle.platforms": {
+    "message": "iOS、Android、React Native、Flutter / デスクトップ対応の記載なし"
+  },
+  "compare.appcircle.channels": {
+    "message": "エンタープライズアプリストア（プロファイルごとに Beta / Live チャンネル）"
+  },
+  "compare.appcircle.install": {
+    "message": "配信リンクと QR コード / ストア直リンク"
+  },
+  "compare.appcircle.devices": {
+    "message": "UDID 収集、デバイス登録、署名証明書管理"
+  },
+  "compare.appcircle.api": {
+    "message": "REST API と統合 CLI / GraphQL の記載なし"
+  },
+  "compare.appcircle.ci": {
+    "message": "Fastlane ステップ、Git トリガー、ホスト型 macOS ランナー"
+  },
+  "compare.appcircle.webhooks": {
+    "message": "署名付き Webhook、Slack、Teams、メール"
+  },
+  "compare.appcircle.sdk": {
+    "message": "アプリ内アップデート / CodePush OTA は React Native のみ"
+  },
+  "compare.appcircle.teams": {
+    "message": "SSO、LDAP、二要素認証、カスタムロール、サブ組織、監査ログ（Corporate）"
+  },
+  "compare.appcircle.data": {
+    "message": "セルフホスト時は自社ネットワーク内に保管 / SaaS リージョン記載なし"
+  },
+  "compare.appcircle.diagnostics": {
+    "message": "クラッシュ分析の内蔵なし / Crashlytics への dSYM アップロードステップあり"
+  },
+  "compare.appcircle.teardown": {
+    "message": "パッケージ解析の記載なし"
+  },
+  "compare.appcircle.limits": {
+    "message": "Starter: 月間 20 ビルド、配信ダウンロード 100 回"
+  },
+  "compare.appcircle.pricing": {
+    "message": "Starter は無料だが制限あり / Corporate は個別見積もり（価格非公開）"
+  },
+  "compare.appcircle.z1": {
+    "message": "ビルド数やダウンロード数の上限がない、無料・オープンソースの配信サービスを求めている。"
+  },
+  "compare.appcircle.z2": {
+    "message": "モバイルビルドに加えて、HarmonyOS を含むデスクトップ向けパッケージも配信したい。"
+  },
+  "compare.appcircle.z3": {
+    "message": "内蔵のパッケージ解析、dSYM 解析、スケジュールバックアップを使いたい。"
+  },
+  "compare.appcircle.o1": {
+    "message": "配信だけでなく、プラットフォーム側でビルドと署名も任せたい。"
+  },
+  "compare.appcircle.o2": {
+    "message": "商用プランで SSO、LDAP、カスタムロール、監査ログが必要。"
+  },
+  "compare.appcircle.o3": {
+    "message": "React Native の CodePush OTA や段階的なストアリリースが必要。"
+  },
+  "compare.type.pgyer": {
+    "message": "ホスト型 SaaS"
+  },
+  "compare.pgyer.deployment": {
+    "message": "SaaS のみ"
+  },
+  "compare.pgyer.license": {
+    "message": "プロプライエタリ"
+  },
+  "compare.pgyer.platforms": {
+    "message": "iOS IPA、Android APK、HarmonyOS HAP / デスクトップ対応の記載なし"
+  },
+  "compare.pgyer.channels": {
+    "message": "短縮リンクとデフォルトビルド対応の配信チャンネル"
+  },
+  "compare.pgyer.install": {
+    "message": "短縮リンク、カスタム QR コード、カスタマイズ可能なインストールページ"
+  },
+  "compare.pgyer.devices": {
+    "message": "UDID 収集対応 / Apple への登録と再署名は開発者側で実施"
+  },
+  "compare.pgyer.api": {
+    "message": "API 2.0 と公式 CLI / GraphQL なし"
+  },
+  "compare.pgyer.ci": {
+    "message": "Fastlane、Jenkins、Gradle、GitHub Actions、MCP"
+  },
+  "compare.pgyer.webhooks": {
+    "message": "生 JSON、WeCom、DingTalk、Feishu ボット / アプリあたり最大 3 件"
+  },
+  "compare.pgyer.sdk": {
+    "message": "旧 SDK はアーカイブ済み / 現在は API 2.0 と更新チェックサンプルを利用"
+  },
+  "compare.pgyer.teams": {
+    "message": "パスワード、秘密の質問、認証コード、メンバーアクセス / 開発者・テスターロール"
+  },
+  "compare.pgyer.data": {
+    "message": "Pgyer クラウドのみ / セルフホスト不可"
+  },
+  "compare.pgyer.diagnostics": {
+    "message": "現行製品に内蔵クラッシュ分析なし"
+  },
+  "compare.pgyer.teardown": {
+    "message": "パッケージ解析の記載なし"
+  },
+  "compare.pgyer.limits": {
+    "message": "1 パッケージ最大 2 GB / インストール API 無料枠は 1 日 200 回"
+  },
+  "compare.pgyer.pricing": {
+    "message": "配信は無料 / 有料プランの販売停止中 / ストレージと API 利用量は別途課金"
+  },
+  "compare.pgyer.z1": {
+    "message": "ビルド成果物とデータを自社管理のインフラ上に保持したい。"
+  },
+  "compare.pgyer.z2": {
+    "message": "インストール回数を無制限にし、API 回数ごとの課金を避けたい。"
+  },
+  "compare.pgyer.z3": {
+    "message": "GraphQL、パッケージ解析、スケジュールバックアップを利用したい。"
+  },
+  "compare.pgyer.o1": {
+    "message": "サーバーを自前運用せず、ホスト型 CDN 配信と QR コードページを使いたい。"
+  },
+  "compare.pgyer.o2": {
+    "message": "ICP 届出やアプリ公開代行などの中国市場向けサービスが必要。"
+  },
+  "compare.pgyer.o3": {
+    "message": "チャンネル・バージョン別のダウンロード統計機能が必要。"
+  },
+  "compare.type.app-space": {
+    "message": "セルフホスト・オープンソース"
+  },
+  "compare.app-space.deployment": {
+    "message": "セルフホスト: Docker Compose、ソースデプロイ、または Railway デモ"
+  },
+  "compare.app-space.license": {
+    "message": "Apache-2.0"
+  },
+  "compare.app-space.platforms": {
+    "message": "iOS と Android / Flutter・RN SDK / デスクトップ非対応"
+  },
+  "compare.app-space.channels": {
+    "message": "バージョン管理とアップロードモードあり / 名前付きチャンネルモデルなし"
+  },
+  "compare.app-space.install": {
+    "message": "アップロード API がインストールリンクと QR コードを返却"
+  },
+  "compare.app-space.devices": {
+    "message": "記載なし"
+  },
+  "compare.app-space.api": {
+    "message": "アップロード API のみ記載 / 正式な API リファレンスや CLI なし"
+  },
+  "compare.app-space.ci": {
+    "message": "Fastlane サンプルあり / Jenkins は言及のみでガイドなし"
+  },
+  "compare.app-space.webhooks": {
+    "message": "DingTalk ボットのみ / 汎用 Webhook イベントなし"
+  },
+  "compare.app-space.sdk": {
+    "message": "iOS、Android、Flutter、RN SDK（差分アップデートドキュメントあり）"
+  },
+  "compare.app-space.teams": {
+    "message": "チーム管理画面と LDAP 設定項目あり / ロールの記載なし"
+  },
+  "compare.app-space.data": {
+    "message": "セルフホスト / データは自社インフラ上に保管"
+  },
+  "compare.app-space.diagnostics": {
+    "message": "クラッシュ分析なし / シェイクでスクリーンショットを送るバグ報告機能あり"
+  },
+  "compare.app-space.teardown": {
+    "message": "記載なし"
+  },
+  "compare.app-space.limits": {
+    "message": "デモ環境は 50 MB 制限 / サンプル nginx は 208 MB 許可 / 実際の上限は記載なし"
+  },
+  "compare.app-space.pricing": {
+    "message": "無料・オープンソース（Apache-2.0）"
+  },
+  "compare.app-space.z1": {
+    "message": "継続的に保守されているプロジェクトを使いたい（App Space の最終コードコミットは 2024 年 8 月）。"
+  },
+  "compare.app-space.z2": {
+    "message": "モバイルビルドに加えて、デスクトップや HarmonyOS パッケージも配信したい。"
+  },
+  "compare.app-space.z3": {
+    "message": "GraphQL、多彩な Webhook 連携先、パッケージ解析、スケジュールバックアップが必要。"
+  },
+  "compare.app-space.o1": {
+    "message": "内蔵のシェイク起動バグ報告 SDK を使いたい。"
+  },
+  "compare.app-space.o2": {
+    "message": "Android、Flutter、React Native 向けの差分ホットアップデート SDK が欲しい。"
+  },
+  "compare.app-space.o3": {
+    "message": "手軽に試せる軽量なセルフホストコンテナイメージを求めている。"
+  },
+  "compare.type.firebase": {
+    "message": "ホスト型 SaaS（無料）"
+  },
+  "compare.firebase.deployment": {
+    "message": "SaaS のみ / セルフホストの記載なし"
+  },
+  "compare.firebase.license": {
+    "message": "プロプライエタリ・マネージドサービス"
+  },
+  "compare.firebase.platforms": {
+    "message": "iOS と Android（IPA、APK、AAB）/ デスクトップ非対応"
+  },
+  "compare.firebase.channels": {
+    "message": "リリースとテスターグループ / アプリあたり最大 1,000 リリース"
+  },
+  "compare.firebase.install": {
+    "message": "テスター向け Web ポータルと直リンク / QR コードの記載なし"
+  },
+  "compare.firebase.devices": {
+    "message": "UDID の収集とエクスポート / Apple Developer 登録は開発者が実施"
+  },
+  "compare.firebase.api": {
+    "message": "Firebase CLI と REST API v1"
+  },
+  "compare.firebase.ci": {
+    "message": "Fastlane、Gradle プラグイン、サービスアカウントを使った CLI"
+  },
+  "compare.firebase.webhooks": {
+    "message": "メール通知 / 汎用 Webhook の記載なし（Cloud Functions が必要）"
+  },
+  "compare.firebase.sdk": {
+    "message": "iOS・Android 向けアプリ内アラート（ベータ版）"
+  },
+  "compare.firebase.teams": {
+    "message": "テスターグループと招待リンク / プロジェクトあたり 500 人、グループあたり 200 人"
+  },
+  "compare.firebase.data": {
+    "message": "Google マネージドクラウド / リージョン選択の記載なし"
+  },
+  "compare.firebase.diagnostics": {
+    "message": "Crashlytics 統合によるリアルタイムクラッシュレポート"
+  },
+  "compare.firebase.teardown": {
+    "message": "記載なし"
+  },
+  "compare.firebase.limits": {
+    "message": "1 バイナリ最大 2 GiB / ビルド保持 150 日 / プロジェクトあたりテスター 500 人"
+  },
+  "compare.firebase.pricing": {
+    "message": "Spark・Blaze ともに無料 / Blaze は他の Firebase サービスに対して従量課金"
+  },
+  "compare.firebase.z1": {
+    "message": "セルフホストが必要、またはテスター数無制限のオープンソースサービスを求めている。"
+  },
+  "compare.firebase.z2": {
+    "message": "macOS、Windows、Linux、または HarmonyOS のパッケージを配信したい。"
+  },
+  "compare.firebase.z3": {
+    "message": "QR コード付きインストールページ、チャンネル階層、パッケージ解析を使いたい。"
+  },
+  "compare.firebase.o1": {
+    "message": "無料のホスト型配信と内蔵の Crashlytics クラッシュレポートを使いたい。"
+  },
+  "compare.firebase.o2": {
+    "message": "すでに Firebase を利用しており、テスターが Google アカウントでログインできる。"
+  },
+  "compare.firebase.o3": {
+    "message": "Gemini ベースの Android App Testing エージェントを利用したい。"
+  },
+  "compare.type.deploygate": {
+    "message": "ホスト型 SaaS"
+  },
+  "compare.deploygate.deployment": {
+    "message": "SaaS（データは東京に保管）/ セルフホストサーバーの記載なし"
+  },
+  "compare.deploygate.license": {
+    "message": "プロプライエタリサービス / Agent Plugin はオープンソース"
+  },
+  "compare.deploygate.platforms": {
+    "message": "Android と iOS / デスクトップ対応の記載なし"
+  },
+  "compare.deploygate.channels": {
+    "message": "プロジェクト → アプリ → リビジョン / 1 配布ページにつき 1 リビジョンのみ公開"
+  },
+  "compare.deploygate.install": {
+    "message": "配布リンクと QR コード / リンク配布はアカウント不要"
+  },
+  "compare.deploygate.devices": {
+    "message": "UDID リスト / Apple Developer 登録は開発者が実施"
+  },
+  "compare.deploygate.api": {
+    "message": "REST API / 旧 dg CLI はサポート終了"
+  },
+  "compare.deploygate.ci": {
+    "message": "Fastlane アクション、Gradle プラグイン、GitHub Actions"
+  },
+  "compare.deploygate.webhooks": {
+    "message": "Slack、ChatWork、Teams / 汎用 Webhook の記載なし"
+  },
+  "compare.deploygate.sdk": {
+    "message": "iOS は更新チェック機能が限定的 / Android SDK はクラッシュレポート対応"
+  },
+  "compare.deploygate.teams": {
+    "message": "Owner、Administrator、Developer、Tester ロール / Enterprise は SAML SSO 対応"
+  },
+  "compare.deploygate.data": {
+    "message": "東京クラウド / セルフホスト不可"
+  },
+  "compare.deploygate.diagnostics": {
+    "message": "クラッシュレポートおよびスクリーンショット・30 秒録画付きの Capture"
+  },
+  "compare.deploygate.teardown": {
+    "message": "記載なし"
+  },
+  "compare.deploygate.limits": {
+    "message": "無料プラン: 2 アプリ、1 GB ストレージ、90 日履歴 / 1 ページあたり 100 台"
+  },
+  "compare.deploygate.pricing": {
+    "message": "無料 0 米ドル / Flexible は 4 名あたり 150 米ドル（追加 1 名 20 米ドル）/ Enterprise は要問い合わせ"
+  },
+  "compare.deploygate.z1": {
+    "message": "セルフホスト・オープンソースで、ユーザー数やインストール回数の制限をなくしたい。"
+  },
+  "compare.deploygate.z2": {
+    "message": "モバイルビルドに加えて、デスクトップや HarmonyOS パッケージも配信したい。"
+  },
+  "compare.deploygate.z3": {
+    "message": "GraphQL、チャンネル階層、パッケージ解析、スケジュールバックアップを利用したい。"
+  },
+  "compare.deploygate.o1": {
+    "message": "クラッシュレポートと Capture 動画フィードバック付きのホスト型サービスを使いたい。"
+  },
+  "compare.deploygate.o2": {
+    "message": "外部テスターがアカウントなしでリンクや QR コードから直接インストールできるようにしたい。"
+  },
+  "compare.deploygate.o3": {
+    "message": "Enterprise プランの SAML SSO、監査ログ、カスタム権限が必要。"
+  },
+  "compare.appcircle.faq1q": {
+    "message": "Appcircle はセルフホストできますか？"
+  },
+  "compare.appcircle.faq2q": {
+    "message": "無料の Starter プランには何が含まれますか？"
+  },
+  "compare.appcircle.faq3q": {
+    "message": "Appcircle にクラッシュ分析機能は含まれますか？"
+  },
+  "compare.pgyer.faq1q": {
+    "message": "Pgyer は現在も有料プランを販売していますか？"
+  },
+  "compare.pgyer.faq2q": {
+    "message": "現在も保守されているアプリ内アップデート SDK はありますか？"
+  },
+  "compare.pgyer.faq3q": {
+    "message": "Pgyer で iOS テスト端末の UDID を収集できますか？"
+  },
+  "compare.app-space.faq1q": {
+    "message": "App Space のライセンスは何ですか？"
+  },
+  "compare.app-space.faq2q": {
+    "message": "App Space は現在も活発に保守されていますか？"
+  },
+  "compare.app-space.faq3q": {
+    "message": "App Space はクラッシュ分析に対応していますか？"
+  },
+  "compare.firebase.faq1q": {
+    "message": "Firebase App Distribution は有料ですか？"
+  },
+  "compare.firebase.faq2q": {
+    "message": "Firebase App Distribution はセルフホストできますか？"
+  },
+  "compare.firebase.faq3q": {
+    "message": "ビルドはどのくらいの期間保持されますか？"
+  },
+  "compare.deploygate.faq1q": {
+    "message": "外部テスターは DeployGate アカウントなしでもインストールできますか？"
+  },
+  "compare.deploygate.faq2q": {
+    "message": "DeployGate はオープンソースまたはセルフホスト可能ですか？"
+  },
+  "compare.deploygate.faq3q": {
+    "message": "どのようなクラッシュ・フィードバックツールが含まれますか？"
+  },
+  "compare.appcircle.faq1a": {
+    "message": "はい。Corporate プランで Docker、Podman、Kubernetes、または OpenShift に対応しています。ソースコード、署名証明書、ビルド成果物はすべて自社ネットワーク内に留まります。"
+  },
+  "compare.appcircle.faq2a": {
+    "message": "アプリ数とテスター数は無制限ですが、月間 20 ビルド、1 ビルドあたり最大 30 分、同時ビルド数 1、テスト配信ダウンロード月 100 回、エンタープライズストアダウンロード月 100 回の上限があります。"
+  },
+  "compare.appcircle.faq3a": {
+    "message": "公式ドキュメントに内蔵クラッシュ分析の記載はありません。代わりに dSYM を Firebase Crashlytics へアップロードするワークフローステップが案内されています。"
+  },
+  "compare.pgyer.faq1a": {
+    "message": "いいえ。公式の料金ページでは現在有料プランを販売しておらず、全アカウントで無料配信が可能と記載されています。ストレージ容量とインストール API ダウンロードは別途課金されます。"
+  },
+  "compare.pgyer.faq2a": {
+    "message": "旧 iOS / Android SDK はアーカイブ済みです。現在ドキュメントで案内されている方法は、API 2.0 を呼び出し、AppUpdateChecker サンプルを利用する方式です。"
+  },
+  "compare.pgyer.faq3a": {
+    "message": "はい。テスターがリンクまたは QR コードから Safari 構成プロファイルを開くことで収集でき、アカウント側で手動管理も可能です。Apple Developer へのデバイス登録と IPA の再署名は開発者が行います。"
+  },
+  "compare.app-space.faq1a": {
+    "message": "LICENSE ファイルは Apache License 2.0 です。README フッターにある MIT の表記は変更履歴へのリンクであり、ライセンスファイルではありません。"
+  },
+  "compare.app-space.faq2a": {
+    "message": "保守は停滞気味です。デフォルトの develop ブランチの最終コードコミットは 2024 年 8 月で、変更履歴も日付なしのエントリが 1 件のみです。リポジトリ自体は公開状態でアーカイブされていません。"
+  },
+  "compare.app-space.faq3a": {
+    "message": "記載はありません。シェイクでスクリーンショットを送信するフィードバック SDK を使ったバグ管理機能は説明されていますが、クラッシュ分析やシンボリケーション、dSYM 解析はありません。"
+  },
+  "compare.firebase.faq1a": {
+    "message": "Firebase 公式の料金ページでは、Spark と Blaze の両プランで App Distribution は無料と記載されています。Blaze では他の Firebase サービスの利用量に対してのみ課金されます。"
+  },
+  "compare.firebase.faq2a": {
+    "message": "セルフホストの記載はありません。サポートされているワークフローは Firebase コンソール、CLI、REST API、Fastlane、Gradle であり、テスター向け環境は Google がホストします。"
+  },
+  "compare.firebase.faq3a": {
+    "message": "リリースは 150 日間保持され、アプリあたり最大 1,000 件まで保存できます。上限を超えると最も古いリリースから自動的に削除されます。"
+  },
+  "compare.deploygate.faq1a": {
+    "message": "はい。リンク配布を使えば、配布ページ URL や QR コードからサインアップ不要でインストールできます。各ページでは 1 つのリビジョンのみが公開されます。"
+  },
+  "compare.deploygate.faq2a": {
+    "message": "サービス自体は東京のクラウドストレージを使用するプロプライエタリ SaaS です。Agent Plugin はオープンソースですが、サービス本体ではありません。"
+  },
+  "compare.deploygate.faq3a": {
+    "message": "SDK によりクラッシュレポートとリモートログを利用できます。Capture ではスクリーンショット、30 秒録画、デバイス情報、ログを追加収集できます。クラッシュログの保持期間は無料プランで 1 週間、有料プランで無制限です。"
+  },
+  "compare.appcircle.tagline": {
+    "message": "プライベートアプリストアと署名管理を備えたモバイル CI/CD プラットフォーム。セルフホストは Corporate プランで利用可能です。"
+  },
+  "compare.pgyer.tagline": {
+    "message": "中国で広く利用されているホスト型 QR コードビルド配信サービス。アップロードは無料ですが、ストレージとインストール API の利用量は別途課金されます。"
+  },
+  "compare.app-space.tagline": {
+    "message": "iOS・Android SDK、差分アップデート、シェイクによるバグ報告フローを備えた Apache-2.0 のセルフホスト型アプリストア。2024 年以降、コミットペースが鈍化しています。"
+  },
+  "compare.firebase.tagline": {
+    "message": "Google がホストするベータ配信サービス。Firebase の両プランで無料と記載されており、Crashlytics と統合されています。"
+  },
+  "compare.deploygate.tagline": {
+    "message": "リンクインストール、デバイス管理、内蔵クラッシュ収集を備えた実績あるホスト型 iOS・Android 配信サービス。"
+  },
+  "compare.appcircle.shortAnswer": {
+    "message": "Appcircle は配信にとどまらず、アプリのビルド、署名証明書の管理、ストア公開まで行えます。完全なセルフホストにも対応していますが商用プラン限定であり、公開されている無料枠は月間 20 ビルド・配信ダウンロード 100 回に制限されています。Zealot CE は無料・オープンソースで、6 つのプラットフォームへの配信に特化しています。"
+  },
+  "compare.pgyer.shortAnswer": {
+    "message": "Pgyer は短縮リンク、カスタム QR コード、チャンネルページ、CDN 配信を提供するホスト型 SaaS で、セルフホスト版やオープンソースライセンスはありません。Zealot CE はセルフホスト・オープンソースでインストール回数無制限ですが、Pgyer は追加のインストール API ダウンロードやストレージ容量に対して課金されます。"
+  },
+  "compare.app-space.shortAnswer": {
+    "message": "App Space はセルフホスト・オープンソース、インストールページと QR コード、Fastlane アップロード、モバイル SDK など Zealot と重なる点が多い製品です。違いは対応範囲と保守状況にあります。Zealot は 6 プラットフォームに対応し、REST v1 / GraphQL v2 API、パッケージ解析、スケジュールバックアップを提供している一方、App Space の最終コードコミットは 2024 年 8 月です。"
+  },
+  "compare.firebase.shortAnswer": {
+    "message": "Firebase App Distribution は無料で利用でき、Crashlytics との統合や CLI・Gradle・Fastlane ワークフローが充実しています。ただし SaaS 専用で、ドキュメント記載の対応プラットフォームは iOS と Android のみ、テスター上限はプロジェクトあたり 500 人、ビルド保持期間は 150 日です。Zealot CE はセルフホスト・オープンソースで、ユーザー数・インストール回数ともに無制限です。"
+  },
+  "compare.deploygate.shortAnswer": {
+    "message": "DeployGate はビルドのアップロード、QR コード付きインストールページの共有、UDID 収集、クラッシュレポート閲覧など、Zealot に最も近いホスト型サービスの一つです。ただしプロプライエタリ SaaS（データ保管先は東京）であり、無料プランはごく小規模なチーム向けです。Zealot CE は無料・オープンソース・セルフホストで、ユーザー数・インストール回数ともに無制限です。"
+  },
+  "compare.chooseOther": {
+    "message": "{name} を選ぶべきケース"
+  },
+  "compare.appcircle.seo.title": {
+    "message": "Zealot vs Appcircle"
+  },
+  "compare.appcircle.seo.description": {
+    "message": "モバイル CI/CD、プライベートアプリストア、署名管理を備えたプラットフォーム。セルフホストは Corporate プランで利用可能。"
+  },
+  "compare.pgyer.seo.title": {
+    "message": "Zealot vs Pgyer"
+  },
+  "compare.pgyer.seo.description": {
+    "message": "中国で広く利用されているホスト型 QR コードビルド配信サービス。アップロードは無料、ストレージとインストール API 利用量に応じた従量課金。"
+  },
+  "compare.app-space.seo.title": {
+    "message": "Zealot vs App Space"
+  },
+  "compare.app-space.seo.description": {
+    "message": "iOS・Android SDK、差分アップデート、シェイクによるバグ報告フローを備えた Apache-2.0 のセルフホスト型アプリストア。2024 年以降は開発ペースが鈍化。"
+  },
+  "compare.firebase-app-distribution.seo.title": {
+    "message": "Zealot vs Firebase App Distribution"
+  },
+  "compare.firebase-app-distribution.seo.description": {
+    "message": "Google がホストするベータ配信サービス。Firebase の両プランで無料と記載されており、Crashlytics と統合されています。"
+  },
+  "compare.deploygate.seo.title": {
+    "message": "Zealot vs DeployGate"
+  },
+  "compare.deploygate.seo.description": {
+    "message": "リンクインストール、デバイス管理、内蔵クラッシュ収集を備えた実績あるホスト型 iOS・Android 配信サービス。"
+  },
+  "compare.bestfor.appcircle": {
+    "message": "モバイル CI/CD、署名管理、プライベートストアを 1 つのプラットフォームで完結させたいチーム"
+  },
+  "compare.bestfor.app-space": {
+    "message": "ホットアップデート SDK 付きの軽量なセルフホスト型アプリストアを求めるチーム"
+  },
+  "compare.bestfor.deploygate": {
+    "message": "ホスト型配信、クラッシュレポート、アカウント不要のインストールリンクを求めるチーム"
+  },
+  "compare.bestfor.firebase": {
+    "message": "すでに Firebase を利用しており、無料配信と Crashlytics 連携を求めるチーム"
+  },
+  "compare.bestfor.pgyer": {
+    "message": "ホスト型配信や中国市場向けサービスを必要とするチーム"
+  },
+  "compare.dimension.api": {
+    "message": "REST API と CLI"
+  },
+  "compare.dimension.channels": {
+    "message": "チャンネルとリリース"
+  },
+  "compare.dimension.ci": {
+    "message": "Fastlane と CI"
+  },
+  "compare.dimension.data": {
+    "message": "ビルドの保管場所"
+  },
+  "compare.dimension.deployment": {
+    "message": "デプロイ形態"
+  },
+  "compare.dimension.devices": {
+    "message": "iOS UDID とデバイス管理"
+  },
+  "compare.dimension.diagnostics": {
+    "message": "クラッシュ診断"
+  },
+  "compare.dimension.install": {
+    "message": "インストールページと QR コード"
+  },
+  "compare.dimension.license": {
+    "message": "ライセンス"
+  },
+  "compare.dimension.limits": {
+    "message": "テスター・ストレージ制限"
+  },
+  "compare.dimension.platforms": {
+    "message": "対応プラットフォーム"
+  },
+  "compare.dimension.pricing": {
+    "message": "料金モデル"
+  },
+  "compare.dimension.sdk": {
+    "message": "アプリ内アップデート SDK"
+  },
+  "compare.dimension.teams": {
+    "message": "チームと権限管理"
+  },
+  "compare.dimension.teardown": {
+    "message": "パッケージ解析"
+  },
+  "compare.dimension.webhooks": {
+    "message": "Webhook 通知"
+  },
+  "compare.z.platforms": {
+    "message": "Android、iOS、macOS、Windows、Linux、HarmonyOS"
+  },
+  "compare.z.webhooks": {
+    "message": "アップロード・ダウンロード・変更履歴イベント / Slack、Discord、Feishu、DingTalk、WeCom"
+  },
+  "compare.state.yes": {
+    "message": "あり"
+  },
+  "compare.state.partly": {
+    "message": "一部"
+  },
+  "compare.state.no": {
+    "message": "なし"
+  },
+  "compare.state.info": {
+    "message": "情報"
+  },
+  "compare.group.setup": {
+    "message": "デプロイとライセンス"
+  },
+  "compare.group.distribution": {
+    "message": "配信機能"
+  },
+  "compare.group.developer": {
+    "message": "開発者連携"
+  },
+  "compare.group.operations": {
+    "message": "チームと診断"
+  },
+  "compare.type.app-center": {
+    "message": "提供終了済みの Microsoft SaaS"
+  },
+  "compare.app-center.deployment": {
+    "message": "クラウドのみ / セルフホストオプションの記載なし"
+  },
+  "compare.app-center.license": {
+    "message": "プロプライエタリ SaaS / SDK のみオープンソース"
+  },
+  "compare.app-center.platforms": {
+    "message": "Android、iOS、macOS、UWP、WPF、WinForms / Linux 非対応"
+  },
+  "compare.app-center.channels": {
+    "message": "プライベート・パブリック・共有グループ / チャンネル階層なし"
+  },
+  "compare.app-center.install": {
+    "message": "Web インストールポータル、メールリンク、一部ページで QR コード対応"
+  },
+  "compare.app-center.devices": {
+    "message": "UDID 収集、Apple への登録、既存 IPA の自動再署名に対応"
+  },
+  "compare.app-center.api": {
+    "message": "Swagger 付き REST API と CLI / GraphQL なし"
+  },
+  "compare.app-center.ci": {
+    "message": "ホスト型ビルド、Azure DevOps タスク、Jenkins プラグイン、Fastlane プラグイン"
+  },
+  "compare.app-center.webhooks": {
+    "message": "Slack と Teams のみ / その他の連携先には Azure Function の中継が必要"
+  },
+  "compare.app-center.sdk": {
+    "message": "強制アップデートダイアログ付きアプリ内更新 / 一部プラットフォーム非対応"
+  },
+  "compare.app-center.teams": {
+    "message": "Azure AD セキュリティグループを配信グループへ直接マッピング可能"
+  },
+  "compare.app-center.data": {
+    "message": "米国のみで処理されるマルチテナント共有ストレージ / 分離ストレージや顧客管理キーなし"
+  },
+  "compare.app-center.diagnostics": {
+    "message": "dSYM・mapping.txt シンボリケーション対応の内蔵クラッシュ・エラー診断"
+  },
+  "compare.app-center.teardown": {
+    "message": "シンボリケーション用の dSYM・ProGuard マッピングアップロードのみ（パッケージ解析ではない）"
+  },
+  "compare.app-center.limits": {
+    "message": "グループあたり 30,000 人、アプリあたり 100 グループ、アーカイブ最大 4 GB / 提供終了済み"
+  },
+  "compare.app-center.pricing": {
+    "message": "Distribute 単体価格の記載なし / 2025 年 3 月 31 日に提供終了"
+  },
+  "compare.app-center.z1": {
+    "message": "現在も稼働しており、自社で管理できるセルフホスト型の配信サービスが必要。"
+  },
+  "compare.app-center.z2": {
+    "message": "ビルド成果物、テスター、データをすべて自社環境内に留めたい。"
+  },
+  "compare.app-center.z3": {
+    "message": "パッケージ解析、バックアップ、任意の通知サービスへ送れる Webhook が欲しい。"
+  },
+  "compare.app-center.o1": {
+    "message": "アップロード済み IPA の自動再署名機能を活用していた。"
+  },
+  "compare.app-center.o2": {
+    "message": "Azure AD セキュリティグループからテスターグループへの直接マッピングに依存していた。"
+  },
+  "compare.app-center.o3": {
+    "message": "シンボリケーション付きの内蔵クラッシュ診断が必要だった。"
+  },
+  "compare.app-center.chooseOtherTitle": {
+    "message": "App Center が強みとしていた点"
+  },
+  "compare.app-center.faq1q": {
+    "message": "App Center Distribute は今でも利用できますか？"
+  },
+  "compare.app-center.faq2q": {
+    "message": "App Center Distribute をセルフホストすることはできましたか？"
+  },
+  "compare.app-center.faq3q": {
+    "message": "Microsoft が推奨している代替サービスは何ですか？"
+  },
+  "compare.app-center.faq1a": {
+    "message": "いいえ。Visual Studio App Center は 2025 年 3 月 31 日に提供を終了し、ログインおよび API 呼び出しは停止されました。Analytics と Diagnostics のみ 2027 年 3 月末まで延長されています。"
+  },
+  "compare.app-center.faq2a": {
+    "message": "セルフホストのオプションはドキュメントに記載されていませんでした。Microsoft ファーストパーティの Azure マルチテナントサービスであり、配信データはすべて米国で処理され、分離されたデータストレージはありませんでした。"
+  },
+  "compare.app-center.faq3a": {
+    "message": "iOS のテストビルドには TestFlight、Android のテストビルドには Google Play Console、自動ストア配信には Azure Pipelines タスク、Microsoft Store アプリには Partner Center Package Flights が推奨されています。"
+  },
+  "compare.app-center.tagline": {
+    "message": "Microsoft は 2025 年に App Center の配信サービスを終了し、Analytics と Diagnostics のみ 2027 年 3 月まで延長しています。本ページでは Zealot と当時の App Center Distribute の機能を比較します。"
+  },
+  "compare.app-center.shortAnswer": {
+    "message": "App Center Distribute は 2025 年 3 月 31 日に提供を終了しており、Microsoft は iOS テスター向けに TestFlight、Android テスター向けに Google Play Console への移行を案内しています。終了前はホスト型配信、iOS 自動再署名、Azure AD グループ連携、内蔵クラッシュ診断を提供していました。Zealot CE は現在も稼働しているセルフホスト・オープンソースの代替ソリューションで、ユーザー数・インストール回数ともに無制限です。"
+  },
+  "compare.app-center.seo.title": {
+    "message": "Zealot vs App Center（提供終了）"
+  },
+  "compare.app-center.seo.description": {
+    "message": "Microsoft は 2025 年に App Center の配信サービスを終了し、Analytics と Diagnostics のみ 2027 年 3 月まで延長しています。本ページでは Zealot と当時の App Center Distribute を比較します。"
+  }
+}

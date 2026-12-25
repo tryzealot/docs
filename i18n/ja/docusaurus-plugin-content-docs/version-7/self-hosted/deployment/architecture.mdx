@@ -1,0 +1,23 @@
+---
+sidebar_label: "アーキテクチャ"
+---
+
+# Zealot アーキテクチャ
+
+Zealot を稼働させるには、以下のサービス構成が必要です。
+
+- 主に amd64 / arm64 ベースの Linux 環境
+- Zealot が提供する Web、API、およびバックグラウンドサービス
+- アップロードされたアプリファイルを保存するローカルまたはクラウドストレージ
+- データおよびキャッシュサービスを支える PostgreSQL データベース
+
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<ThemedImage
+  alt="アーキテクチャ"
+  sources={{
+    light: useBaseUrl('/img/5.3.0/architecture-light.png'),
+    dark: useBaseUrl('/img/5.3.0/architecture-dark.png'),
+  }}
+/>
