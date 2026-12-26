@@ -1,0 +1,79 @@
+# Zealot MCP <ProBadge />
+
+Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, and Codex can connect directly to your Zealot instance to search releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), and audit package teardown metadata across your organizations.
+
+## Prerequisites
+
+- A Zealot deployment with an active **Zealot Pro** license (`POST /mcp` returns HTTP `403 Forbidden` when unlicensed or downgraded).
+- A Zealot **User API Token** from your [User Settings](/docs/user-guide/user_settings).
+
+## Authentication and Endpoint
+
+- **Endpoint**: `https://<your-zealot-host>/mcp`
+- **Transport**: Stateless Streamable HTTP (`POST` JSON-RPC 2.0)
+- **Authentication**: HTTP header `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>` (query-string tokens are rejected with HTTP `401 Unauthorized`).
+
+## Client Configuration
+
+### Claude Code
+
+```bash
+claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
+  --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
+```
+
+### Cursor
+
+Add the following entry to `.cursor/mcp.json` (or your global Cursor MCP configuration):
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+### Codex
+
+Add the following entry to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.zealot]
+url = "https://<your-zealot-host>/mcp"
+http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
+```
+
+## Available Read-Only Tools
+
+All tools are strictly read-only (`readOnlyHint: true`). Most list and search tools accept an optional `org_slug`: pass it to narrow to one organization, or omit it to search across all organizations you can access.
+
+| Tool | Purpose | Key Parameters |
+| --- | --- | --- |
+| `list_organizations` | List organizations you can access with your role in each | *(none)* |
+| `list_organization_members` | List members and roles of an organization | `org_slug` (required), `page`, `limit` |
+| `list_apps` | List and search apps with inline scheme/channel summaries | `org_slug`, `query`, `archived`, `page`, `limit` |
+| `get_app` | Inspect an app's full scheme/channel tree and latest release per channel | `app_id` (required) |
+| `get_channel` | Inspect a channel's versions, branches, release types, and recent releases | `channel_slug` or `channel_id` |
+| `search_releases` | Search releases by keyword (name, bundle ID, branch, commit, changelog, version, build) and structured filters | `org_slug`, `app_id`, `channel_slug`, `query`, `device_type`, `release_type`, `branch`, `release_version`, `build_version`, `created_after`, `created_before`, `page`, `limit` |
+| `get_release` | Inspect full release details, full changelog, custom fields, and organization-routed web/install/download URLs | `release_id` (required) |
+| `search_debug_files` | Search iOS dSYM and Android ProGuard files by crash UUID, binary/library object name, bundle ID, or version | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
+| `get_teardown` | Inspect parsed package metadata (permissions, entitlements, URL schemes, deep links, certificates, provisioning profile, native architectures, SDK versions) | `release_id` or `teardown_id`, `include_all_devices` |
+
+## Pagination and Output Limits
+
+- All paginated tools default to `page: 1`, `limit: 20` (maximum `50`) and return `pagination: { page, limit, total, has_more }`.
+- `search_releases` returns truncated changelog summaries (~500 characters) in list items; call `get_release` for the full changelog and custom fields.
+- `get_teardown` caps `devices` to the first 50 UDIDs along with `devices_count` by default; pass `include_all_devices: true` to return the full list.
+
+## Security and Privacy
+
+- **Read-only by design**: No mutating or destructive operations are exposed.
+- **Tenant isolation**: Queries strictly respect your organization memberships and roles. Accessing a nonexistent or unauthorized organization or resource returns a uniform `"not found"` tool error so other tenants are never disclosed. System Admins retain cross-organization read access.
+- **Secret redaction**: Channel keys, channel passwords, user API tokens, webhook secrets, and Apple private keys are never included in MCP responses.
+- **Member email masking**: `list_organization_members` masks member emails for `member` and `developer` callers and shows full emails only to `admin`, `owner`, and System Admin callers.

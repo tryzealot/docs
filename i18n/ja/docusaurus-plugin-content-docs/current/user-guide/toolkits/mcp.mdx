@@ -1,0 +1,79 @@
+# Zealot MCP <ProBadge />
+
+Zealot Pro は `POST /mcp` に読み取り専用の **Model Context Protocol (MCP)** サーバー（Stateless Streamable HTTP）を内蔵しています。Claude Code、Cursor、Codex などの AI コーディングエージェントから Zealot インスタンスへ直接接続し、複数組織をまたいでリリースの検索、チェンジログの確認、クラッシュ UUID による dSYM / ProGuard シンボル検索、パッケージ解析メタデータの確認を行えます。
+
+## 前提条件
+
+- 有効な **Zealot Pro** ライセンスが適用された Zealot インスタンス（未ライセンスまたはダウングレード時は `POST /mcp` が HTTP `403 Forbidden` を返します）。
+- [ユーザー設定](/docs/user-guide/user_settings) から取得した **ユーザー API トークン**。
+
+## エンドポイントと認証
+
+- **エンドポイント**: `https://<your-zealot-host>/mcp`
+- **トランスポート**: Stateless Streamable HTTP（`POST` JSON-RPC 2.0）
+- **認証**: HTTP ヘッダー `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>`（クエリ文字列のトークンは受け付けず、未認証・無効なトークンには HTTP `401 Unauthorized` を返します）。
+
+## クライアント設定
+
+### Claude Code
+
+```bash
+claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
+  --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
+```
+
+### Cursor
+
+`.cursor/mcp.json`（またはグローバル設定）に以下を追加します：
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+### Codex
+
+`~/.codex/config.toml` に以下を追加します：
+
+```toml
+[mcp_servers.zealot]
+url = "https://<your-zealot-host>/mcp"
+http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
+```
+
+## 利用可能な読み取り専用ツール
+
+すべてのツールは厳格な読み取り専用（`readOnlyHint: true`）です。一覧・検索ツールの多くは任意の `org_slug` を受け取り、指定時は単一組織に絞り込み、省略時はアクセス可能な全組織を横断して検索します。
+
+| ツール | 用途 | 主なパラメーター |
+| --- | --- | --- |
+| `list_organizations` | アクセス可能な組織と各自のロールを一覧表示 | *（なし）* |
+| `list_organization_members` | 指定組織のメンバーとロールを一覧表示 | `org_slug`（必須）, `page`, `limit` |
+| `list_apps` | キーワードやアーカイブ状態でアプリを検索し、スキーム・チャンネル概要を取得 | `org_slug`, `query`, `archived`, `page`, `limit` |
+| `get_app` | アプリのスキーム・チャンネル階層と各チャンネルの最新リリース概要を取得 | `app_id`（必須） |
+| `get_channel` | チャンネルのバージョン・ブランチ・リリース種別と最近のリリースを取得 | `channel_slug` または `channel_id` |
+| `search_releases` | キーワード（名前、Bundle ID、ブランチ、コミット、チェンジログ、バージョン、ビルド番号）と条件でリリースを検索 | `org_slug`, `app_id`, `channel_slug`, `query`, `device_type`, `release_type`, `branch`, `release_version`, `build_version`, `created_after`, `created_before`, `page`, `limit` |
+| `get_release` | 完全なチェンジログ、カスタムフィールド、組織ルーティング済み Web/インストール/ダウンロード URL を取得 | `release_id`（必須） |
+| `search_debug_files` | クラッシュ UUID、バイナリ/ライブラリ名、Bundle ID、バージョンで iOS dSYM / Android ProGuard を検索 | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
+| `get_teardown` | パッケージ解析メタデータ（権限、Entitlements、URL Schemes、Deep Links、証明書、プロビジョニングプロファイル、アーキテクチャ、SDK バージョン）を取得 | `release_id` または `teardown_id`, `include_all_devices` |
+
+## ページネーションと出力制限
+
+- ページネーション対応ツールは既定で `page: 1`、`limit: 20`（最大 `50`）となり、`pagination: { page, limit, total, has_more }` を返します。
+- `search_releases` の一覧項目ではチェンジログを約 500 文字に要約します。全文とカスタムフィールドは `get_release` で取得してください。
+- `get_teardown` は既定で `devices_count` と先頭 50 件の UDID のみを返します。全件取得する場合は `include_all_devices: true` を指定してください。
+
+## セキュリティとプライバシー
+
+- **読み取り専用**: 変更・削除系の操作は提供しません。
+- **テナント分離**: 組織メンバーシップとロールを厳格に適用します。存在しないリソースや権限のない組織へのアクセスは一貫して `"not found"` エラーを返し、他テナントの存在を開示しません。システム管理者は組織横断の読み取り権限を保持します。
+- **機密情報の除外**: チャンネルキー、チャンネルパスワード、ユーザー API トークン、Webhook シークレット、Apple 秘密鍵はレスポンスに含まれません。
+- **メールアドレスのマスキング**: `list_organization_members` は `member`・`developer` に対してメールアドレスをマスクし、`admin`・`owner`・システム管理者のみ完全なメールアドレスを表示します。

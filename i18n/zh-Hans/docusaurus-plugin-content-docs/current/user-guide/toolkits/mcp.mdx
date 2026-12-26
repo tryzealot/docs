@@ -1,0 +1,79 @@
+# Zealot MCP <ProBadge />
+
+Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、按崩溃 UUID 检索 dSYM / ProGuard 符号表，以及审计安装包解析元数据。
+
+## 前置条件
+
+- 已激活有效 **Zealot Pro** 许可证的 Zealot 实例（未授权或降级状态下 `POST /mcp` 返回 HTTP `403 Forbidden`）。
+- 在 [个人设置](/docs/user-guide/user_settings) 中获取的 **用户 API Token**。
+
+## 端点与认证
+
+- **端点地址**：`https://<your-zealot-host>/mcp`
+- **传输协议**：Stateless Streamable HTTP（`POST` JSON-RPC 2.0）
+- **认证方式**：HTTP 请求头 `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>`（不接受 URL query 中的 `token` 参数，未认证或无效 Token 返回 HTTP `401 Unauthorized`）。
+
+## 客户端配置
+
+### Claude Code
+
+```bash
+claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
+  --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
+```
+
+### Cursor
+
+在 `.cursor/mcp.json`（或全局 Cursor MCP 配置）中添加：
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+### Codex
+
+在 `~/.codex/config.toml` 中添加：
+
+```toml
+[mcp_servers.zealot]
+url = "https://<your-zealot-host>/mcp"
+http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
+```
+
+## 可用只读工具
+
+全部工具严格只读（`readOnlyHint: true`）。大多数列表与搜索工具支持可选参数 `org_slug`：传入时限定在单个组织内检索，省略时在当前用户有权访问的所有组织范围内搜索。
+
+| 工具 | 用途 | 主要参数 |
+| --- | --- | --- |
+| `list_organizations` | 列出当前用户有权访问的组织及各自角色 | *（无）* |
+| `list_organization_members` | 列出指定组织的成员与角色 | `org_slug`（必填）、`page`、`limit` |
+| `list_apps` | 按关键词与归档状态搜索应用，附带 scheme/channel 概要 | `org_slug`、`query`、`archived`、`page`、`limit` |
+| `get_app` | 查看应用完整 scheme/channel 树及各渠道最新发布摘要 | `app_id`（必填） |
+| `get_channel` | 查看渠道的版本、分支、发布类型聚合与近期发布 | `channel_slug` 或 `channel_id` |
+| `search_releases` | 多条件检索发布记录（关键词匹配名称、Bundle ID、分支、提交、Changelog、版本号、构建号） | `org_slug`、`app_id`、`channel_slug`、`query`、`device_type`、`release_type`、`branch`、`release_version`、`build_version`、`created_after`、`created_before`、`page`、`limit` |
+| `get_release` | 查看完整发布详情、完整 Changelog、自定义字段与组织路由后的 Web/安装/下载链接 | `release_id`（必填） |
+| `search_debug_files` | 按崩溃 UUID、二进制/库名、Bundle ID 或版本搜索 iOS dSYM / Android ProGuard 符号表 | `org_slug`、`app_id`、`device_type`、`release_version`、`build_version`、`uuid`、`object`、`bundle_id`、`page`、`limit` |
+| `get_teardown` | 查看安装包深度解析元数据（权限、Entitlements、URL Schemes、Deep Links、签名证书、描述文件、架构、SDK 版本） | `release_id` 或 `teardown_id`、`include_all_devices` |
+
+## 分页与上下文保护
+
+- 所有分页工具默认 `page: 1`、`limit: 20`（最大 `50`），响应包含 `pagination: { page, limit, total, has_more }`。
+- `search_releases` 列表项仅返回约 500 字符的 Changelog 摘要；完整 Changelog 与自定义字段请调用 `get_release`。
+- `get_teardown` 默认返回 `devices_count` 与前 50 台设备 UDID；如需全部设备列表，传入 `include_all_devices: true`。
+
+## 安全与隐私保障
+
+- **默认只读**：不暴露任何上传、修改或删除操作。
+- **租户隔离**：严格遵守用户所属组织与组织角色；访问不存在或无权访问的资源统一返回 `"not found"` 工具错误，不泄露其他租户的存在。系统管理员保留跨组织读取权限。
+- **敏感字段屏蔽**：响应中永不返回渠道 Key、渠道密码、用户 API Token、Webhook 密钥或 Apple 私钥。
+- **成员邮箱脱敏**：`list_organization_members` 对 `member` 和 `developer` 角色脱敏邮箱，仅对 `admin`、`owner` 和系统管理员返回完整邮箱。
