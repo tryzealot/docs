@@ -94,9 +94,5 @@
   "sidebar.developerGuide.category.Local Development": {
     "message": "本地开发",
     "description": "The label for category 'Local Development' in sidebar 'developerGuide'"
-  },
-  "sidebar.userGuide.category.Pro": {
-    "message": "Pro 专业版",
-    "description": "The label for category 'Pro' in sidebar 'userGuide'"
   }
 }

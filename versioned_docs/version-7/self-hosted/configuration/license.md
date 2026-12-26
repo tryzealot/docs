@@ -2,7 +2,7 @@
 sidebar_label: Pro License
 ---
 
-# Pro License Configuration
+# Pro License Configuration <ProBadge />
 
 Zealot Pro unlocks multi-organization isolation, faster native app package analysis on Linux, priority support, and upcoming Pro features on your self-hosted Zealot instance.
 
@@ -62,7 +62,7 @@ If you use organization subdomains in Pro, the canonical `ZEALOT_DOMAIN` base ho
 - **One deployment per token**: A License Token can be active on one Zealot deployment at a time.
 - **Automatic renewal**: After activation, Zealot renews the license in the background. Short network interruptions do not affect Pro features.
 
-You do not need to configure anything else for normal use.
+You do not need to configure anything else for normal use. System Admins can inspect the active license status, bound deployment state, and component release notes (`zealot-pro` and `app-info-charge`) directly from the **Pro License** page in the admin panel.
 
 ## 4. Subscription Expiry and Downgrade
 

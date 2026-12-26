@@ -22,6 +22,7 @@ const sidebars: SidebarItemConfig[] = [
     },
     items: [
       "user-guide/organizations",
+      "user-guide/organization-settings",
       "user-guide/collaborators",
       "user-guide/administrator/permissions",
       "user-guide/administrator/users",
@@ -39,6 +40,7 @@ const sidebars: SidebarItemConfig[] = [
       "user-guide/apps/schemes-channels",
       "user-guide/apps/upload",
       "user-guide/apps/supported-formats",
+      "user-guide/apps/native-parser",
       "user-guide/apps/detail",
       "user-guide/apps/index",
       "user-guide/apps/archive",
@@ -102,23 +104,6 @@ const sidebars: SidebarItemConfig[] = [
           "user-guide/administrator/monitoring/database-analytics",
         ],
       },
-    ],
-  },
-  {
-    value: "<hr />",
-    type: "html",
-  },
-  {
-    label: "Pro",
-    type: "category",
-    link: {
-      type: "generated-index",
-    },
-    items: [
-      "user-guide/pro/organizations",
-      "user-guide/pro/organization-settings",
-      "user-guide/pro/license",
-      "user-guide/pro/native-parser",
     ],
   },
   {

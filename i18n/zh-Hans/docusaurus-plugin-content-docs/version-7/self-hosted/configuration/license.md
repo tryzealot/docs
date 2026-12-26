@@ -2,7 +2,7 @@
 sidebar_label: Pro 许可证配置
 ---
 
-# Pro 许可证配置
+# Pro 许可证配置 <ProBadge />
 
 Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台更快的原生安装包解析、优先支持以及后续持续推出的 Pro 功能。
 
@@ -62,7 +62,7 @@ docker compose up -d
 - **一个 Token 对应一个部署**：同一个 License Token 同一时间只能在一个 Zealot 部署上使用。
 - **自动续订**：激活后，Zealot 会在后台自动续订许可证。短暂的网络中断不会影响 Pro 功能。
 
-正常使用不需要额外配置。
+正常使用不需要额外配置。系统管理员可在管理后台的 **Pro 许可证** 页面随时查看当前许可证状态、实例绑定状态，以及 `zealot-pro` 与 `app-info-charge` 的组件更新说明。
 
 ## 4. 订阅到期与降级
 

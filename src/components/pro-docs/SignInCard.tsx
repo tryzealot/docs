@@ -386,7 +386,7 @@ export default function SignInCard({
 
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--zealot-text-muted)]">
         <Link
-          to="/docs/user-guide/pro/organizations"
+          to="/docs/user-guide/organizations"
           className="font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
         >
           <Translate id="proDocs.signIn.publicGuidesLink">

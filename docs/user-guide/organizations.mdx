@@ -12,9 +12,9 @@ Community Edition has two global roles: System Admin (`admin`) and `member`. `de
 
 The organization entry at the top of the sidebar always shows the default organization. `New Organization` carries a `PRO` badge and opens an upgrade note; it does not create anything. Community Edition users do not need to create an organization — create an app instead. A member can create an app when **Members can create apps** is enabled, and becomes that app's owner.
 
-## Multiple organizations in Pro
+## Multiple organizations in Pro <ProBadge />
 
-`Pro` persists the same organization concept as database records. You can create several organizations, invite members, assign organization roles, and route by organization slug or subdomain. Pro also has a dedicated members page.
+`Pro` persists the same organization concept as database records. You can create several organizations, invite members via email (with a confirmation page to accept or decline before joining), assign organization roles, transfer ownership, and configure each organization in [Organization Settings](/docs/user-guide/organization-settings). Pro also has a dedicated members page.
 
 :::note
 After switching organizations, the app list, debug files and dashboard statistics only show content from the current organization.
@@ -22,7 +22,7 @@ After switching organizations, the app list, debug files and dashboard statistic
 
 ### Subdomain routing
 
-Each organization's subdomain is derived automatically from its slug as `<slug>.<base-host>`. Slug and subdomain are immutable after creation, and there is no custom subdomain input in this release — choose the slug you want to use as the host label when creating the organization.
+Each organization's subdomain is derived automatically from its slug as `<slug>.<base-host>`. Organization owners can rename a non-default organization's slug in [Organization Settings](/docs/user-guide/organization-settings); previous slugs are reserved as former slugs and redirect with HTTP `301` so existing bookmarks and CI links keep working.
 
 - The base host (`ZEALOT_DOMAIN`) resolves the default organization unless a path slug explicitly names another organization.
 - `<slug>.<base-host>` resolves that organization; `www` is ignored as a tenant label; an unknown host label falls back to the default organization.
@@ -31,7 +31,7 @@ Each organization's subdomain is derived automatically from its slug as `<slug>.
 
 See [Environment Variables](/docs/self-hosted/configuration/environment-variables) for the `ZEALOT_DOMAIN` base host, wildcard DNS, wildcard TLS and reverse-proxy `Host` prerequisites.
 
-## Organization roles
+## Organization roles <ProBadge />
 
 Organization roles are `Pro`-only. Pro stores them as membership records; Community Edition has no organization table, no organization membership records and no organization role writes.
 

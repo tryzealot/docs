@@ -90,9 +90,5 @@
   "sidebar.developerGuide.doc.API": {
     "message": "API",
     "description": "The label for the doc item 'API' in sidebar 'developerGuide', linking to the doc developer-guide/api"
-  },
-  "sidebar.userGuide.category.Pro": {
-    "message": "Pro",
-    "description": "The label for category 'Pro' in sidebar 'userGuide'"
   }
 }
