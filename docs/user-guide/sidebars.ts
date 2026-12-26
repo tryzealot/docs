@@ -79,11 +79,7 @@ const sidebars: SidebarItemConfig[] = [
     link: {
       type: "generated-index",
     },
-    items: [
-      "user-guide/toolkits/teardown",
-      "user-guide/toolkits/fetch-udid",
-      "user-guide/toolkits/mcp",
-    ],
+    items: ["user-guide/toolkits/teardown", "user-guide/toolkits/fetch-udid"],
   },
   {
     label: "Administration",

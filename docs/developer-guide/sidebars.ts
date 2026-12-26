@@ -35,6 +35,11 @@ const sidebars: SidebarItemConfig[] = [
     id: "developer-guide/api",
   },
   {
+    label: "MCP",
+    type: "doc",
+    id: "developer-guide/mcp",
+  },
+  {
     collapsible: true,
     label: "Contributing",
     type: "category",
