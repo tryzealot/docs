@@ -11,7 +11,9 @@ import SignInCard, {
 import {
   clearProDocsSession,
   normalizeProDocsLocale,
+  readLastProDocSlug,
   readProDocsSession,
+  writeLastProDocSlug,
   writeProDocsSession,
   type ProDocsSession,
 } from "@site/src/components/pro-docs/session";
@@ -57,7 +59,10 @@ export default function ProDocsPage(): ReactNode {
   const [loadingList, setLoadingList] = useState(false);
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [docError, setDocError] = useState<"not_found" | "error" | null>(null);
-  const pendingMagicTokenRef = useRef<string | null>(null);
+  const [pendingMagicToken, setPendingMagicToken] = useState<string | null>(
+    null,
+  );
+  const magicExchangeStartedRef = useRef(false);
 
   const handleAuthFailure = useCallback((err: unknown) => {
     if (err instanceof GatewayError) {
@@ -85,7 +90,8 @@ export default function ProDocsPage(): ReactNode {
     return false;
   }, []);
 
-  // Initialize session or exchange Magic Link token on arrival.
+  // Initialize once on mount: detect one-time Magic Link token OR immediately
+  // restore an existing local session (e.g. after switching site locales).
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
@@ -93,84 +99,95 @@ export default function ProDocsPage(): ReactNode {
 
     const urlToken = readQueryParam("token");
     if (urlToken) {
-      pendingMagicTokenRef.current = urlToken;
       // Strip the one-time token from the address bar and history immediately
       // before making any network request.
       updateQueryParams((params) => {
         params.delete("token");
       });
-    }
-
-    const magicToken = pendingMagicTokenRef.current;
-    if (magicToken) {
-      if (gatewayInitError) {
-        pendingMagicTokenRef.current = null;
-        setNotice({
-          kind: "error",
-          message: translate({
-            id: "proDocs.signIn.error.unavailable",
-            message:
-              "The documentation service is currently unavailable. Please try again later.",
-          }),
-        });
-        setAuthState("unauthenticated");
-        return;
-      }
-
-      if (!gateway) {
-        // Wait until useGateway finishes initializing; token is safely held in ref
-        // and already stripped from the URL.
-        setAuthState("exchanging");
-        return;
-      }
-
-      pendingMagicTokenRef.current = null;
-      let cancelled = false;
+      setPendingMagicToken(urlToken);
       setAuthState("exchanging");
-      setNotice(null);
-
-      gateway
-        .exchangeProDocsToken(magicToken)
-        .then((result) => {
-          if (cancelled) {
-            return;
-          }
-          const nextSession: ProDocsSession = {
-            token: result.token,
-            expiresAt: result.expiresAt,
-            email: result.email,
-          };
-          writeProDocsSession(nextSession);
-          setSession(nextSession);
-          setAuthState("authenticated");
-        })
-        .catch((err) => {
-          if (cancelled) {
-            return;
-          }
-          clearProDocsSession();
-          setSession(null);
-          if (err instanceof GatewayError && err.status === 403) {
-            setNotice({ kind: "unentitled" });
-          } else {
-            setNotice({ kind: "invalidLink" });
-          }
-          setAuthState("unauthenticated");
-        });
-
-      return () => {
-        cancelled = true;
-      };
+      return;
     }
 
     const stored = readProDocsSession();
     if (stored) {
+      const initialSlug = readQueryParam("doc") ?? readLastProDocSlug();
+      if (initialSlug) {
+        setActiveSlug(initialSlug);
+        setLoadingDoc(true);
+      }
+      setLoadingList(true);
       setSession(stored);
       setAuthState("authenticated");
     } else {
       setAuthState("unauthenticated");
     }
-  }, [gateway, gatewayInitError]);
+  }, []);
+
+  // Exchange a one-time Magic Link token only when one was present in the URL.
+  useEffect(() => {
+    if (!pendingMagicToken || magicExchangeStartedRef.current) {
+      return;
+    }
+
+    if (gatewayInitError) {
+      setPendingMagicToken(null);
+      setNotice({
+        kind: "error",
+        message: translate({
+          id: "proDocs.signIn.error.unavailable",
+          message:
+            "The documentation service is currently unavailable. Please try again later.",
+        }),
+      });
+      setAuthState("unauthenticated");
+      return;
+    }
+
+    if (!gateway) {
+      return;
+    }
+
+    magicExchangeStartedRef.current = true;
+    let cancelled = false;
+    setAuthState("exchanging");
+    setNotice(null);
+
+    gateway
+      .exchangeProDocsToken(pendingMagicToken)
+      .then((result) => {
+        if (cancelled) {
+          return;
+        }
+        const nextSession: ProDocsSession = {
+          token: result.token,
+          expiresAt: result.expiresAt,
+          email: result.email,
+        };
+        writeProDocsSession(nextSession);
+        setPendingMagicToken(null);
+        setSession(nextSession);
+        setAuthState("authenticated");
+      })
+      .catch((err) => {
+        if (cancelled) {
+          return;
+        }
+        clearProDocsSession();
+        setPendingMagicToken(null);
+        setSession(null);
+        if (err instanceof GatewayError && err.status === 403) {
+          setNotice({ kind: "unentitled" });
+        } else {
+          setNotice({ kind: "invalidLink" });
+        }
+        setAuthState("unauthenticated");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingMagicToken, gateway, gatewayInitError]);
 
   // Fetch document index when authenticated or when locale changes.
   useEffect(() => {
@@ -189,16 +206,19 @@ export default function ProDocsPage(): ReactNode {
           return;
         }
         setDocs(res.docs);
-        const requestedSlug = readQueryParam("doc");
+        const requestedSlug = readQueryParam("doc") ?? readLastProDocSlug();
         const matched = requestedSlug
           ? res.docs.find((d) => d.slug === requestedSlug)
           : undefined;
         const nextSlug = matched?.slug ?? res.docs[0]?.slug ?? null;
-        setActiveSlug(nextSlug);
-        if (nextSlug && requestedSlug !== nextSlug) {
-          updateQueryParams((params) => {
-            params.set("doc", nextSlug);
-          });
+        setActiveSlug((prev) => (prev === nextSlug ? prev : nextSlug));
+        if (nextSlug) {
+          writeLastProDocSlug(nextSlug);
+          if (readQueryParam("doc") !== nextSlug) {
+            updateQueryParams((params) => {
+              params.set("doc", nextSlug);
+            });
+          }
         }
       })
       .catch((err) => {
@@ -266,6 +286,7 @@ export default function ProDocsPage(): ReactNode {
 
   function handleSelectDoc(slug: string) {
     setActiveSlug(slug);
+    writeLastProDocSlug(slug);
     updateQueryParams((params) => {
       params.set("doc", slug);
     });

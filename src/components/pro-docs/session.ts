@@ -1,6 +1,7 @@
 import type { ProDocsLocale } from "@site/src/types";
 
 export const PRO_DOCS_SESSION_STORAGE_KEY = "zealot_pro_docs_session";
+const PRO_DOCS_LAST_SLUG_STORAGE_KEY = "zealot_pro_docs_last_slug";
 
 export interface ProDocsSession {
   token: string;
@@ -77,6 +78,32 @@ export function clearProDocsSession(): void {
 
   try {
     window.localStorage.removeItem(PRO_DOCS_SESSION_STORAGE_KEY);
+    window.sessionStorage.removeItem(PRO_DOCS_LAST_SLUG_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+export function readLastProDocSlug(): string | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const slug = window.sessionStorage.getItem(PRO_DOCS_LAST_SLUG_STORAGE_KEY);
+    return slug && slug.trim() ? slug.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeLastProDocSlug(slug: string): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(PRO_DOCS_LAST_SLUG_STORAGE_KEY, slug);
   } catch {
     // Ignore storage errors.
   }

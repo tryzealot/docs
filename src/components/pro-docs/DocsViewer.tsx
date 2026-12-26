@@ -1,7 +1,13 @@
+import type { ReactNode } from "react";
+import { useMemo } from "react";
 import Link from "@docusaurus/Link";
 import Translate from "@docusaurus/Translate";
+import TOC from "@theme/TOC";
+import TOCCollapsible from "@theme/TOCCollapsible";
 import ProBadge from "@site/src/components/ProBadge";
-import MarkdownRenderer from "@site/src/components/pro-docs/MarkdownRenderer";
+import MarkdownRenderer, {
+  extractToc,
+} from "@site/src/components/pro-docs/MarkdownRenderer";
 import { Button } from "@site/src/components/ui/Button";
 import {
   AlertTriangleIcon,
@@ -32,9 +38,14 @@ export default function DocsViewer({
   docError,
   onSelectDoc,
   onSignOut,
-}: DocsViewerProps): JSX.Element {
+}: DocsViewerProps): ReactNode {
+  const toc = useMemo(
+    () => (activeDoc ? extractToc(activeDoc.content) : []),
+    [activeDoc],
+  );
+
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Authenticated session header */}
       <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -64,15 +75,15 @@ export default function DocsViewer({
         </div>
       </header>
 
-      {/* Main layout: sidebar TOC + content */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+      {/* Main layout: sidebar guides + Docusaurus markdown article + right TOC */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_220px]">
         <aside className="rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-4 lg:sticky lg:top-20 lg:self-start">
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--zealot-text-muted)]">
             <BookOpenIcon className="h-3.5 w-3.5" />
             <Translate id="proDocs.viewer.tocTitle">Guides</Translate>
           </div>
 
-          {loadingList ? (
+          {loadingList && docs.length === 0 ? (
             <div className="space-y-2.5">
               <div className="h-10 animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
               <div className="h-10 animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
@@ -129,7 +140,7 @@ export default function DocsViewer({
         </aside>
 
         <article className="min-w-0 rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-6 sm:p-8">
-          {loadingList || loadingDoc ? (
+          {loadingDoc || (loadingList && !activeDoc) ? (
             <div className="space-y-4">
               <div className="h-8 w-2/3 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
               <div className="h-4 w-full animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
@@ -158,6 +169,12 @@ export default function DocsViewer({
             </div>
           ) : activeDoc ? (
             <div className="space-y-5">
+              {toc.length > 0 ? (
+                <div className="xl:hidden">
+                  <TOCCollapsible toc={toc} />
+                </div>
+              ) : null}
+
               {activeDoc.fallback ? (
                 <div
                   role="note"
@@ -183,6 +200,12 @@ export default function DocsViewer({
             </p>
           )}
         </article>
+
+        {toc.length > 0 ? (
+          <aside className="hidden xl:block">
+            <TOC toc={toc} />
+          </aside>
+        ) : null}
       </div>
     </div>
   );
