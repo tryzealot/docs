@@ -193,6 +193,15 @@ export default function ProPage(): ReactNode {
                 License configuration guide
               </Translate>
             </Link>
+            {" · "}
+            <Link
+              to="/pro/docs"
+              className="font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
+            >
+              <Translate id="pro.activation.customerDocs">
+                Customer documentation
+              </Translate>
+            </Link>
           </p>
         </section>
 

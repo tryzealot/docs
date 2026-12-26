@@ -7,6 +7,12 @@ import type {
   LicenseResponse,
   InquirySubmitRequest,
   InquirySubmitResponse,
+  ProDocsLocale,
+  ProDocsRequestLinkRequest,
+  ProDocsRequestLinkResponse,
+  ProDocsExchangeResponse,
+  ProDocsListResponse,
+  ProDocDetail,
 } from "@site/src/types";
 
 export class GatewayError extends Error {
@@ -116,6 +122,69 @@ export default class Gateway implements GatewayClient {
   async pricing(): Promise<GatewayPricingResponse> {
     const response = await fetch(`${this.baseURL}/pricing`, { method: "GET" });
     return this.handleResponse<GatewayPricingResponse>(response);
+  }
+
+  async requestProDocsLink(
+    data: ProDocsRequestLinkRequest,
+  ): Promise<ProDocsRequestLinkResponse> {
+    const response = await fetch(`${this.baseURL}/pro/docs/auth/request-link`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: data.email,
+        turnstileToken: data.turnstileToken,
+        locale: data.locale,
+      }),
+    });
+    return this.handleResponse<ProDocsRequestLinkResponse>(response);
+  }
+
+  async exchangeProDocsToken(token: string): Promise<ProDocsExchangeResponse> {
+    const response = await fetch(`${this.baseURL}/pro/docs/auth/exchange`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token }),
+    });
+    return this.handleResponse<ProDocsExchangeResponse>(response);
+  }
+
+  async listProDocs(
+    sessionToken: string,
+    locale: ProDocsLocale,
+  ): Promise<ProDocsListResponse> {
+    const params = new URLSearchParams({ locale });
+    const response = await fetch(
+      `${this.baseURL}/pro/docs?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+        },
+      },
+    );
+    return this.handleResponse<ProDocsListResponse>(response);
+  }
+
+  async getProDoc(
+    sessionToken: string,
+    slug: string,
+    locale: ProDocsLocale,
+  ): Promise<ProDocDetail> {
+    const params = new URLSearchParams({ locale });
+    const response = await fetch(
+      `${this.baseURL}/pro/docs/${encodeURIComponent(slug)}?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+        },
+      },
+    );
+    return this.handleResponse<ProDocDetail>(response);
   }
 
   async handleResponse<T>(response: Response): Promise<T> {

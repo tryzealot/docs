@@ -2318,5 +2318,119 @@
   },
   "proBadge.title": {
     "message": "Zealot Pro 功能"
+  },
+  "pro.activation.customerDocs": {
+    "message": "客户专属文档"
+  },
+  "proDocs.seo.title": {
+    "message": "Zealot Pro 客户文档"
+  },
+  "proDocs.seo.description": {
+    "message": "使用购买 Zealot Pro 时填写的邮箱登录，查看仅限订阅客户访问的部署与运维文档。"
+  },
+  "proDocs.state.verifying": {
+    "message": "正在验证你的登录链接…"
+  },
+  "proDocs.state.loading": {
+    "message": "正在加载客户文档…"
+  },
+  "proDocs.signIn.eyebrow": {
+    "message": "客户专属文档"
+  },
+  "proDocs.signIn.title": {
+    "message": "登录 Zealot Pro 客户文档"
+  },
+  "proDocs.signIn.description": {
+    "message": "客户专属的部署与运维指南仅对有效 Zealot Pro 订阅客户开放。输入你购买时使用的邮箱，我们将向你发送一次性登录链接。"
+  },
+  "proDocs.signIn.emailLabel": {
+    "message": "购买邮箱"
+  },
+  "proDocs.signIn.emailPlaceholder": {
+    "message": "you@company.com"
+  },
+  "proDocs.signIn.submit": {
+    "message": "发送登录链接"
+  },
+  "proDocs.signIn.sent.title": {
+    "message": "请查收邮件"
+  },
+  "proDocs.signIn.sent.body": {
+    "message": "如果该邮箱拥有有效的 Pro 许可证，我们已向其发送了登录链接。请在 30 分钟内打开邮件中的链接以访问客户专属 Pro 文档。"
+  },
+  "proDocs.signIn.sent.another": {
+    "message": "使用其他邮箱"
+  },
+  "proDocs.signIn.error.unavailable": {
+    "message": "文档服务暂时不可用，请稍后再试。"
+  },
+  "proDocs.signIn.error.emailRequired": {
+    "message": "请输入购买 Pro 许可证时使用的邮箱地址。"
+  },
+  "proDocs.signIn.error.verification": {
+    "message": "请先完成人机验证后再请求登录链接。"
+  },
+  "proDocs.signIn.error.failed": {
+    "message": "暂时无法处理你的请求，请稍后重试。"
+  },
+  "proDocs.signIn.error.missingSiteKey": {
+    "message": "当前环境未配置人机验证。"
+  },
+  "proDocs.signIn.publicGuidesLink": {
+    "message": "浏览公开的 Pro 功能指南"
+  },
+  "proDocs.signIn.pricingLink": {
+    "message": "还没有 Pro 许可证？查看价格"
+  },
+  "proDocs.notice.expired": {
+    "message": "你的文档登录会话已过期，请在下方重新获取登录链接。"
+  },
+  "proDocs.notice.invalidLink": {
+    "message": "该登录链接无效或已过期，请在下方重新获取新的登录链接。"
+  },
+  "proDocs.notice.unentitled.title": {
+    "message": "需要有效的 Pro 订阅"
+  },
+  "proDocs.notice.unentitled.body": {
+    "message": "你的 Pro 许可证当前已失效或已超出续费宽限期。请续费订阅以恢复客户文档访问权限。"
+  },
+  "proDocs.notice.unentitled.cta": {
+    "message": "查看价格并续费"
+  },
+  "proDocs.viewer.headerTitle": {
+    "message": "客户专属文档"
+  },
+  "proDocs.viewer.signedInAs": {
+    "message": "当前登录"
+  },
+  "proDocs.viewer.signOut": {
+    "message": "退出登录"
+  },
+  "proDocs.viewer.tocTitle": {
+    "message": "文档目录"
+  },
+  "proDocs.viewer.emptyList": {
+    "message": "暂无可用的客户文档。"
+  },
+  "proDocs.viewer.publicGuidesLink": {
+    "message": "公开的 Pro 功能指南 →"
+  },
+  "proDocs.viewer.notFound": {
+    "message": "未找到请求的文档，请从左侧目录选择其他指南。"
+  },
+  "proDocs.viewer.loadError": {
+    "message": "暂时无法加载该文档，请刷新页面后重试。"
+  },
+  "proDocs.viewer.fallbackNotice": {
+    "message": "该指南暂未提供当前语言的翻译，当前显示英文版本。"
+  },
+  "proDocs.viewer.selectPrompt": {
+    "message": "请从左侧目录选择一篇指南开始阅读。"
+  },
+  "proDocs.code.copy": {
+    "message": "复制"
+  },
+  "proDocs.code.copied": {
+    "message": "已复制"
   }
 }

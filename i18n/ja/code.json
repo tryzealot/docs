@@ -2317,5 +2317,119 @@
   },
   "proBadge.title": {
     "message": "Zealot Pro 機能"
+  },
+  "pro.activation.customerDocs": {
+    "message": "契約者向けドキュメント"
+  },
+  "proDocs.seo.title": {
+    "message": "Zealot Pro 契約者向けドキュメント"
+  },
+  "proDocs.seo.description": {
+    "message": "Zealot Pro 購入時のメールアドレスでサインインし、契約者限定のデプロイ・運用ドキュメントを閲覧します。"
+  },
+  "proDocs.state.verifying": {
+    "message": "サインインリンクを確認しています…"
+  },
+  "proDocs.state.loading": {
+    "message": "契約者向けドキュメントを読み込んでいます…"
+  },
+  "proDocs.signIn.eyebrow": {
+    "message": "契約者向けドキュメント"
+  },
+  "proDocs.signIn.title": {
+    "message": "Zealot Pro ドキュメントにサインイン"
+  },
+  "proDocs.signIn.description": {
+    "message": "契約者限定のデプロイ・運用ガイドを閲覧するには、有効な Zealot Pro サブスクリプションが必要です。購入時のメールアドレスを入力すると、ワンタイムのサインインリンクを送信します。"
+  },
+  "proDocs.signIn.emailLabel": {
+    "message": "購入時のメールアドレス"
+  },
+  "proDocs.signIn.emailPlaceholder": {
+    "message": "you@company.com"
+  },
+  "proDocs.signIn.submit": {
+    "message": "サインインリンクを送信"
+  },
+  "proDocs.signIn.sent.title": {
+    "message": "メールを確認してください"
+  },
+  "proDocs.signIn.sent.body": {
+    "message": "このメールアドレスに有効な Pro ライセンスが紐づいている場合、サインインリンクを送信しました。30 分以内にリンクを開いて契約者向けドキュメントにアクセスしてください。"
+  },
+  "proDocs.signIn.sent.another": {
+    "message": "別のメールアドレスを使う"
+  },
+  "proDocs.signIn.error.unavailable": {
+    "message": "ドキュメントサービスは現在利用できません。しばらくしてから再度お試しください。"
+  },
+  "proDocs.signIn.error.emailRequired": {
+    "message": "Pro ライセンスの購入時に使用したメールアドレスを入力してください。"
+  },
+  "proDocs.signIn.error.verification": {
+    "message": "リンクをリクエストする前に認証を完了してください。"
+  },
+  "proDocs.signIn.error.failed": {
+    "message": "現在リクエストを処理できませんでした。もう一度お試しください。"
+  },
+  "proDocs.signIn.error.missingSiteKey": {
+    "message": "この環境では認証が設定されていません。"
+  },
+  "proDocs.signIn.publicGuidesLink": {
+    "message": "公開されている Pro 機能ガイドを見る"
+  },
+  "proDocs.signIn.pricingLink": {
+    "message": "Pro ライセンスをお持ちでない方はこちら（料金を見る）"
+  },
+  "proDocs.notice.expired": {
+    "message": "セッションの有効期限が切れました。下から新しいサインインリンクをリクエストしてください。"
+  },
+  "proDocs.notice.invalidLink": {
+    "message": "このサインインリンクは無効または期限切れです。下から新しいリンクをリクエストしてください。"
+  },
+  "proDocs.notice.unentitled.title": {
+    "message": "有効な Pro サブスクリプションが必要です"
+  },
+  "proDocs.notice.unentitled.body": {
+    "message": "Pro ライセンスが無効になったか、更新の猶予期間を過ぎています。契約者向けドキュメントへのアクセスを復元するにはサブスクリプションを更新してください。"
+  },
+  "proDocs.notice.unentitled.cta": {
+    "message": "料金を確認して更新する"
+  },
+  "proDocs.viewer.headerTitle": {
+    "message": "契約者向けドキュメント"
+  },
+  "proDocs.viewer.signedInAs": {
+    "message": "サインイン中:"
+  },
+  "proDocs.viewer.signOut": {
+    "message": "サインアウト"
+  },
+  "proDocs.viewer.tocTitle": {
+    "message": "ガイド一覧"
+  },
+  "proDocs.viewer.emptyList": {
+    "message": "公開されている契約者向けドキュメントはまだありません。"
+  },
+  "proDocs.viewer.publicGuidesLink": {
+    "message": "公開 Pro 機能ガイド →"
+  },
+  "proDocs.viewer.notFound": {
+    "message": "指定されたドキュメントが見つかりませんでした。サイドバーから別のガイドを選択してください。"
+  },
+  "proDocs.viewer.loadError": {
+    "message": "ドキュメントを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
+  },
+  "proDocs.viewer.fallbackNotice": {
+    "message": "このガイドはまだ現在の言語に翻訳されていません。英語版を表示しています。"
+  },
+  "proDocs.viewer.selectPrompt": {
+    "message": "サイドバーからガイドを選択して閲覧を開始してください。"
+  },
+  "proDocs.code.copy": {
+    "message": "コピー"
+  },
+  "proDocs.code.copied": {
+    "message": "コピーしました"
   }
 }
