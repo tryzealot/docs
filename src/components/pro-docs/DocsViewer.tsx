@@ -118,7 +118,7 @@ export default function DocsViewer({
 
           <div className="mt-5 border-t border-[var(--zealot-border)] pt-4">
             <Link
-              to="/docs/pro/organizations"
+              to="/docs/user-guide/pro/organizations"
               className="text-xs font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
             >
               <Translate id="proDocs.viewer.publicGuidesLink">

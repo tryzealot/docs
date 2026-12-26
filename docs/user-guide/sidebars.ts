@@ -115,10 +115,10 @@ const sidebars: SidebarItemConfig[] = [
       type: "generated-index",
     },
     items: [
-      "pro/organizations",
-      "pro/organization-settings",
-      "pro/license",
-      "pro/native-parser",
+      "user-guide/pro/organizations",
+      "user-guide/pro/organization-settings",
+      "user-guide/pro/license",
+      "user-guide/pro/native-parser",
     ],
   },
   {
