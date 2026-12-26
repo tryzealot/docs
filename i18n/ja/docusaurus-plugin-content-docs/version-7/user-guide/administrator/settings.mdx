@@ -1,0 +1,53 @@
+# 設定
+
+## 適用される場面
+
+設定ページでは、サイト名、言語、外観、ユーザー登録・ログインの切り替え、サードパーティ認証、SMTP といったサイト全体の設定を変更します。7.0 では管理画面のホームページはなく、サイドバーの **管理** グループから Users、Webhooks、Apple Developer、Backups、Settings の各ページへ直接移動します。
+
+## 前提条件
+
+- システム管理者である必要があります。
+- 一部の値はデプロイ時の環境変数またはデモモードに由来するため、読み取り専用として表示されます。
+- 一部の変更は、サービスを再起動するまで反映されません。
+
+## 手順
+
+1. サイドバーの **管理** グループから **Settings** を選択します。設定画面は General、Presets、Switch mode、Third-party Auth、Email SMTP、Misc のカードグリッドで構成されています。
+2. 編集可能な値を選択するとモーダルが開きます。真偽値はスイッチ、テーマはセレクター、ハッシュおよび配列の値は JSON テキストとして編集します。形式ルールがある項目では、入力欄の下にルールが表示されます。
+3. 保存するとモーダルが閉じ、カード上の値が更新されます。変更を元に戻すには、モーダル内で Reset to default を選択して確認します。
+4. デフォルトの送信元、返信先アドレス、SMTP オプションは読み取り専用です。**Test** を選択すると現在の SMTP 設定をテストできます。
+5. ページ上部に **Restart to apply** が表示されたら選択します。ボタンは Restarting、Applying と切り替わり、その後に新しい設定が有効になります。
+
+## フィールド
+
+| カード | フィールド | 意味 |
+| --- | --- | --- |
+| General | Site title | サイト名（3〜16 文字） |
+| General | Enable HTTPS | デプロイ環境によって決定される読み取り専用項目 |
+| General | Site domain | インストールリンクの生成に使用されるドメイン（再起動が必要） |
+| General | Site locale | サイトのデフォルト言語 |
+| General | Site appearance, light theme, dark theme | サイト全体の外観およびライト・ダークのテーマ選択 |
+| Presets | Default schemes | 新規アプリ作成時に自動生成されるスキーム名 |
+| Presets | Default user role | 新規アカウントに付与されるグローバルロール（`member` 固定） |
+| Presets | Members can create apps | デフォルトでオン。メンバーがアプリを作成しそのオーナーになることを許可します。オフにすると、管理者と Pro の組織開発者のみに作成が制限されます。 |
+| Presets | Per page, max per page | 一覧ページのページネーション上限 |
+| Presets | In-App install limited | インストール時にブラウザーで開くよう案内する User-Agent キーワード（デフォルトには MicroMessenger と DingTalk が含まれます） |
+| Switch mode | User registrations, User login | 組み込み認証におけるユーザー登録およびログインのオン・オフ |
+| Switch mode | Passwordless login | メールリンクによるログイン。トークン有効期限を含む JSON で設定（再起動が必要） |
+| Switch mode | Guest mode | 未認証アクセスを許可する設定（再起動が必要） |
+| Switch mode | Demo mode | 環境変数で設定される読み取り専用項目。毎日データをリセットし、デフォルト管理者に対する変更を制限します |
+| Switch mode | Keep all builds | アップロードされたすべてのバージョンを保持するかどうか（再起動が必要） |
+| Third-party Auth | Feishu, GitLab, GitHub, Gitea, Google OAuth, LDAP, OpenID Connect | それぞれ有効化フラグ、アプリ ID、シークレット、サイト URL を含む JSON で設定（再起動が必要） |
+| Email SMTP | Default send from, Default reply to, Options | 環境変数から読み込まれる読み取り専用項目。Test アクションを実行可能 |
+| Misc | Show Zealot version information in the footer | ページ下部にバージョン情報を表示します |
+| Misc | Show OpenAPI documentation endpoints in the footer | ページ下部に API ドキュメントへのリンクを表示します（再起動が必要） |
+
+**Members can create apps** はコミュニティ版のグローバル `member` ロールにのみ影響します。Pro の組織ロールは変更されず、Pro の組織 `member` は引き続き読み取り専用のままで、各組織ロールは独自の権限を維持します。
+
+:::note
+バージョン、VCS ref、ビルド日時は読み取り専用の情報であり、ここでは編集できません。[システム情報](/docs/user-guide/administrator/monitoring/system-info) を参照してください。分析関連のフィールドは、デプロイ時に対応する環境変数が設定されている場合にのみ表示されます。
+:::
+
+## 期待される結果
+
+新しいグローバル設定が即座に、または再起動の完了後に有効になります。アカウントを管理するには [ユーザー](/docs/user-guide/administrator/users) へ、アーカイブのスケジュールを設定するには [バックアップ](/docs/user-guide/administrator/backup) へ進んでください。

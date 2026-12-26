@@ -29,7 +29,7 @@ Each organization's subdomain is derived automatically from its slug as `<slug>.
 - Host routing takes precedence over a path slug when both name organizations; path routing (`/<slug>/...`) on the base host continues to work.
 - After `Pro` downgrade, an existing non-default subdomain returns 404 while data is retained; System Admin keeps cross-organization access and reactivation restores the subdomain.
 
-See [Environment Variables](/docs/next/self-hosted/configuration/environment-variables) for the `ZEALOT_DOMAIN` base host, wildcard DNS, wildcard TLS and reverse-proxy `Host` prerequisites.
+See [Environment Variables](/docs/self-hosted/configuration/environment-variables) for the `ZEALOT_DOMAIN` base host, wildcard DNS, wildcard TLS and reverse-proxy `Host` prerequisites.
 
 ## Organization roles
 
@@ -44,7 +44,7 @@ Organization roles are `Pro`-only. Pro stores them as membership records; Commun
 
 ## Application collaborators
 
-[Application collaborators](/docs/next/user-guide/collaborators) are the per-app layer: a direct grant on one app, useful for exposing a single project to an outside contributor. Collaborator roles are `member`, `developer` and `admin`, and the creator or transferred owner also carries an owner flag. Grants are additive and outside collaborators are supported.
+[Application collaborators](/docs/user-guide/collaborators) are the per-app layer: a direct grant on one app, useful for exposing a single project to an outside contributor. Collaborator roles are `member`, `developer` and `admin`, and the creator or transferred owner also carries an owner flag. Grants are additive and outside collaborators are supported.
 
 ## How permissions are resolved
 
@@ -58,7 +58,7 @@ Each action computes the effective role in this order:
 
 The rank is `owner` > `admin` > `developer` > `member` > `guest`. `admin` and above can perform management actions; `developer` and above can create and upload within an app. Creating an app is also allowed to a Community Edition `member` when **Members can create apps** is enabled.
 
-See the [permission matrix](/docs/next/user-guide/administrator/permissions) for the full action-by-action reference.
+See the [permission matrix](/docs/user-guide/administrator/permissions) for the full action-by-action reference.
 
 ## Expected result
 

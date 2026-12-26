@@ -1,4 +1,5 @@
 import Translate from "@docusaurus/Translate";
+import useBrokenLinks from "@docusaurus/useBrokenLinks";
 import { PricingComparisonRows } from "@site/src/constants/pricing-tier";
 import { CheckIcon, MinusIcon } from "@site/src/components/ui/Icons";
 
@@ -23,6 +24,8 @@ function ComparisonCell({ value }: { value: boolean | string }): JSX.Element {
 }
 
 export function FeatureComparison(): JSX.Element {
+  useBrokenLinks().collectAnchor("comparison");
+
   return (
     <section className="w-full max-w-4xl mx-auto" id="comparison">
       <div className="mb-6 text-center">

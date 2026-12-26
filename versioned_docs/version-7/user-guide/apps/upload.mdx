@@ -1,0 +1,50 @@
+# Upload a release
+
+## When this applies
+
+Use the upload form when a build is ready for a test channel. Every release belongs to one channel inside one app; install links, QR codes and notifications all revolve around that release.
+
+## Prerequisites
+
+- The app is not archived. An archived app refuses uploads; [unarchive it](/docs/user-guide/apps/archive) first.
+- The target channel exists. Web uploads start from the channel page; API uploads select the channel with its channel key.
+- You hold an app `developer` grant or higher, are a System Admin, or hold a Pro organization role; `guest` is read-only.
+- The package has been built.
+
+## Steps
+
+1. Open the app from the sidebar and choose the target channel in the scheme tree.
+2. Select **Upload** to open the release form.
+3. Choose the **File**. The parser reads the package and fills in the app name, bundle id/package, device type, versions, release type, icon and iOS provisioning UDIDs. The automatic version is an incrementing integer scoped to the channel.
+4. Check or complete **Release version**, **Build version**, **Release type**, **Git branch**, **Git commit SHA** and **CI URL**.
+5. Write the **Changelog** using GitHub Flavored Markdown; the release page renders it as GFM.
+6. Save. You land on the release detail page.
+
+## Parsed packages
+
+Any binary file can be uploaded. See [Supported app formats](/docs/user-guide/apps/supported-formats) for the formats that produce parsed metadata, including HarmonyOS, Windows and the separate dSYM/ProGuard debug-file flow.
+
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| File | Package to upload; the only field that is truly required |
+| Release version | Public main version; the parser tries to fill it in |
+| Build version | Internal build number |
+| Release type | Distribution type, read from the package or edited by hand |
+| Git branch | Source branch; the release page links to the filtered list for that branch |
+| Git commit SHA | Commit behind the build; linked to the commit when a Git URL is configured |
+| CI URL | CI job address, used to trace where the upload came from |
+| Changelog | Release notes, rendered as GitHub Flavored Markdown |
+
+:::note
+Only **File** is truly required. Before saving, you can edit the values the parser filled in; the automatic version increments per channel and is not shared across channels. After saving there is no edit screen: the API can update versions, release type and changelog, but not the bundle id or device type.
+:::
+
+:::tip
+To symbolicate crash logs, upload dSYM or Proguard files under the app's [Debug files](/docs/user-guide/debug-files/upload); debug files are app-scoped. To tell the team about the new build, configure a [Webhook](/docs/user-guide/webhooks).
+:::
+
+## Expected result
+
+A new record appears on the release detail page, the upload enters the app dashboard timeline, and your tester can pick up the install link.

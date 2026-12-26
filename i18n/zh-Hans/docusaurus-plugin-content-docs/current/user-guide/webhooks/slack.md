@@ -7,7 +7,7 @@ Slack 频道需要收到 Zealot 的版本通知，并且已经拿到该频道的
 ## 前提
 
 - 已在 Slack 创建 Incoming Webhook 并保存 URL。
-- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见 [网络钩子主文档](/docs/next/user-guide/webhooks)。
+- 目标应用未归档，且你有该应用的 `developer` 或更高权限，或者是系统管理员。通用配置见 [网络钩子主文档](/docs/user-guide/webhooks)。
 
 ## 步骤
 

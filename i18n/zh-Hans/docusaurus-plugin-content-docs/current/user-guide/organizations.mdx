@@ -29,7 +29,7 @@
 - 同时指定组织时，主机路由优先于路径 slug；主站域名上的路径路由（`/<slug>/...`）仍然可用。
 - `Pro` 降级后，既有非默认子域名返回 404，数据会保留；系统管理员仍可跨组织访问，重新激活后恢复子域名访问。
 
-`ZEALOT_DOMAIN` 主站域名、通配 DNS、通配 TLS 与反向代理 `Host` 前提见[环境变量](/docs/next/self-hosted/configuration/environment-variables)。
+`ZEALOT_DOMAIN` 主站域名、通配 DNS、通配 TLS 与反向代理 `Host` 前提见[环境变量](/docs/self-hosted/configuration/environment-variables)。
 
 ## 组织角色
 
@@ -44,7 +44,7 @@
 
 ## 应用协作者
 
-[应用协作者](/docs/next/user-guide/collaborators) 是按应用授权的一层：对单个应用直接授权，可以精确地把某个应用开放给外部协作者。它的角色是 `member`、`developer`、`admin`，创建者或被转移的所有者还会带有所有者标记。授权是叠加的，也支持组织外部协作者。
+[应用协作者](/docs/user-guide/collaborators) 是按应用授权的一层：对单个应用直接授权，可以精确地把某个应用开放给外部协作者。它的角色是 `member`、`developer`、`admin`，创建者或被转移的所有者还会带有所有者标记。授权是叠加的，也支持组织外部协作者。
 
 ## 权限如何解析
 
@@ -58,7 +58,7 @@
 
 角色的高低顺序是 `owner` > `admin` > `developer` > `member` > `guest`。`admin` 及以上可以做管理操作，`developer` 及以上可以在应用内创建与上传。开启 **允许成员创建应用** 时，社区版 `member` 也可以创建应用。
 
-完整的操作对照见[权限矩阵](/docs/next/user-guide/administrator/permissions)。
+完整的操作对照见[权限矩阵](/docs/user-guide/administrator/permissions)。
 
 ## 结果
 

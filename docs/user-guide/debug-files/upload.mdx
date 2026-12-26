@@ -6,7 +6,7 @@ Upload a zipped dSYM to symbolicate iOS crash logs, or a zipped Proguard mapping
 
 ## Prerequisites
 
-- You are signed in and have manage permission on the app. That can come from an app `developer`/`admin` grant, a System Admin, or a Pro organization role; see [Organizations and roles](/docs/next/user-guide/organizations) and [Permissions](/docs/next/user-guide/administrator/permissions).
+- You are signed in and have manage permission on the app. That can come from an app `developer`/`admin` grant, a System Admin, or a Pro organization role; see [Organizations and roles](/docs/user-guide/organizations) and [Permissions](/docs/user-guide/administrator/permissions).
 - The file is a `.zip`. Create the archive from dSYM files in Xcode or from the Proguard mapping files yourself.
 - The app is not archived. Archived apps are read-only.
 
@@ -27,7 +27,7 @@ Upload a zipped dSYM to symbolicate iOS crash logs, or a zipped Proguard mapping
 
 ## Expected result
 
-The file appears at the top of its platform's list, first as Processing, then with a version and a library or file count. A parse failure shows the error in both the list and the detail page. Field meanings are described in [Review a debug file](/docs/next/user-guide/debug-files/review).
+The file appears at the top of its platform's list, first as Processing, then with a version and a library or file count. A parse failure shows the error in both the list and the detail page. Field meanings are described in [Review a debug file](/docs/user-guide/debug-files/review).
 
 :::tip
 A dSYM archive already contains its version and UUID, so the iOS form has only the File field. Android versions come from the Release version and Build version you type.

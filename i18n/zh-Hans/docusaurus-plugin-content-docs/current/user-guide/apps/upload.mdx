@@ -6,7 +6,7 @@
 
 ## 前提
 
-- 应用未归档。归档应用拒绝上传，先[恢复归档](/docs/next/user-guide/apps/archive)。
+- 应用未归档。归档应用拒绝上传，先[恢复归档](/docs/user-guide/apps/archive)。
 - 目标渠道已经存在。网页上传从渠道页进入；API 上传用 `channel_key` 指定渠道。
 - 你持有应用的 `developer` 或更高授权，或者是系统管理员，或拥有专业版组织角色；`guest` 只能读。
 - 构建包已经生成。
@@ -22,7 +22,7 @@
 
 ## 可解析的包
 
-任意二进制文件都能上传。[支持解析的应用类型](/docs/next/user-guide/apps/supported-formats)列出了能自动填充元数据的格式，包括 HarmonyOS、Windows，以及单独的 dSYM / ProGuard 调试文件流程。
+任意二进制文件都能上传。[支持解析的应用类型](/docs/user-guide/apps/supported-formats)列出了能自动填充元数据的格式，包括 HarmonyOS、Windows，以及单独的 dSYM / ProGuard 调试文件流程。
 
 ## 字段
 
@@ -42,7 +42,7 @@
 :::
 
 :::tip
-崩溃日志要符号化时，到应用内的[调试文件](/docs/next/user-guide/debug-files/upload)上传 dSYM 或 ProGuard 文件；调试文件是按应用隔离的。要让团队知道新版本，配置 [网络钩子](/docs/next/user-guide/webhooks)。
+崩溃日志要符号化时，到应用内的[调试文件](/docs/user-guide/debug-files/upload)上传 dSYM 或 ProGuard 文件；调试文件是按应用隔离的。要让团队知道新版本，配置 [网络钩子](/docs/user-guide/webhooks)。
 :::
 
 ## 结果

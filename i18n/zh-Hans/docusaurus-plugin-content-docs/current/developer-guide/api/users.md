@@ -5,7 +5,7 @@ sidebar_label: "用户"
 # 用户接口
 
 :::note
-全局角色只有 `member` 和 `admin`。`developer` 是遗留值：接口在写入时会拒绝，在读取时会归一化为 `member`。按应用授予的 `developer` 权限请通过[应用协作者](/docs/next/user-guide/collaborators)管理。
+全局角色只有 `member` 和 `admin`。`developer` 是遗留值：接口在写入时会拒绝，在读取时会归一化为 `member`。按应用授予的 `developer` 权限请通过[应用协作者](/docs/user-guide/collaborators)管理。
 :::
 
 ## 用户列表

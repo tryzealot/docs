@@ -6,7 +6,7 @@ sidebar_label: "Permissions"
 
 ## When this applies
 
-Use the tables below to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/next/user-guide/organizations) and can be elevated on one app by an [application collaborator](/docs/next/user-guide/collaborators) grant.
+Use the tables below to check who can perform a specific action. The "effective role" is not a fixed account label: it is resolved as described in [Organizations and roles](/docs/user-guide/organizations) and can be elevated on one app by an [application collaborator](/docs/user-guide/collaborators) grant.
 
 ## Roles
 

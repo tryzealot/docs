@@ -1,0 +1,78 @@
+{
+  "link.title.Community": {
+    "message": "コミュニティ",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.title.Product": {
+    "message": "製品",
+    "description": "The title of the footer links column with title=Product in the footer"
+  },
+  "link.title.Developers": {
+    "message": "開発者向け",
+    "description": "The title of the footer links column with title=Developers in the footer"
+  },
+  "link.title.Legal": {
+    "message": "法的情報",
+    "description": "The title of the footer links column with title=Legal in the footer"
+  },
+  "link.item.label.Telegram": {
+    "message": "Telegram",
+    "description": "The label of footer link with label=Telegram linking to https://t.me/+csa3Y2KOx44wMGRl"
+  },
+  "link.item.label.Github Discussions": {
+    "message": "GitHub Discussions",
+    "description": "The label of footer link with label=Github Discussions linking to https://github.com/tryzealot/zealot/discussions"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/tryzealot/zealot"
+  },
+  "link.item.label.Pricing": {
+    "message": "料金プラン",
+    "description": "The label of footer link with label=Pricing linking to /pricing"
+  },
+  "link.item.label.Compare": {
+    "message": "比較",
+    "description": "The label of footer link with label=Compare linking to /compare"
+  },
+  "link.item.label.Manage License": {
+    "message": "ライセンス管理",
+    "description": "The label of footer link with label=Manage License linking to /claim"
+  },
+  "link.item.label.Demo": {
+    "message": "デモ",
+    "description": "The label of footer link with label=Demo linking to https://tryzealot.ews.im"
+  },
+  "link.item.label.Self Hosted": {
+    "message": "セルフホスト",
+    "description": "The label of footer link with label=Self Hosted linking to /docs/self-hosted"
+  },
+  "link.item.label.Developer Guide": {
+    "message": "開発者ガイド",
+    "description": "The label of footer link with label=Developer Guide linking to /docs/developer-guide"
+  },
+  "link.item.label.API": {
+    "message": "API",
+    "description": "The label of footer link with label=API linking to /docs/developer-guide/api"
+  },
+  "link.item.label.Changelog": {
+    "message": "変更履歴",
+    "description": "The label of footer link with label=Changelog linking to /docs/user-guide/changelog"
+  },
+  "link.item.label.Terms of Service": {
+    "message": "利用規約",
+    "description": "The label of footer link with label=Terms of Service linking to /terms"
+  },
+  "link.item.label.Privacy Policy": {
+    "message": "プライバシーポリシー",
+    "description": "The label of footer link with label=Privacy Policy linking to /privacy"
+  },
+  "link.item.label.EULA": {
+    "message": "EULA",
+    "description": "The label of footer link with label=EULA linking to /eula"
+  },
+  "copyright": {
+    "message": "Copyright © 2014 - 2026 Zealot.",
+    "description": "The footer copyright"
+  }
+}

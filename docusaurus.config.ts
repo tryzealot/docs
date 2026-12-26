@@ -13,15 +13,6 @@ try {
   // No .env file (CI / deploy previews): rely on the shell environment.
 }
 
-const isDev = process.env.NODE_ENV === "development";
-
-const isDeployPreview =
-  !!process.env.NETLIFY && process.env.CONTEXT === "deploy-preview";
-
-// Netlify branch deploy like "docusaurus-v2"
-const isBranchDeploy =
-  !!process.env.NETLIFY && process.env.CONTEXT === "branch-deploy";
-
 /** @type {Array<string>} */
 const versions = require("./versions.json");
 
@@ -62,7 +53,7 @@ const config: Config = {
   favicon: "img/zealot.png",
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "zh-Hans"],
+    locales: ["en", "zh-Hans", "ja"],
   },
   markdown: {
     hooks: {
@@ -83,10 +74,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: "https://github.com/tryzealot/docs/tree/main/",
-          lastVersion:
-            isDev || isDeployPreview || isBranchDeploy
-              ? "current"
-              : getLastVersion(),
+          lastVersion: getLastVersion(),
           versions: {
             current: {
               label: `${getNextVersionName()} 🚧`,
@@ -106,19 +94,14 @@ const config: Config = {
     ],
 
     [
-      "redocusaurus",
-      /** @type {import('redocusaurus').PresetOptions} */
+      require.resolve("./src/presets/redocusaurus-i18n.js"),
       {
-        specs: [
-          {
-            spec: "openapi_v1_en.json",
-            route: "/api/v1/en",
-          },
-          {
-            spec: "openapi_v1_zh-Hans.json",
-            route: "api/v1/zh-Hans",
-          },
-        ],
+        route: "/api/v1",
+        specsByLocale: {
+          en: "openapi_v1_en.json",
+          "zh-Hans": "openapi_v1_zh-Hans.json",
+          ja: "openapi_v1_ja.json",
+        },
         theme: {
           primaryColor: "#1890ff",
         },

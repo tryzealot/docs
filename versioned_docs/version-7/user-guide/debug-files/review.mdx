@@ -1,0 +1,47 @@
+# Review a debug file
+
+## When this applies
+
+Open the detail page to confirm a parse result, collect a UUID, download the original file, or reprocess a failed upload.
+
+## Detail header
+
+The header shows the file number or parsed version, platform, file size and upload age. Before parsing finishes, the version is `#` followed by the file number.
+
+- **Download**: the original `.zip` is always available.
+- **Reprocess / Delete**: shown only to members with manage permission on the app. Reprocess clears the error and enqueues the job again; deleting returns to the matching platform anchor.
+- **Processing**: the background job has produced neither metadata nor an error yet. Refresh later.
+- **Parse failed**: the specific error is shown. If the original file is missing, the download button is disabled.
+
+:::note
+If a file stays Processing for a long time or repeatedly fails, check the background tasks in the admin panel.
+:::
+
+## iOS (dSYM)
+
+After a successful parse, objects are grouped as follows:
+
+| Group | Fields |
+| --- | --- |
+| Main target | Name, architecture, UUID |
+| Libraries | Name (identifier), architecture, UUID |
+
+The main target header carries the target name. The libraries table lists each library's identifier, architecture badge and UUID. The debug-file card on the release detail page shows the same UUIDs and object types, with a star on the main target.
+
+## Android (Proguard)
+
+A successful parse shows the mapping file list, one row per file with its name and size. The count and sizes help confirm you uploaded the mapping files for the right build.
+
+## Debug-file card on the release detail page
+
+Signed-in users and visitors in guest mode see a debug-file card on the [release detail page](/docs/user-guide/apps/detail):
+
+- Each object shows its name, object-type badge and UUID; the main target has a star.
+- Proguard files show names and sizes.
+- A download button sits at the bottom of the card.
+
+The card keeps symbol files next to the version they belong to, which makes crash triage simpler.
+
+## Expected result
+
+You can confirm that a file parsed, collect iOS object UUIDs or an Android mapping file inventory, and download or reprocess the original when needed.

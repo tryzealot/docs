@@ -18,5 +18,5 @@ Feel free to join our discord community, if you need further discussions with th
 
 These guides will help you to setup the environment required for Zealot. Follow the guide based on the operating system you use.
 
-- [VSCode development with devcontainer](/docs/contributing-guide/local-development/devcontainer)
-- [Soure code](/docs/contributing-guide/local-development/source-code)
+- [VSCode development with devcontainer](/docs/5.3/contributing-guide/local-development/devcontainer)
+- [Soure code](/docs/5.3/contributing-guide/local-development/source-code)

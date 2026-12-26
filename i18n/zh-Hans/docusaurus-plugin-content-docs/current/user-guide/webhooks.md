@@ -6,7 +6,7 @@ sidebar_label: "网络钩子"
 
 ## 适用场景
 
-版本上传、下载或变更日志更新后需要通知外部服务时，配置网络钩子。Zealot 向目标 URL 发送 JSON POST 请求，消息体可以是默认的事件摘要，也可以按 Slack、Discord、飞书、钉钉、企业微信等服务的格式自定义。各服务的模板见 [Slack](/docs/next/user-guide/webhooks/slack)、[Discord](/docs/next/user-guide/webhooks/discord)、[飞书](/docs/next/user-guide/webhooks/feishu)、[钉钉](/docs/next/user-guide/webhooks/dingtalk) 和 [企业微信](/docs/next/user-guide/webhooks/wecom)。
+版本上传、下载或变更日志更新后需要通知外部服务时，配置网络钩子。Zealot 向目标 URL 发送 JSON POST 请求，消息体可以是默认的事件摘要，也可以按 Slack、Discord、飞书、钉钉、企业微信等服务的格式自定义。各服务的模板见 [Slack](/docs/user-guide/webhooks/slack)、[Discord](/docs/user-guide/webhooks/discord)、[飞书](/docs/user-guide/webhooks/feishu)、[钉钉](/docs/user-guide/webhooks/dingtalk) 和 [企业微信](/docs/user-guide/webhooks/wecom)。
 
 7.0 有三个网络钩子入口：
 
@@ -14,22 +14,22 @@ sidebar_label: "网络钩子"
 | --- | --- | --- |
 | 渠道网络钩子卡片 | 渠道详情页的网络钩子卡片（网络钩子记录位于 `/channels/:id/web_hooks`），含「已启用」「共享」「新建」三个标签 | 新建；启用或停用共享网络钩子；测试；删除当前渠道拥有的网络钩子 |
 | 应用网络钩子页面（7.0 新增） | `/apps/:app_id/web_hooks`，应用上下文侧边栏 | 新建、编辑、删除、测试；渠道多选只限当前应用 |
-| 全局管理页 | 系统管理 → 网络钩子（`/admin/web_hooks`），见[管理设置](/docs/next/user-guide/administrator/settings) | 仅系统管理员可查看全部、编辑、删除；不能新建或测试 |
+| 全局管理页 | 系统管理 → 网络钩子（`/admin/web_hooks`），见[管理设置](/docs/user-guide/administrator/settings) | 仅系统管理员可查看全部、编辑、删除；不能新建或测试 |
 
 全局管理页为空时会提示从应用渠道里新建网络钩子。
 
-社区版里所有应用都属于隐式的 `Default` 组织。管理权限来自[应用协作者](/docs/next/user-guide/collaborators)授权、系统管理员，或在 `Pro` 中的组织角色；多组织和组织角色属于 `Pro`，详见[组织与角色](/docs/next/user-guide/organizations)。未登录且开启访客模式的用户按 `guest` 处理，只有只读权限；系统管理员拥有全部权限。完整规则见[权限矩阵](/docs/next/user-guide/administrator/permissions)。
+社区版里所有应用都属于隐式的 `Default` 组织。管理权限来自[应用协作者](/docs/user-guide/collaborators)授权、系统管理员，或在 `Pro` 中的组织角色；多组织和组织角色属于 `Pro`，详见[组织与角色](/docs/user-guide/organizations)。未登录且开启访客模式的用户按 `guest` 处理，只有只读权限；系统管理员拥有全部权限。完整规则见[权限矩阵](/docs/user-guide/administrator/permissions)。
 
 ## 前提
 
-- 目标应用已创建且未归档。归档应用是只读的，创建、更新、删除和测试网络钩子都会被拒绝；要继续修改请先[恢复归档](/docs/next/user-guide/apps/archive)。
+- 目标应用已创建且未归档。归档应用是只读的，创建、更新、删除和测试网络钩子都会被拒绝；要继续修改请先[恢复归档](/docs/user-guide/apps/archive)。
 - 你持有目标应用的 `developer` 或更高授权，或者是系统管理员（或拥有专业版组织角色）。
 - 接收端有可访问的 URL，并能处理 `Content-Type: application/json` 的 POST 请求。
 - 全局管理页只对系统管理员开放，而且只能编辑或删除已有网络钩子；新建要从应用或渠道里进行。
 
 ## 步骤
 
-1. 从侧边栏进入应用，再打开[类型与渠道](/docs/next/user-guide/apps/schemes-channels)中的目标渠道。渠道详情页的网络钩子卡片有「已启用」「共享」「新建」三个标签；也可以从应用侧边栏打开「网络钩子」进入 `/apps/:app_id/web_hooks`。新建和编辑都使用覆盖当前页面的弹窗表单，保存后列表自动更新。
+1. 从侧边栏进入应用，再打开[类型与渠道](/docs/user-guide/apps/schemes-channels)中的目标渠道。渠道详情页的网络钩子卡片有「已启用」「共享」「新建」三个标签；也可以从应用侧边栏打开「网络钩子」进入 `/apps/:app_id/web_hooks`。新建和编辑都使用覆盖当前页面的弹窗表单，保存后列表自动更新。
 2. 在 `New` 标签或应用页面的 `新建网络钩子` 中填写字段（见下表）。渠道表单固定为当前渠道；应用表单可以勾选多个渠道，至少要选一个。
 3. 保存后，渠道卡片的「启用」列出当前渠道的网络钩子，「共享」 列出其他渠道共享过来的网络钩子；应用页面列出该应用下所有网络钩子。系统管理员可以在全局管理页查看和编辑全部网络钩子。
 4. 需要验证时，从行内的测试下拉菜单选择一个事件名发送测试事件。测试会立即入队，使用渠道中最新版本；渠道没有版本时使用示例版本 `Example App`、`1.0.0`、build `5`。测试不要求对应事件开关已打开。应用页面的测试使用网络钩子的第一个关联渠道，渠道页面的测试使用当前渠道。

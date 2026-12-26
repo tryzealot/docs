@@ -44,7 +44,7 @@ ZEALOT_DOMAIN=zealot.example.com
 - 通配 TLS 证书：同时覆盖 `<主站域名>` 与 `*.<主站域名>`（或包含等价 SAN 的证书）；
 - 反向代理保留原始 `Host` 头，不要把 `acme.zealot.example.com` 改写成主站域名。
 
-`www` 的处理、host/path 回退与降级后的 404 行为见[组织与角色](/docs/next/user-guide/organizations)。
+`www` 的处理、host/path 回退与降级后的 404 行为见[组织与角色](/docs/user-guide/organizations)。
 
 ## 数据库和缓存
 

@@ -8,12 +8,10 @@ sidebar_label: "详细步骤"
 
 ## 版本列表
 
-- 稳定版本 - 6.2.2/latest - `ghcr.io/tryzealot/zealot:latest`
+- 稳定版本 - 7.0.0/latest - `ghcr.io/tryzealot/zealot:latest`
 - 测试版本 - develop - `ghcr.io/tryzealot/zealot:nightly` - 基于 develop 分支每次提交构建的版本
 
 ## 镜像仓库
-
-> Docker hub [取消了免费组织计划](https://web.docker.com/rs/790-SSB-375/images/privatereposfaq.pdf)，不再同步更新推送。
 
 - Docker Container Registry: https://hub.docker.com/r/tryzealot/zealot/
 - Github Container Registry: https://github.com/tryzealot/zealot/pkgs/container/zealot (**推荐**)
@@ -225,7 +223,6 @@ volumes:
 :::note PostgreSQL 版本
 新安装使用 PostgreSQL 18，数据库存放在按版本划分的目录中。已有部署保留安装时的 PostgreSQL 版本；升级已有数据库需要单独做数据迁移。
 :::
-
 
 ## 已有部署升级 PostgreSQL
 

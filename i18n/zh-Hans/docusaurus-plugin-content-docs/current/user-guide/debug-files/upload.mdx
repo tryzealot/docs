@@ -6,7 +6,7 @@
 
 ## 前提
 
-- 你是登录用户，并且对该应用有管理权限。权限可以来自应用 `developer`/`admin` 授权、系统管理员，或专业版组织角色；见[组织与角色](/docs/next/user-guide/organizations)和[权限说明](/docs/next/user-guide/administrator/permissions)。
+- 你是登录用户，并且对该应用有管理权限。权限可以来自应用 `developer`/`admin` 授权、系统管理员，或专业版组织角色；见[组织与角色](/docs/user-guide/organizations)和[权限说明](/docs/user-guide/administrator/permissions)。
 - 待上传文件是 `.zip`。dSYM 需要先在 Xcode 里打包成 zip，Android 的 ProGuard 映射文件同样要压缩后上传。
 - 归档后的应用是只读的，不能继续上传。
 
@@ -27,7 +27,7 @@
 
 ## 结果
 
-文件出现在对应平台的列表顶部，先显示“解析中”，完成后显示版本号和库或文件数量。解析失败时列表和详情会给出错误原因。详情里的字段含义见[查看调试文件详情](/docs/next/user-guide/debug-files/review)。
+文件出现在对应平台的列表顶部，先显示“解析中”，完成后显示版本号和库或文件数量。解析失败时列表和详情会给出错误原因。详情里的字段含义见[查看调试文件详情](/docs/user-guide/debug-files/review)。
 
 :::tip
 dSYM 压缩包里已经带有版本和 UUID，所以 iOS 表单只有「调试文件」一个输入项；Android 的版本号来自你填的 发布版本 和 构建版本。

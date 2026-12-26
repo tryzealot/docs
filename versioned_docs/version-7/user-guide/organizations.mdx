@@ -1,0 +1,65 @@
+# Organizations and roles
+
+## When this applies
+
+Read this when you need to know why an action is allowed or denied, or before granting access to teammates. In 7.0 the effective permission combines the global role, any application collaborator grant, and — in `Pro` — an organization role.
+
+## The default organization in Community Edition
+
+Community Edition has one implicit `Default` organization. It is not an editable database record: apps and users all belong to that organization, and the Community Edition database has no organization table.
+
+Community Edition has two global roles: System Admin (`admin`) and `member`. `developer` is a legacy stored value: it is not assignable, and it is shown and authorized as `member`. There are no organization role records, so app collaborators provide per-app write access.
+
+The organization entry at the top of the sidebar always shows the default organization. `New Organization` carries a `PRO` badge and opens an upgrade note; it does not create anything. Community Edition users do not need to create an organization — create an app instead. A member can create an app when **Members can create apps** is enabled, and becomes that app's owner.
+
+## Multiple organizations in Pro
+
+`Pro` persists the same organization concept as database records. You can create several organizations, invite members, assign organization roles, and route by organization slug or subdomain. Pro also has a dedicated members page.
+
+:::note
+After switching organizations, the app list, debug files and dashboard statistics only show content from the current organization.
+:::
+
+### Subdomain routing
+
+Each organization's subdomain is derived automatically from its slug as `<slug>.<base-host>`. Slug and subdomain are immutable after creation, and there is no custom subdomain input in this release — choose the slug you want to use as the host label when creating the organization.
+
+- The base host (`ZEALOT_DOMAIN`) resolves the default organization unless a path slug explicitly names another organization.
+- `<slug>.<base-host>` resolves that organization; `www` is ignored as a tenant label; an unknown host label falls back to the default organization.
+- Host routing takes precedence over a path slug when both name organizations; path routing (`/<slug>/...`) on the base host continues to work.
+- After `Pro` downgrade, an existing non-default subdomain returns 404 while data is retained; System Admin keeps cross-organization access and reactivation restores the subdomain.
+
+See [Environment Variables](/docs/self-hosted/configuration/environment-variables) for the `ZEALOT_DOMAIN` base host, wildcard DNS, wildcard TLS and reverse-proxy `Host` prerequisites.
+
+## Organization roles
+
+Organization roles are `Pro`-only. Pro stores them as membership records; Community Edition has no organization table, no organization membership records and no organization role writes.
+
+| Role | Capability |
+| --- | --- |
+| `member` | View apps and download builds; read-only, even when Community Edition members can create apps |
+| `developer` | Create apps, schemes and channels; upload builds and debug files |
+| `admin` | Manage every app, member and setting in the organization |
+| `owner` | `Pro` organization owner, with ownership transfer and billing management |
+
+## Application collaborators
+
+[Application collaborators](/docs/user-guide/collaborators) are the per-app layer: a direct grant on one app, useful for exposing a single project to an outside contributor. Collaborator roles are `member`, `developer` and `admin`, and the creator or transferred owner also carries an owner flag. Grants are additive and outside collaborators are supported.
+
+## How permissions are resolved
+
+Each action computes the effective role in this order:
+
+1. Signed out with guest mode enabled: treated as `guest`, read-only.
+2. System Admin: full access immediately.
+3. Pro organization role or application collaborator role present: take the higher of the two.
+4. No organization role in Community Edition or the default organization: fall back to the normalized global role. A legacy global `developer` resolves as `member`.
+5. In a non-default Pro organization with neither a membership nor an app grant: no role.
+
+The rank is `owner` > `admin` > `developer` > `member` > `guest`. `admin` and above can perform management actions; `developer` and above can create and upload within an app. Creating an app is also allowed to a Community Edition `member` when **Members can create apps** is enabled.
+
+See the [permission matrix](/docs/user-guide/administrator/permissions) for the full action-by-action reference.
+
+## Expected result
+
+You should be able to tell whether a permission comes from an organization role, an application collaborator, or the global role, and why Community Edition offers no organization switching.
