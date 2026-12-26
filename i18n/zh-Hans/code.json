@@ -456,6 +456,9 @@
   "pricing.plan.pro.faster_package_analysis": {
     "message": "AppInfo 引擎让安装包解析快得多"
   },
+  "pricing.plan.pro.mcp_server": {
+    "message": "内置只读 MCP 服务，支持 AI Agent 查询与检索"
+  },
   "pricing.plan.pro.priority_support": {
     "message": "优先支持"
   },
@@ -683,6 +686,9 @@
   },
   "pricing.compare.packageAnalysis": {
     "message": "全新 AppInfo 引擎让应用安装包解析速度更快"
+  },
+  "pricing.compare.mcpServer": {
+    "message": "内置 AI Agent 专用 MCP 服务（Tools、Resources 与 Prompts）"
   },
   "pricing.compare.upcoming": {
     "message": "更多专业版功能（开发中）"
@@ -1034,6 +1040,15 @@
   },
   "pro.performance.details": {
     "message": "查看基准数据"
+  },
+  "pro.mcp.title": {
+    "message": "内置面向 AI Agent 的 MCP 服务"
+  },
+  "pro.mcp.description": {
+    "message": "可将 Claude Code、Cursor、Codex、OpenCode、Zed、Antigravity 等 MCP 客户端直接连到实例的 POST /mcp。Agent 可通过只读 Tools、zealot:// Resources 与工作流 Prompts 跨组织搜索发布记录、更新日志、崩溃符号表（dSYM / ProGuard）与安装包解析元数据，同时严格遵循既有组织角色与租户隔离。"
+  },
+  "pro.mcp.details": {
+    "message": "查看 MCP 接入指南"
   },
   "pro.benchmark.seo.title": {
     "message": "安装包解析基准 | Zealot 专业版"

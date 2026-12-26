@@ -135,6 +135,34 @@ export default function ProPage(): ReactNode {
 
         <section className="flex flex-col gap-3 border-t border-[var(--zealot-border)] pt-10">
           <h2 className="m-0 text-2xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
+            <Translate id="pro.mcp.title">
+              Built-in MCP server for AI agents
+            </Translate>
+          </h2>
+          <p className="m-0 text-base leading-relaxed text-[var(--ifm-font-color-base)]">
+            <Translate id="pro.mcp.description">
+              Connect Claude Code, Cursor, Codex, OpenCode, Zed, Antigravity,
+              and other MCP clients directly to your instance at POST /mcp.
+              Agents can search releases, changelogs, crash symbols (dSYM /
+              ProGuard), and package teardowns across your organizations through
+              read-only Tools, zealot:// Resources, and workflow Prompts—while
+              enforcing existing roles and tenant isolation.
+            </Translate>
+          </p>
+          <p className="m-0 text-base">
+            <Link
+              to="/docs/developer-guide/mcp"
+              className="font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
+            >
+              <Translate id="pro.mcp.details">
+                Read the MCP setup guide
+              </Translate>
+            </Link>
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-3 border-t border-[var(--zealot-border)] pt-10">
+          <h2 className="m-0 text-2xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
             <Translate id="pro.future.title">
               More benefits on the way
             </Translate>

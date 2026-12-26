@@ -53,6 +53,9 @@
   "pricing.plan.pro.faster_package_analysis": {
     "message": "AppInfo エンジンによる高速なパッケージ解析"
   },
+  "pricing.plan.pro.mcp_server": {
+    "message": "AI エージェント向け読み取り専用 MCP サーバー内蔵"
+  },
   "pricing.plan.pro.priority_support": {
     "message": "優先サポート"
   },
@@ -73,6 +76,9 @@
   },
   "pricing.compare.packageAnalysis": {
     "message": "AppInfo エンジンによる高速なパッケージ解析"
+  },
+  "pricing.compare.mcpServer": {
+    "message": "AI エージェント向け内蔵 MCP サーバー（Tools・Resources・Prompts）"
   },
   "pricing.compare.upcoming": {
     "message": "今後の Pro 機能（開発中）"
@@ -451,6 +457,15 @@
   },
   "pro.performance.details": {
     "message": "ベンチマークデータを見る"
+  },
+  "pro.mcp.title": {
+    "message": "AI エージェント向け MCP サーバーを内蔵"
+  },
+  "pro.mcp.description": {
+    "message": "Claude Code、Cursor、Codex、OpenCode、Zed、Antigravity などの MCP クライアントをインスタンスの POST /mcp へ直接接続できます。読み取り専用の Tools、zealot:// Resources、ワークフロー Prompts により、既存のロールとテナント分離を維持したまま組織横断でリリース、チェンジログ、クラッシュシンボル（dSYM / ProGuard）、パッケージ解析メタデータを検索できます。"
+  },
+  "pro.mcp.details": {
+    "message": "MCP セットアップガイドを見る"
   },
   "pro.future.title": {
     "message": "さらなる特典を順次提供予定"

@@ -88,6 +88,10 @@ export const PricingTier: PricingTierItem[] = [
         message: "Much faster package analysis with the AppInfo engine",
       }),
       translate({
+        id: "pricing.plan.pro.mcp_server",
+        message: "Built-in read-only MCP server for AI agents",
+      }),
+      translate({
         id: "pricing.plan.pro.priority_support",
         message: "Priority support",
       }),
@@ -144,6 +148,15 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
     feature: translate({
       id: "pricing.compare.packageAnalysis",
       message: "Faster package analysis with the New AppInfo engine",
+    }),
+    community: false,
+    pro: true,
+  },
+  {
+    key: "mcp-server",
+    feature: translate({
+      id: "pricing.compare.mcpServer",
+      message: "Built-in MCP server for AI agents (Tools, Resources & Prompts)",
     }),
     community: false,
     pro: true,
