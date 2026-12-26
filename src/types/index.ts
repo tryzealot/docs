@@ -5,6 +5,19 @@ export interface GatewayClient {
   requestDeliveryLink: (email: string) => Promise<DeliveryLinkResponse>;
   submitInquiry: (data: InquirySubmitRequest) => Promise<InquirySubmitResponse>;
   pricing: () => Promise<GatewayPricingResponse>;
+  requestProDocsLink: (
+    data: ProDocsRequestLinkRequest,
+  ) => Promise<ProDocsRequestLinkResponse>;
+  exchangeProDocsToken: (token: string) => Promise<ProDocsExchangeResponse>;
+  listProDocs: (
+    sessionToken: string,
+    locale: ProDocsLocale,
+  ) => Promise<ProDocsListResponse>;
+  getProDoc: (
+    sessionToken: string,
+    slug: string,
+    locale: ProDocsLocale,
+  ) => Promise<ProDocDetail>;
 }
 
 /**
@@ -44,6 +57,42 @@ export interface InquirySubmitRequest {
 
 export interface InquirySubmitResponse {
   status: string;
+}
+
+export type ProDocsLocale = 'en' | 'zh-Hans' | 'ja';
+
+export interface ProDocsRequestLinkRequest {
+  email: string;
+  turnstileToken: string;
+  locale: ProDocsLocale;
+}
+
+export interface ProDocsRequestLinkResponse {
+  ok: boolean;
+}
+
+export interface ProDocsExchangeResponse {
+  token: string;
+  expiresAt: string;
+  email: string;
+}
+
+export interface ProDocSummary {
+  slug: string;
+  title: string;
+  summary: string;
+  order: number;
+  locale: ProDocsLocale;
+  fallback: boolean;
+}
+
+export interface ProDocsListResponse {
+  locale: ProDocsLocale;
+  docs: ProDocSummary[];
+}
+
+export interface ProDocDetail extends ProDocSummary {
+  content: string;
 }
 
 // ===== 订单相关类型 =====
