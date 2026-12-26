@@ -177,7 +177,7 @@
       ]
     },
     {
-      "label": "Zealot Pro",
+      "label": "Pro",
       "type": "category",
       "link": {
         "type": "generated-index"
@@ -185,8 +185,8 @@
       "items": [
         "pro/organizations",
         "pro/organization-settings",
-        "pro/organization-api",
-        "pro/license-and-parser"
+        "pro/license",
+        "pro/native-parser"
       ]
     },
     {

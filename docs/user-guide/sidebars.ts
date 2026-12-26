@@ -105,7 +105,11 @@ const sidebars: SidebarItemConfig[] = [
     ],
   },
   {
-    label: "Zealot Pro",
+    value: "<hr />",
+    type: "html",
+  },
+  {
+    label: "Pro",
     type: "category",
     link: {
       type: "generated-index",
@@ -113,8 +117,8 @@ const sidebars: SidebarItemConfig[] = [
     items: [
       "pro/organizations",
       "pro/organization-settings",
-      "pro/organization-api",
-      "pro/license-and-parser",
+      "pro/license",
+      "pro/native-parser",
     ],
   },
   {
@@ -125,7 +129,7 @@ const sidebars: SidebarItemConfig[] = [
     label: "Reference",
     type: "category",
     link: {
-      type: 'generated-index',
+      type: "generated-index",
     },
     items: [
       "user-guide/best_practices",

@@ -1,0 +1,22 @@
+---
+sidebar_label: 原生包解析引擎
+title: 原生包解析引擎
+description: 了解 Zealot Pro 内置的高性能包解析引擎 app-info-charge 如何大幅提升 APK、AAB 与 IPA 的上传解析速度并降低内存占用。
+---
+
+# 原生包解析引擎（`app-info-charge`） <ProBadge />
+
+在纯 Ruby 环境下解析大型移动端安装包（尤其是 Android APK/AAB 与 iOS IPA）通常会消耗较高的 CPU 与内存。Zealot Pro 在官方 Docker 镜像中内置了 **`app-info-charge`**——预编译为原生扩展的高性能包解析引擎。
+
+## 核心优势
+
+- **无缝兼容**：提供与 Zealot 纯 Ruby 解析器一致的元数据提取接口，全面覆盖 APK、AAB、IPA、macOS、HarmonyOS 等主流安装包格式。
+- **上传解析大幅提速**：在 Ruby 4.0 实测基准中，解析速度最高提升 **139.2 倍**（平均提升 **26.8 倍**），将原本约 1 秒的 APK 解析缩短至个位数毫秒级。
+- **极低内存占用**：Ruby 对象分配数平均减少 **98.3%**，显著降低高并发 CI 上传时的垃圾回收停顿与内存尖峰。
+- **零额外配置**：在官方 Zealot Docker 镜像中配置 `ZEALOT_PRO_LICENSE` 后，原生解析引擎会在启动时自动安装并启用。
+
+完整的测试方法与各格式详细数据可查看 [安装包解析基准测试](/pro/appinfo-benchmark)。
+
+## 版本与更新说明
+
+系统管理员可以直接在 Zealot 管理后台的 **Pro 许可证** 页面查看当前已安装的 `app-info-charge` 版本与更新说明。
