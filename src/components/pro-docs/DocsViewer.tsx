@@ -1,20 +1,18 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
+import clsx from "clsx";
 import Link from "@docusaurus/Link";
-import Translate from "@docusaurus/Translate";
+import Translate, { translate } from "@docusaurus/Translate";
+import Admonition from "@theme/Admonition";
+import BackToTopButton from "@theme/BackToTopButton";
 import TOC from "@theme/TOC";
 import TOCCollapsible from "@theme/TOCCollapsible";
 import ProBadge from "@site/src/components/ProBadge";
 import MarkdownRenderer, {
   extractToc,
 } from "@site/src/components/pro-docs/MarkdownRenderer";
-import { Button } from "@site/src/components/ui/Button";
-import {
-  AlertTriangleIcon,
-  BookOpenIcon,
-  InfoCircleIcon,
-} from "@site/src/components/ui/Icons";
 import type { ProDocDetail, ProDocSummary } from "@site/src/types";
+import styles from "./DocsViewer.module.css";
 
 interface DocsViewerProps {
   email: string;
@@ -44,168 +42,303 @@ export default function DocsViewer({
     [activeDoc],
   );
 
+  const activeIndex = useMemo(
+    () => (activeSlug ? docs.findIndex((d) => d.slug === activeSlug) : -1),
+    [docs, activeSlug],
+  );
+  const previousDoc = activeIndex > 0 ? docs[activeIndex - 1] : null;
+  const nextDoc =
+    activeIndex >= 0 && activeIndex < docs.length - 1
+      ? docs[activeIndex + 1]
+      : null;
+
+  const activeSummary = activeIndex >= 0 ? docs[activeIndex] : null;
+  const currentTitle = activeDoc?.title ?? activeSummary?.title ?? null;
+
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6">
-      {/* Authenticated session header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] px-5 py-3.5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <ProBadge size="md" />
-          <span className="text-sm font-semibold text-[var(--ifm-font-color-base)]">
-            <Translate id="proDocs.viewer.headerTitle">
-              Customer Documentation
-            </Translate>
-          </span>
-        </div>
+    <div className={styles.docsWrapper}>
+      <BackToTopButton />
 
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-xs text-[var(--zealot-text-muted)]">
-            <Translate id="proDocs.viewer.signedInAs">Signed in as</Translate>{" "}
-            <strong className="font-medium text-[var(--ifm-font-color-base)]">
-              {email}
-            </strong>
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onSignOut}
-          >
-            <Translate id="proDocs.viewer.signOut">Sign out</Translate>
-          </Button>
-        </div>
-      </header>
-
-      {/* Main layout: sidebar guides + Docusaurus markdown article + right TOC */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_220px]">
-        <aside className="rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-4 lg:sticky lg:top-20 lg:self-start">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--zealot-text-muted)]">
-            <BookOpenIcon className="h-3.5 w-3.5" />
-            <Translate id="proDocs.viewer.tocTitle">Guides</Translate>
-          </div>
-
-          {loadingList && docs.length === 0 ? (
-            <div className="space-y-2.5">
-              <div className="h-10 animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
-              <div className="h-10 animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
-            </div>
-          ) : docs.length === 0 ? (
-            <p className="m-0 text-xs text-[var(--zealot-text-muted)]">
-              <Translate id="proDocs.viewer.emptyList">
-                No customer documents are available yet.
-              </Translate>
-            </p>
-          ) : (
-            <nav aria-label="Pro documentation navigation">
-              <ul className="m-0 list-none space-y-1.5 p-0">
-                {docs.map((item) => {
-                  const isActive = item.slug === activeSlug;
-                  return (
-                    <li key={item.slug}>
-                      <button
-                        type="button"
-                        onClick={() => onSelectDoc(item.slug)}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                          isActive
-                            ? "border-[var(--zealot-primary-border)] bg-[var(--zealot-primary-soft)] text-[var(--ifm-color-primary)]"
-                            : "border-transparent bg-transparent text-[var(--ifm-font-color-base)] hover:bg-[var(--zealot-surface-subtle)]"
-                        }`}
-                      >
-                        <div className="text-sm font-semibold leading-snug">
-                          {item.title}
-                        </div>
-                        {item.summary ? (
-                          <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--zealot-text-muted)]">
-                            {item.summary}
-                          </div>
-                        ) : null}
-                      </button>
-                    </li>
-                  );
+      <div className={styles.docRoot}>
+        {/* Desktop left sidebar — matches Docusaurus DocRootLayoutSidebar */}
+        <aside className={clsx("theme-doc-sidebar-container", styles.docSidebarContainer)}>
+          <div className={styles.sidebarViewport}>
+            <div className={styles.sidebarInner}>
+              <nav
+                aria-label={translate({
+                  id: "proDocs.viewer.navAriaLabel",
+                  message: "Pro documentation sidebar",
                 })}
-              </ul>
-            </nav>
-          )}
+                className={clsx("menu thin-scrollbar", styles.sidebarMenu)}
+              >
+                <ul className="theme-doc-sidebar-menu menu__list">
+                  {loadingList && docs.length === 0 ? (
+                    <>
+                      <li className="menu__list-item">
+                        <div className="mx-3 my-2 h-5 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
+                      </li>
+                      <li className="menu__list-item">
+                        <div className="mx-3 my-2 h-5 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
+                      </li>
+                    </>
+                  ) : docs.length === 0 ? (
+                    <li className="menu__list-item">
+                      <span className="menu__link">
+                        <Translate id="proDocs.viewer.emptyList">
+                          No customer documents are available yet.
+                        </Translate>
+                      </span>
+                    </li>
+                  ) : (
+                    docs.map((item) => {
+                      const isActive = item.slug === activeSlug;
+                      return (
+                        <li
+                          key={item.slug}
+                          className="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onSelectDoc(item.slug)}
+                            aria-current={isActive ? "page" : undefined}
+                            className={clsx(
+                              "menu__link",
+                              styles.menuButton,
+                              isActive && "menu__link--active",
+                            )}
+                          >
+                            {item.title}
+                          </button>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              </nav>
 
-          <div className="mt-5 border-t border-[var(--zealot-border)] pt-4">
-            <Link
-              to="/docs/user-guide/organizations"
-              className="text-xs font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
-            >
-              <Translate id="proDocs.viewer.publicGuidesLink">
-                Public Pro feature guides →
-              </Translate>
-            </Link>
+              {/* Account footer anchored at bottom of sidebar */}
+              <div className={styles.sidebarFooter}>
+                <div className={styles.sidebarFooterRow}>
+                  <ProBadge size="sm" />
+                  <button
+                    type="button"
+                    onClick={onSignOut}
+                    className={styles.signOutLink}
+                  >
+                    <Translate id="proDocs.viewer.signOut">Sign out</Translate>
+                  </button>
+                </div>
+                <div className={styles.sidebarEmail} title={email}>
+                  {email}
+                </div>
+                <Link
+                  to="/docs/user-guide/organizations"
+                  className="text-xs font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
+                >
+                  <Translate id="proDocs.viewer.publicGuidesLink">
+                    Public Pro feature guides →
+                  </Translate>
+                </Link>
+              </div>
+            </div>
           </div>
         </aside>
 
-        <article className="min-w-0 rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-6 sm:p-8">
-          {loadingDoc || (loadingList && !activeDoc) ? (
-            <div className="space-y-4">
-              <div className="h-8 w-2/3 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
-              <div className="h-4 w-full animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
-              <div className="h-4 w-5/6 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
-              <div className="h-32 w-full animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
+        {/* Main area — matches Docusaurus DocRootLayoutMain + DocItemLayout */}
+        <main className={styles.docMainContainer}>
+          <div className="w-full">
+            {/* Mobile compact bar: guide selector + account sign-out */}
+            <div className={styles.mobileNavBar}>
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <ProBadge size="sm" />
+                {docs.length > 1 ? (
+                  <select
+                    aria-label={translate({
+                      id: "proDocs.viewer.tocTitle",
+                      message: "Guides",
+                    })}
+                    value={activeSlug ?? ""}
+                    onChange={(e) => onSelectDoc(e.target.value)}
+                    className="min-w-0 flex-1 rounded border border-[var(--ifm-toc-border-color)] bg-transparent px-2 py-1 text-xs text-[var(--ifm-font-color-base)]"
+                  >
+                    {docs.map((item) => (
+                      <option key={item.slug} value={item.slug}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span className={styles.sidebarEmail}>{email}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={onSignOut}
+                className={styles.signOutLink}
+              >
+                <Translate id="proDocs.viewer.signOut">Sign out</Translate>
+              </button>
             </div>
-          ) : docError === "not_found" ? (
-            <div className="flex items-start gap-3 rounded-xl border border-[var(--zealot-border)] bg-[var(--zealot-surface-subtle)] p-5 text-sm">
-              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ifm-color-warning)]" />
-              <p className="m-0 text-[var(--ifm-font-color-base)]">
-                <Translate id="proDocs.viewer.notFound">
-                  The requested document could not be found. Select another
-                  guide from the sidebar.
-                </Translate>
-              </p>
-            </div>
-          ) : docError === "error" ? (
-            <div className="flex items-start gap-3 rounded-xl border border-[rgba(var(--ifm-color-danger-rgb),0.3)] bg-[rgba(var(--ifm-color-danger-rgb),0.08)] p-5 text-sm">
-              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ifm-color-danger)]" />
-              <p className="m-0 text-[var(--ifm-font-color-base)]">
-                <Translate id="proDocs.viewer.loadError">
-                  Could not load this document right now. Please refresh and try
-                  again.
-                </Translate>
-              </p>
-            </div>
-          ) : activeDoc ? (
-            <div className="space-y-5">
-              {toc.length > 0 ? (
-                <div className="xl:hidden">
-                  <TOCCollapsible toc={toc} />
-                </div>
-              ) : null}
 
-              {activeDoc.fallback ? (
+            <div className="container padding-top--md padding-bottom--lg">
+              <div className="row">
                 <div
-                  role="note"
-                  className="flex items-start gap-2.5 rounded-lg border border-[var(--zealot-primary-border)] bg-[var(--zealot-primary-soft)] px-4 py-3 text-xs leading-relaxed text-[var(--ifm-font-color-base)]"
+                  className={clsx(
+                    "col",
+                    toc.length > 0 && styles.docItemCol,
+                  )}
                 >
-                  <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ifm-color-primary)]" />
-                  <span>
-                    <Translate id="proDocs.viewer.fallbackNotice">
-                      This guide is not yet translated into your current
-                      language. Displaying the English version.
-                    </Translate>
-                  </span>
+                  <div className={styles.docItemContainer}>
+                    <article>
+                      {/* Breadcrumbs — matches DocBreadcrumbs */}
+                      <nav
+                        className={clsx(
+                          "theme-doc-breadcrumbs",
+                          styles.breadcrumbsNav,
+                        )}
+                        aria-label={translate({
+                          id: "theme.docs.breadcrumbs.navAriaLabel",
+                          message: "Breadcrumbs",
+                        })}
+                      >
+                        <ul className="breadcrumbs">
+                          <li className="breadcrumbs__item">
+                            <Link to="/pro" className="breadcrumbs__link">
+                              Pro
+                            </Link>
+                          </li>
+                          <li className="breadcrumbs__item">
+                            <span className="breadcrumbs__link">
+                              <Translate id="proDocs.viewer.headerTitle">
+                                Customer Documentation
+                              </Translate>
+                            </span>
+                          </li>
+                          {currentTitle ? (
+                            <li className="breadcrumbs__item breadcrumbs__item--active">
+                              <span className="breadcrumbs__link">
+                                {currentTitle}
+                              </span>
+                            </li>
+                          ) : null}
+                        </ul>
+                      </nav>
+
+                      {/* Mobile collapsible TOC */}
+                      {toc.length > 0 ? (
+                        <div className={styles.tocMobile}>
+                          <TOCCollapsible toc={toc} />
+                        </div>
+                      ) : null}
+
+                      {loadingDoc || (loadingList && !activeDoc) ? (
+                        <div className="space-y-4 py-4">
+                          <div className="h-9 w-2/3 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
+                          <div className="h-4 w-full animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
+                          <div className="h-4 w-5/6 animate-pulse rounded bg-[var(--zealot-surface-subtle)]" />
+                          <div className="h-32 w-full animate-pulse rounded-lg bg-[var(--zealot-surface-subtle)]" />
+                        </div>
+                      ) : docError === "not_found" ? (
+                        <Admonition type="warning">
+                          <p className="m-0">
+                            <Translate id="proDocs.viewer.notFound">
+                              The requested document could not be found. Select
+                              another guide from the sidebar.
+                            </Translate>
+                          </p>
+                        </Admonition>
+                      ) : docError === "error" ? (
+                        <Admonition type="danger">
+                          <p className="m-0">
+                            <Translate id="proDocs.viewer.loadError">
+                              Could not load this document right now. Please
+                              refresh and try again.
+                            </Translate>
+                          </p>
+                        </Admonition>
+                      ) : activeDoc ? (
+                        <>
+                          {activeDoc.fallback ? (
+                            <div className={styles.fallbackBanner}>
+                              <Admonition type="info">
+                                <p className="m-0">
+                                  <Translate id="proDocs.viewer.fallbackNotice">
+                                    This guide is not yet translated into your
+                                    current language. Displaying the English
+                                    version.
+                                  </Translate>
+                                </p>
+                              </Admonition>
+                            </div>
+                          ) : null}
+
+                          <MarkdownRenderer content={activeDoc.content} />
+                        </>
+                      ) : (
+                        <p className="text-sm text-[var(--zealot-text-muted)]">
+                          <Translate id="proDocs.viewer.selectPrompt">
+                            Select a guide from the sidebar to start reading.
+                          </Translate>
+                        </p>
+                      )}
+                    </article>
+
+                    {/* Previous / Next paginator — matches Docusaurus DocPaginator */}
+                    {previousDoc || nextDoc ? (
+                      <nav
+                        className="pagination-nav docusaurus-mt-lg"
+                        aria-label={translate({
+                          id: "theme.docs.paginator.navAriaLabel",
+                          message: "Docs pages",
+                        })}
+                      >
+                        {previousDoc ? (
+                          <button
+                            type="button"
+                            onClick={() => onSelectDoc(previousDoc.slug)}
+                            className="pagination-nav__link pagination-nav__link--prev cursor-pointer bg-transparent text-left"
+                          >
+                            <div className="pagination-nav__sublabel">
+                              <Translate id="theme.docs.paginator.previous">
+                                Previous
+                              </Translate>
+                            </div>
+                            <div className="pagination-nav__label">
+                              {previousDoc.title}
+                            </div>
+                          </button>
+                        ) : null}
+                        {nextDoc ? (
+                          <button
+                            type="button"
+                            onClick={() => onSelectDoc(nextDoc.slug)}
+                            className="pagination-nav__link pagination-nav__link--next cursor-pointer bg-transparent text-right"
+                          >
+                            <div className="pagination-nav__sublabel">
+                              <Translate id="theme.docs.paginator.next">
+                                Next
+                              </Translate>
+                            </div>
+                            <div className="pagination-nav__label">
+                              {nextDoc.title}
+                            </div>
+                          </button>
+                        ) : null}
+                      </nav>
+                    ) : null}
+                  </div>
                 </div>
-              ) : null}
 
-              <MarkdownRenderer content={activeDoc.content} />
+                {/* Desktop right TOC — matches DocItemLayout */}
+                {toc.length > 0 ? (
+                  <div className="col col--3">
+                    <TOC toc={toc} />
+                  </div>
+                ) : null}
+              </div>
             </div>
-          ) : (
-            <p className="m-0 text-sm text-[var(--zealot-text-muted)]">
-              <Translate id="proDocs.viewer.selectPrompt">
-                Select a guide from the sidebar to start reading.
-              </Translate>
-            </p>
-          )}
-        </article>
-
-        {toc.length > 0 ? (
-          <aside className="hidden xl:block">
-            <TOC toc={toc} />
-          </aside>
-        ) : null}
+          </div>
+        </main>
       </div>
     </div>
   );

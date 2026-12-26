@@ -320,44 +320,46 @@ export default function ProDocsPage(): ReactNode {
       <Head>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
-      <main className="mx-auto w-full px-4 py-10 sm:px-6 lg:py-14">
-        {authState === "exchanging" || authState === "initializing" ? (
-          <div className="mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-10 text-center">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--ifm-color-primary)] border-t-transparent" />
-            <p className="m-0 text-sm text-[var(--zealot-text-muted)]">
-              {authState === "exchanging" ? (
-                <Translate id="proDocs.state.verifying">
-                  Verifying your sign-in link...
-                </Translate>
-              ) : (
-                <Translate id="proDocs.state.loading">
-                  Loading customer documentation...
-                </Translate>
-              )}
-            </p>
-          </div>
-        ) : authState === "authenticated" && session ? (
-          <DocsViewer
-            email={session.email}
-            docs={docs}
-            activeSlug={activeSlug}
-            activeDoc={activeDoc}
-            loadingList={loadingList}
-            loadingDoc={loadingDoc}
-            docError={docError}
-            onSelectDoc={handleSelectDoc}
-            onSignOut={handleSignOut}
-          />
-        ) : (
-          <SignInCard
-            gateway={gateway}
-            siteKey={siteKey}
-            locale={locale}
-            notice={notice}
-            onClearNotice={() => setNotice(null)}
-          />
-        )}
-      </main>
+      {authState === "authenticated" && session ? (
+        <DocsViewer
+          email={session.email}
+          docs={docs}
+          activeSlug={activeSlug}
+          activeDoc={activeDoc}
+          loadingList={loadingList}
+          loadingDoc={loadingDoc}
+          docError={docError}
+          onSelectDoc={handleSelectDoc}
+          onSignOut={handleSignOut}
+        />
+      ) : (
+        <main className="mx-auto w-full px-4 py-10 sm:px-6 lg:py-14">
+          {authState === "exchanging" || authState === "initializing" ? (
+            <div className="mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--zealot-border)] bg-[var(--zealot-surface)] p-10 text-center">
+              <span className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--ifm-color-primary)] border-t-transparent" />
+              <p className="m-0 text-sm text-[var(--zealot-text-muted)]">
+                {authState === "exchanging" ? (
+                  <Translate id="proDocs.state.verifying">
+                    Verifying your sign-in link...
+                  </Translate>
+                ) : (
+                  <Translate id="proDocs.state.loading">
+                    Loading customer documentation...
+                  </Translate>
+                )}
+              </p>
+            </div>
+          ) : (
+            <SignInCard
+              gateway={gateway}
+              siteKey={siteKey}
+              locale={locale}
+              notice={notice}
+              onClearNotice={() => setNotice(null)}
+            />
+          )}
+        </main>
+      )}
     </Layout>
   );
 }
