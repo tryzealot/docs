@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[9950],{39722:e=>{e.exports=JSON.parse('{"name":"docusaurus-plugin-redoc","id":"api-v1"}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[635],{78728:e=>{e.exports=JSON.parse('{"categoryGeneratedIndex":{"title":"Getting Started","slug":"/category/getting-started","permalink":"/docs/category/getting-started","sidebar":"userGuide","navigation":{"next":{"title":"User Guide","permalink":"/docs/user-guide/"}}}}')}}]);
