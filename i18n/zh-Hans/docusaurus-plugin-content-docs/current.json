@@ -95,8 +95,8 @@
     "message": "本地开发",
     "description": "The label for category 'Local Development' in sidebar 'developerGuide'"
   },
-  "sidebar.pro.category.Zealot Pro": {
+  "sidebar.userGuide.category.Zealot Pro": {
     "message": "Zealot Pro",
-    "description": "The label for category 'Zealot Pro' in sidebar 'pro'"
+    "description": "The label for category 'Zealot Pro' in sidebar 'userGuide'"
   }
 }

@@ -1,12 +1,12 @@
 ---
 sidebar_label: ライセンスとネイティブパーサー
 title: Pro ライセンスのライフサイクルとネイティブパーサー
-description: Zealot Pro ライセンスのアクティベーション・日次リフレッシュ・インスタンスバインド・失効とダウングレード時のデータ保持ルール、および Rust ネイティブパーサー app-info-charge の概要を解説します。
+description: Zealot Pro ライセンスのアクティベーション・日次リフレッシュ・インスタンスバインド・失効とダウングレード時のデータ保持ルール、および高性能パーサー app-info-charge の概要を解説します。
 ---
 
 # Pro ライセンスのライフサイクルとネイティブパーサー <ProBadge />
 
-Zealot Pro は、運用の手間を抑えたセルフホスト向けライセンスライフサイクルと、Rust 製の高性能ネイティブパッケージ解析エンジン（`app-info-charge`）を提供します。
+Zealot Pro は、運用の手間を抑えたセルフホスト向けライセンスライフサイクルと、高性能パッケージ解析エンジン（`app-info-charge`）を提供します。
 
 ## Pro ライセンスのライフサイクル
 
@@ -43,7 +43,7 @@ Zealot Pro は、運用の手間を抑えたセルフホスト向けライセン
 
 ## ネイティブパッケージパーサー（`app-info-charge`） <ProBadge />
 
-大容量のモバイルパッケージ（特に Android の APK/AAB や iOS の IPA）を純粋な Ruby で解析すると、CPU とメモリへの負荷が大きくなります。Zealot Pro の公式 Docker イメージには、Rust で実装されプリビルドされたネイティブ拡張 **`app-info-charge`** が同梱されています。
+大容量のモバイルパッケージ（特に Android の APK/AAB や iOS の IPA）を純粋な Ruby で解析すると、CPU とメモリへの負荷が大きくなります。Zealot Pro の公式 Docker イメージには、プリビルドされた高性能ネイティブ拡張 **`app-info-charge`** が同梱されています。
 
 ### 主なメリット
 

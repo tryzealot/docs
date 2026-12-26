@@ -91,8 +91,8 @@
     "message": "API",
     "description": "The label for the doc item 'API' in sidebar 'developerGuide', linking to the doc developer-guide/api"
   },
-  "sidebar.pro.category.Zealot Pro": {
+  "sidebar.userGuide.category.Zealot Pro": {
     "message": "Zealot Pro",
-    "description": "The label for category 'Zealot Pro' in sidebar 'pro'"
+    "description": "The label for category 'Zealot Pro' in sidebar 'userGuide'"
   }
 }

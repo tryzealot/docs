@@ -105,6 +105,19 @@ const sidebars: SidebarItemConfig[] = [
     ],
   },
   {
+    label: "Zealot Pro",
+    type: "category",
+    link: {
+      type: "generated-index",
+    },
+    items: [
+      "pro/organizations",
+      "pro/organization-settings",
+      "pro/organization-api",
+      "pro/license-and-parser",
+    ],
+  },
+  {
     value: "<hr />",
     type: "html",
   },
