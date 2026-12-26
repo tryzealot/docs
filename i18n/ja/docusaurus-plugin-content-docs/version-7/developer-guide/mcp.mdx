@@ -249,6 +249,17 @@ MCP Prompts（スラッシュコマンド等）に対応したクライアント
 | `audit_build_security` | `release_id`（必須） | 権限・Entitlements・証明書・プロビジョニングプロファイル・URL Schemes / Deep Links のリスクを監査 |
 | `channel_release_summary` | `channel_slug`（必須）, `limit` | チャンネルの最近のリリース頻度・ブランチ分布・バージョン推移を要約 |
 
+## 活用例
+
+接続後は自然言語で話しかけるだけで、エージェントが読み取り専用ツールを自動的に組み合わせて回答します：
+
+- **デバッグシンボルファイルの検索**：*「`acme-mobile` 組織にホストされている UUID `A1B2C3D4-1111-2222-3333-444455556666` の dSYM ダウンロード URL と、対応するリリースバージョン・git commit を調べて。」*
+  - `search_debug_files` → `search_releases` → `get_release` を自動連携（Zealot は dSYM / ProGuard のホストと検索・ダウンロード提供のみを行い、クラッシュ解析自体は行いません）。
+- **リリース・権限の差分比較**：*「release `49` と `52` を比較して、チェンジログの変更点と新しく追加された iOS 権限・entitlements を洗い出して。」*
+  - 両ビルドに対して `get_release` + `get_teardown` を呼び出し（または `compare_releases` Prompt）。
+- **QA 向けリリースノート作成**：*「`acme-ios-beta` チャンネルの最新ビルドを確認して、インストール URL 付きの QA 向けリリースノートを作成して。」*
+  - `get_channel` → `get_release` を呼び出し（または `release_notes` Prompt）。
+
 ## ページネーションと出力制限
 
 - ページネーション対応ツールは既定で `page: 1`、`limit: 20`（最大 `50`）となり、`pagination: { page, limit, total, has_more }` を返します。

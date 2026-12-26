@@ -249,6 +249,17 @@ mcp_servers:
 | `audit_build_security` | `release_id`（必填） | 审计构建的权限、Entitlements、签名证书、描述文件与 URL Schemes/Deep Links 风险 |
 | `channel_release_summary` | `channel_slug`（必填）、`limit` | 汇总指定渠道近期发布节奏、分支分布与版本演进 |
 
+## 典型用法示例
+
+配置完成后，可以直接用自然语言向 Agent 提问，它会自动组合调用对应的只读工具：
+
+- **符号表文件检索**：*“帮我在 `acme-mobile` 组织里找到 UUID 为 `A1B2C3D4-1111-2222-3333-444455556666` 的托管 dSYM 文件下载链接，并核对对应的发布版本和 git commit。”*
+  - 自动串联 `search_debug_files` → `search_releases` → `get_release`（Zealot 仅托管并索引 dSYM / ProGuard 文件供检索下载，不直接做崩溃堆栈解析）。
+- **版本与权限差异对比**：*“对比 release `49` 和 `52`，总结更新日志变化，并标出新增的 iOS 权限和 entitlements。”*
+  - 自动调用两个版本的 `get_release` + `get_teardown`（或直接触发 `compare_releases` Prompt）。
+- **生成测试发布说明**：*“查看 `acme-ios-beta` 渠道的最新构建，结合安装链接写一份面向 QA 的中文发布说明。”*
+  - 自动调用 `get_channel` → `get_release`（或直接触发 `release_notes` Prompt）。
+
 ## 分页与上下文保护
 
 - 所有分页工具默认 `page: 1`、`limit: 20`（最大 `50`），响应包含 `pagination: { page, limit, total, has_more }`。

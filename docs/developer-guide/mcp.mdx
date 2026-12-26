@@ -249,6 +249,17 @@ Invoke these built-in prompts (`prompts/list`, `prompts/get`) from MCP clients t
 | `audit_build_security` | `release_id` (required) | Audit permissions, entitlements, certificates, provisioning profile, and URL schemes/deep links |
 | `channel_release_summary` | `channel_slug` (required), `limit` | Summarize recent release cadence, active branches, and version progression |
 
+## Example Conversations
+
+Once connected, you can ask your agent in plain language—it automatically chains the right read-only tools:
+
+- **Debug symbol lookup**: *"Find the hosted dSYM matching UUID `A1B2C3D4-1111-2222-3333-444455556666` in `acme-mobile` and give me its download link along with the matching release version and git commit."*
+  - Uses `search_debug_files` → `search_releases` → `get_release` (Zealot hosts and indexes dSYM / ProGuard files for download rather than symbolizing crashes itself).
+- **Build & permission diff**: *"Compare release `49` and release `52`—summarize the changelog changes and flag any new iOS permissions or entitlements."*
+  - Uses `get_release` + `get_teardown` on both builds (or the `compare_releases` prompt).
+- **QA release notes**: *"Check the latest build on channel `acme-ios-beta` and draft internal QA release notes with the install link."*
+  - Uses `get_channel` → `get_release` (or the `release_notes` prompt).
+
 ## Pagination and Output Limits
 
 - All paginated tools default to `page: 1`, `limit: 20` (maximum `50`) and return `pagination: { page, limit, total, has_more }`.
