@@ -10,7 +10,7 @@
 
 暂无
 
-## 7.0.0 (2026-12-25)
+## 7.0.0 (2026-12-26)
 
 详细[代码变更记录][7.0.0]。
 
@@ -31,6 +31,7 @@
 - `Web` 补全拆解（Teardown）创建时的授权校验，命中已有 checksum 记录时不再覆写原归属用户或应用。
 - `Web` 将只读配置与 Demo 模式敏感配置的可编辑性校验下沉到 `Setting` 模型与策略层，封堵 `PATCH /admin/settings/:id` 绕过。
 - `Web` 渠道密码不再作为渠道 `/versions`、`/branches`、`/release_types` 页面的访问授权放行条件。
+- `Web` 对 Markdown 变更日志渲染结果进行 HTML 净化，修复版本页面的存储型 XSS 风险。
 - `Webhook` 通过用安全的载荷构建器与校验器替换内联 `jb` 渲染，修复模板 RCE。
 
 #### 新增
@@ -50,6 +51,8 @@
 #### 修复
 
 - `Web` 修复版本变更日志被渲染为纯文本而非 Markdown 的问题。
+- `Web` 兼容旧版 Ruby 哈希风格的 Webhook 模板（`{ event: @event }`）并保留载荷中的反斜杠，同时在 Webhook 校验失败时回滚渠道关联修改。
+- `Web` 修复后台服务重启与 SMTP 测试请求缺失 CSRF Token 的问题，限制示例设备与 Apple Key 仅在 Demo 模式生成，并将 UDID 控制器中的 Bootstrap `d-none` 替换为 Tailwind `hidden`。
 - `Web` 修复 macOS 拆解页面卡片局部变量以及已登录用户的拆解索引。
 - `API` 修复调试文件下载崩溃，并将调试文件上传改为异步。
 - `Docker` 修复多数据库 schema 备份。

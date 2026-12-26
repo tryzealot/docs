@@ -10,7 +10,7 @@ The following list of changes is the list that has not yet been released, code c
 
 No commit
 
-## 7.0.0 (2026-12-25)
+## 7.0.0 (2026-12-26)
 
 Full [commit changes][7.0.0].
 
@@ -31,6 +31,7 @@ Full [commit changes][7.0.0].
 - `Web` Enforced authorization on teardown creation and prevented checksum-matched uploads from overwriting an existing record's owner or app.
 - `Web` Moved readonly and demo-mode sensitive setting editability checks into the `Setting` model and policy so `PATCH /admin/settings/:id` cannot bypass them.
 - `Web` Stopped treating a channel password as an access grant on channel `/versions`, `/branches`, and `/release_types` views.
+- `Web` Sanitized Markdown changelog rendering to prevent stored XSS on release pages.
 - `Webhook` Prevented a template RCE by replacing inline `jb` rendering with a safe payload builder and validator.
 
 #### Added
@@ -50,6 +51,8 @@ Full [commit changes][7.0.0].
 #### Fixed
 
 - `Web` Fixed release changelogs rendering as plain text instead of Markdown.
+- `Web` Preserved compatibility with legacy Ruby-hash webhook templates (`{ event: @event }`) and backslashes in webhook payloads, and rolled back channel assignments when webhook validation fails.
+- `Web` Fixed admin service-restart and SMTP-verification requests to send CSRF tokens, restricted sample device/Apple key seeding to demo mode, and updated UDID visibility classes from Bootstrap `d-none` to Tailwind `hidden`.
 - `Web` Fixed the macOS teardown page card locals and the signed-in teardown index.
 - `API` Fixed a debug file download crash and made debug file upload asynchronous.
 - `Docker` Fixed the multi-database schema backup.
