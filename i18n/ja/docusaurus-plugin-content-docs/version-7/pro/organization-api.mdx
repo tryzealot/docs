@@ -1,0 +1,188 @@
+---
+sidebar_label: 組織管理 API
+title: 組織管理 API
+description: Zealot Pro REST API を使用して組織・アバター・旧スラッグ・メンバー・招待を自動管理します。
+---
+
+# 組織管理 API <ProBadge />
+
+Zealot Pro は `/api/organizations` 配下に REST API を提供しており、マルチ組織のプロビジョニング、設定変更、メンバー管理、招待の自動化を行えます。
+
+:::tip
+アプリ・リリース・デバッグファイルなどの標準エンドポイントについては、[REST API リファレンス](/docs/developer-guide/api) を参照してください。
+:::
+
+## スコープの境界
+
+- **`/api/organizations*`**（<ProBadge />）は、Pro の組織・アバター・旧スラッグ（Former Slugs）・メンバー・保留中の招待を管理します。
+- **既存の API エンドポイント**（`/api/apps`、`/api/releases`、`/api/debug_files`、`/api/users` など）は引き続き **デフォルト（Default）** 組織に対して動作します。
+
+## 認証とライセンスゲート
+
+組織管理 API のすべてのエンドポイントは、既存の Zealot REST API と同じ **ユーザートークン（User Token）** を使用し、クエリまたはリクエストボディの `token` パラメータで渡します（ユーザー詳細ページ下部の **API - Key** で確認できます）。
+
+- **トークン未指定または無効**：`401 Unauthorized` を返します。
+- **Pro `multi_org` ライセンス無効**：すべての `/api/organizations*` エンドポイントは有効な `multi_org` ライセンスを必要とします。Community Edition または未有効化・ダウングレード済みのインスタンスでは `403 Forbidden` を返します：
+
+```json
+{
+  "error": "Pro license required"
+}
+```
+
+## アドレッシングとセキュリティガード
+
+書き込み系エンドポイントを呼び出す前に、`/api/organizations*` 全体に適用される次の 3 つのルールを確認してください：
+
+- **現在の `slug` による厳密な参照**：組織は現在の `:slug` でのみ参照できます（例：`/api/organizations/acme`）。旧スラッグや解放済みスラッグはリダイレクトせず `404 Not Found` を返します。
+- **テナント分離（`404`）**：認証済みユーザーが対象組織のメンバーでも **システム管理者（System Admin）** でもない場合、他テナントの存在を開示しないため `403 Forbidden` ではなく `404 Not Found` を返します。
+- **デフォルト組織の不変性（`403`）**：**デフォルト組織** に対する設定更新、削除、アバターのアップロード／リセット、旧スラッグの一覧取得／解放は `403 Forbidden` で拒否されます。
+
+## エンドポイントリファレンス
+
+### 組織（Organizations）
+
+| メソッド | パス | 権限 | 説明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations` | 認証済みユーザー | 閲覧可能な組織一覧を取得します（システム管理者は全組織）。デフォルト組織が先頭に並びます。 |
+| `POST` | `/api/organizations` | メール確認済みユーザー | 新しい組織を作成し（`name`、任意の `slug`）、呼び出し元をアトミックに `owner` として割り当てます。`201 Created` を返します。 |
+| `GET` | `/api/organizations/:slug` | メンバーまたはシステム管理者 | 現在の `slug` で組織の詳細を取得します。 |
+| `PATCH` | `/api/organizations/:slug` | `owner` またはシステム管理者（非デフォルト） | `name` や `slug` を更新します。`slug` を変更すると旧スラッグが予約済みとして記録されます。 |
+| `DELETE` | `/api/organizations/:slug` | `owner` またはシステム管理者（非デフォルト） | 非デフォルト組織を完全に削除します。現在の `slug` と一致する `confirm_slug` が必須です（不一致時は `422`）。 |
+
+#### Organization オブジェクトのフィールド
+
+`id`、`name`、`display_name`、`slug`、`subdomain`、`default`、`icon_url`、`role`、`created_at`、`updated_at`。
+
+#### リクエスト例
+
+```bash
+# 組織一覧を取得
+curl "https://zealot.example.com/api/organizations?token=YOUR_API_TOKEN"
+
+# 組織を作成
+curl -X POST "https://zealot.example.com/api/organizations?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Acme Mobile","slug":"acme-mobile"}'
+
+# 組織の詳細を取得
+curl "https://zealot.example.com/api/organizations/acme-mobile?token=YOUR_API_TOKEN"
+
+# 組織名またはスラッグを更新
+curl -X PATCH "https://zealot.example.com/api/organizations/acme-mobile?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Acme Corp","slug":"acme"}'
+
+# 非デフォルト組織を完全削除（confirm_slug 必須）
+curl -X DELETE "https://zealot.example.com/api/organizations/acme?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"confirm_slug":"acme"}'
+```
+
+### アバター（Avatar）
+
+| メソッド | パス | 権限 | 説明 |
+| --- | --- | --- | --- |
+| `PATCH` | `/api/organizations/:slug/avatar` | `owner` またはシステム管理者（非デフォルト） | `multipart/form-data`（`icon` フィールド）で組織アバターをアップロード／更新します。更新後の組織を返します（未指定・不正なファイル時は `422`）。 |
+| `DELETE` | `/api/organizations/:slug/avatar` | `owner` またはシステム管理者（非デフォルト） | 組織アバターをデフォルトアイコンにリセットし、更新後の組織を返します。 |
+
+```bash
+# 組織アバターをアップロード
+curl -X PATCH "https://zealot.example.com/api/organizations/acme/avatar?token=YOUR_API_TOKEN" \
+  -F "icon=@./acme-logo.png"
+
+# 組織アバターをリセット
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/avatar?token=YOUR_API_TOKEN"
+```
+
+### 旧スラッグ（Former Slugs）
+
+組織の `slug` を変更すると、旧スラッグは予約済みエイリアスとして保持されます（詳細は [組織設定](/docs/pro/organization-settings) を参照）。
+
+| メソッド | パス | 権限 | 説明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/former_slugs` | `owner` またはシステム管理者（非デフォルト） | 予約済みの旧スラッグ一覧を `created_at` 降順で取得します（`slug`、`created_at`）。 |
+| `DELETE` | `/api/organizations/:slug/former_slugs/:former_slug` | `owner` またはシステム管理者（非デフォルト） | 予約済みの旧スラッグを即座に解放し、他の組織で再利用できるようにします。存在しない場合は `404` を返します。 |
+
+```bash
+# 予約済みの旧スラッグ一覧を取得
+curl "https://zealot.example.com/api/organizations/acme/former_slugs?token=YOUR_API_TOKEN"
+
+# 旧スラッグを解放
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/former_slugs/acme-mobile?token=YOUR_API_TOKEN"
+```
+
+### メンバー管理（Members）
+
+メンバー変更エンドポイントは、メンバーシップの `id` ではなく **`user_id`** で対象を指定します。
+
+| メソッド | パス | 権限 | 説明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/members` | メンバーまたはシステム管理者 | 組織メンバーを `id` 昇順で取得します。 |
+| `PATCH` | `/api/organizations/:slug/members/:user_id` | `admin`・`owner`・システム管理者 | メンバーの `role` を変更します。`owner` とシステム管理者は `member`・`developer`・`admin` を、`admin` は `member`・`developer` を管理できます。自身の変更は `403`、未知のロールは `404` を返します。 |
+| `DELETE` | `/api/organizations/:slug/members/:user_id` | `admin`・`owner`・システム管理者 | 管理可能なロール範囲内のメンバーを削除します。自身（`403`、`/leave` を使用）や `owner`（`403`、先に所有権を譲渡）は削除できません。 |
+| `DELETE` | `/api/organizations/:slug/members/leave` | `owner` 以外のメンバー | 組織から自主的に脱退します。`owner` は先に所有権を譲渡する必要があります（`403`）。メンバーシップを持たない呼び出し元は `404` を返します。 |
+| `POST` | `/api/organizations/:slug/members/:user_id/transfer_owner` | `owner` またはシステム管理者 | **メール確認済み** のメンバーへ所有権を譲渡します（未確認の場合は `422`）。元のオーナーは自動的に `admin` へ降格されます。 |
+
+#### メンバーオブジェクトとメールマスキング
+
+各メンバーは `id`、`user_id`、`username`、`email`、`role`、`confirmed`、`created_at`、`updated_at` を返します。
+
+- `owner`、`admin`、`system_admin` には完全な `email` アドレスが返されます。
+- `member` と `developer` にはマスクされた `email`（例：`a***@example.com`）が返されます。
+
+```bash
+# メンバー一覧を取得
+curl "https://zealot.example.com/api/organizations/acme/members?token=YOUR_API_TOKEN"
+
+# メンバーのロールを変更
+curl -X PATCH "https://zealot.example.com/api/organizations/acme/members/42?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role":"developer"}'
+
+# メンバーを削除
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/members/42?token=YOUR_API_TOKEN"
+
+# 組織から脱退
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/members/leave?token=YOUR_API_TOKEN"
+
+# 確認済みメンバーへ所有権を譲渡
+curl -X POST "https://zealot.example.com/api/organizations/acme/members/42/transfer_owner?token=YOUR_API_TOKEN"
+```
+
+### 招待管理（Invitations）
+
+招待権限を持つ呼び出し元（`admin`・`owner`・システム管理者）のみアクセスできます。`owner` は招待で付与できず、必ず `transfer_owner` で譲渡します。
+
+| メソッド | パス | 権限 | 説明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/invitations` | `admin`・`owner`・システム管理者 | 呼び出し元の管理可能なロール範囲にある保留中の招待一覧を取得します（`admin` は `member`/`developer` のみ、`owner` とシステム管理者は `admin` 招待も閲覧可能）。 |
+| `POST` | `/api/organizations/:slug/invitations` | `admin`・`owner`・システム管理者 | 保留中の招待を作成しメールを送信します（`email`、`role`）。`201 Created` を返します。 |
+| `POST` | `/api/organizations/:slug/invitations/:id/resend` | `admin`・`owner`・システム管理者 | 招待の有効期限を更新し、招待メールを再送します。 |
+| `DELETE` | `/api/organizations/:slug/invitations/:id` | `admin`・`owner`・システム管理者 | 保留中の招待を取り消します。 |
+
+#### 招待オブジェクトのフィールド
+
+`id`、`email`、`role`、`expires_at`、`created_at`、`invited_by`（`id`、`username`）。
+
+```bash
+# 保留中の招待一覧を取得
+curl "https://zealot.example.com/api/organizations/acme/invitations?token=YOUR_API_TOKEN"
+
+# 招待を作成して送信
+curl -X POST "https://zealot.example.com/api/organizations/acme/invitations?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"qa@example.com","role":"developer"}'
+
+# 招待メールを再送
+curl -X POST "https://zealot.example.com/api/organizations/acme/invitations/7/resend?token=YOUR_API_TOKEN"
+
+# 招待を取り消し
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/invitations/7?token=YOUR_API_TOKEN"
+```
+
+## ライブ OpenAPI / Swagger 仕様
+
+有効な Pro `multi_org` ライセンスを持つインスタンスでは、組織管理 API のパス・タグ・スキーマがインスタンスのインタラクティブな Swagger UI（`/api/swagger`）へ自動的にマージされます（英語・簡体字中国語・日本語の仕様に対応）。
+
+Community Edition または `multi_org` ライセンスが無効なインスタンスでは、`/api/swagger` は標準の Zealot API 仕様のみを提供します。

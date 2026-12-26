@@ -11,6 +11,7 @@ const sidebars: SidebarItemConfig[] = [
     items: [
       "pro/organizations",
       "pro/organization-settings",
+      "pro/organization-api",
       "pro/license-and-parser",
     ],
   },

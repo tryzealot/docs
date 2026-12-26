@@ -1,0 +1,188 @@
+---
+sidebar_label: Organization Management API
+title: Organization Management API
+description: Automate organizations, avatars, former slugs, members, and invitations via the Zealot Pro REST API.
+---
+
+# Organization Management API <ProBadge />
+
+Zealot Pro exposes a REST API under `/api/organizations` for automating multi-organization provisioning, settings, membership management, and invitations.
+
+:::tip
+Looking for the standard app, release, and debug file endpoints? See the [REST API reference](/docs/developer-guide/api).
+:::
+
+## Scope Boundary
+
+- **`/api/organizations*`** (<ProBadge />) manages Pro organizations, avatars, former slugs, members, and pending invitations.
+- **Existing API endpoints** (`/api/apps`, `/api/releases`, `/api/debug_files`, `/api/users`, etc.) continue to operate on the **Default** organization.
+
+## Authentication & License Gate
+
+All Organization Management API endpoints use the same **User Token** as the existing Zealot REST API, passed as the `token` query or body parameter (found under **API - Key** at the bottom of your user profile page).
+
+- **Missing or invalid token**: returns `401 Unauthorized`.
+- **Inactive Pro `multi_org` license**: every `/api/organizations*` endpoint requires an active Pro license with the `multi_org` capability. On Community Edition or an unlicensed/downgraded instance, requests return `403 Forbidden`:
+
+```json
+{
+  "error": "Pro license required"
+}
+```
+
+## Addressing & Security Guards
+
+Before calling write endpoints, note the three enforcement rules applied across `/api/organizations*`:
+
+- **Strict current-slug addressing**: Organizations are addressed exclusively by their current `:slug` (for example `/api/organizations/acme`). Former or released slugs return `404 Not Found` with no redirect.
+- **Tenant isolation (`404`)**: Requests targeting an organization where the authenticated user is neither a member nor a **System Admin** return `404 Not Found` rather than `403 Forbidden`, preventing tenant discovery.
+- **Default organization immutability (`403`)**: Updating settings, deleting, uploading or resetting the avatar, and listing or releasing former slugs on the **Default** organization are blocked with `403 Forbidden`.
+
+## Endpoint Reference
+
+### Organizations
+
+| Method | Path | Access | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations` | Any authenticated user | List visible organizations (all organizations for System Admin), ordered with the Default organization first. |
+| `POST` | `/api/organizations` | Any confirmed user | Create a new organization (`name`, optional `slug`) and assign the caller as `owner` atomically. Returns `201 Created`. |
+| `GET` | `/api/organizations/:slug` | Member or System Admin | Show details for an organization by its current `slug`. |
+| `PATCH` | `/api/organizations/:slug` | `owner` or System Admin (non-default) | Update `name` and/or `slug`. Changing `slug` records the previous slug as a former slug. |
+| `DELETE` | `/api/organizations/:slug` | `owner` or System Admin (non-default) | Permanently remove a non-default organization. Requires `confirm_slug` matching the current `slug` (`422` on mismatch). |
+
+#### Organization Object Fields
+
+`id`, `name`, `display_name`, `slug`, `subdomain`, `default`, `icon_url`, `role`, `created_at`, `updated_at`.
+
+#### Examples
+
+```bash
+# List organizations
+curl "https://zealot.example.com/api/organizations?token=YOUR_API_TOKEN"
+
+# Create an organization
+curl -X POST "https://zealot.example.com/api/organizations?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Acme Mobile","slug":"acme-mobile"}'
+
+# Get organization details
+curl "https://zealot.example.com/api/organizations/acme-mobile?token=YOUR_API_TOKEN"
+
+# Update organization name or slug
+curl -X PATCH "https://zealot.example.com/api/organizations/acme-mobile?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Acme Corp","slug":"acme"}'
+
+# Permanently delete a non-default organization (confirm_slug required)
+curl -X DELETE "https://zealot.example.com/api/organizations/acme?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"confirm_slug":"acme"}'
+```
+
+### Avatar
+
+| Method | Path | Access | Description |
+| --- | --- | --- | --- |
+| `PATCH` | `/api/organizations/:slug/avatar` | `owner` or System Admin (non-default) | Upload or replace the organization avatar via `multipart/form-data` (`icon` file field). Returns updated organization (`422` if `icon` is missing or invalid). |
+| `DELETE` | `/api/organizations/:slug/avatar` | `owner` or System Admin (non-default) | Reset the organization avatar back to the default icon. Returns updated organization. |
+
+```bash
+# Upload organization avatar
+curl -X PATCH "https://zealot.example.com/api/organizations/acme/avatar?token=YOUR_API_TOKEN" \
+  -F "icon=@./acme-logo.png"
+
+# Reset organization avatar
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/avatar?token=YOUR_API_TOKEN"
+```
+
+### Former Slugs
+
+When an organization's `slug` is renamed, the previous slug is reserved as a former slug (see [Organization Settings](/docs/pro/organization-settings)).
+
+| Method | Path | Access | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/former_slugs` | `owner` or System Admin (non-default) | List reserved former slugs ordered by `created_at` descending (`slug`, `created_at`). |
+| `DELETE` | `/api/organizations/:slug/former_slugs/:former_slug` | `owner` or System Admin (non-default) | Release a reserved former slug immediately so another organization can claim it. Returns `404` if not found. |
+
+```bash
+# List reserved former slugs
+curl "https://zealot.example.com/api/organizations/acme/former_slugs?token=YOUR_API_TOKEN"
+
+# Release a former slug
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/former_slugs/acme-mobile?token=YOUR_API_TOKEN"
+```
+
+### Members
+
+Member mutation endpoints address members by their **`user_id`** (not membership record `id`).
+
+| Method | Path | Access | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/members` | Member or System Admin | List organization members ordered by `id`. |
+| `PATCH` | `/api/organizations/:slug/members/:user_id` | `admin`, `owner`, or System Admin | Change a member's `role`. `owner` and System Admin can manage `member`, `developer`, and `admin`; `admin` can manage `member` and `developer`. Self-changes return `403`; unknown roles return `404`. |
+| `DELETE` | `/api/organizations/:slug/members/:user_id` | `admin`, `owner`, or System Admin | Remove a member within your manageable role scope. You cannot remove yourself (`403`, use `/leave`) or the `owner` (`403`, transfer ownership first). |
+| `DELETE` | `/api/organizations/:slug/members/leave` | Non-owner member | Voluntarily leave the organization. Owners receive `403` and must transfer ownership first; callers without a membership record receive `404`. |
+| `POST` | `/api/organizations/:slug/members/:user_id/transfer_owner` | `owner` or System Admin | Transfer organization ownership to a **confirmed** member (`422` if unconfirmed). The previous owner is atomically demoted to `admin`. |
+
+#### Member Object & Email Masking
+
+Each member entry returns `id`, `user_id`, `username`, `email`, `role`, `confirmed`, `created_at`, and `updated_at`.
+
+- Callers with `owner`, `admin`, or `system_admin` access receive full `email` addresses.
+- Callers with `member` or `developer` roles receive masked `email` addresses (for example `a***@example.com`).
+
+```bash
+# List members
+curl "https://zealot.example.com/api/organizations/acme/members?token=YOUR_API_TOKEN"
+
+# Update a member's role
+curl -X PATCH "https://zealot.example.com/api/organizations/acme/members/42?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role":"developer"}'
+
+# Remove a member
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/members/42?token=YOUR_API_TOKEN"
+
+# Leave an organization
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/members/leave?token=YOUR_API_TOKEN"
+
+# Transfer ownership to a confirmed member
+curl -X POST "https://zealot.example.com/api/organizations/acme/members/42/transfer_owner?token=YOUR_API_TOKEN"
+```
+
+### Invitations
+
+Only callers who can invite members (`admin`, `owner`, or System Admin) can access invitation endpoints. Ownership cannot be invited—it is always transferred via `transfer_owner`.
+
+| Method | Path | Access | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/organizations/:slug/invitations` | `admin`, `owner`, or System Admin | List pending invitations within the caller's manageable role scope (`admin` sees `member` and `developer` invitations; `owner` and System Admin also see `admin` invitations). |
+| `POST` | `/api/organizations/:slug/invitations` | `admin`, `owner`, or System Admin | Create and email a pending invitation (`email`, `role`). Returns `201 Created`. |
+| `POST` | `/api/organizations/:slug/invitations/:id/resend` | `admin`, `owner`, or System Admin | Refresh the invitation expiration and resend the invitation email. |
+| `DELETE` | `/api/organizations/:slug/invitations/:id` | `admin`, `owner`, or System Admin | Revoke a pending invitation. |
+
+#### Invitation Object Fields
+
+`id`, `email`, `role`, `expires_at`, `created_at`, `invited_by` (`id`, `username`).
+
+```bash
+# List pending invitations
+curl "https://zealot.example.com/api/organizations/acme/invitations?token=YOUR_API_TOKEN"
+
+# Create and send an invitation
+curl -X POST "https://zealot.example.com/api/organizations/acme/invitations?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"qa@example.com","role":"developer"}'
+
+# Resend a pending invitation
+curl -X POST "https://zealot.example.com/api/organizations/acme/invitations/7/resend?token=YOUR_API_TOKEN"
+
+# Revoke a pending invitation
+curl -X DELETE "https://zealot.example.com/api/organizations/acme/invitations/7?token=YOUR_API_TOKEN"
+```
+
+## Live OpenAPI / Swagger Specification
+
+When an instance has an active Pro `multi_org` license, Zealot automatically merges the Organization Management API paths, tags, and schemas into the instance's interactive Swagger UI at `/api/swagger` (with localized specifications for English, Simplified Chinese, and Japanese).
+
+On Community Edition or instances without an active `multi_org` license, `/api/swagger` continues to serve only the standard Zealot API specification.
