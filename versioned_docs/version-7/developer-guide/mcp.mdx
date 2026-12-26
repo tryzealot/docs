@@ -6,9 +6,6 @@ description: Connect AI coding agents (Claude Code, Cursor, Codex) to Zealot Pro
 
 # MCP <ProBadge />
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, Codex, OpenCode, Pi, Zed, Antigravity, DeepSeek Harness, OpenClaw, and Hermes can connect directly to your Zealot instance to search releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), and audit package teardown metadata across your organizations.
 
 ## Prerequisites
@@ -25,16 +22,14 @@ Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /
 
 ## Client Configuration
 
-<Tabs>
-  <TabItem value="claude-code" label="Claude Code" default>
+### Claude Code
 
 ```bash
 claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
   --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
 ```
 
-  </TabItem>
-  <TabItem value="cursor" label="Cursor">
+### Cursor
 
 Add to `.cursor/mcp.json` (or your global Cursor MCP config):
 
@@ -51,8 +46,7 @@ Add to `.cursor/mcp.json` (or your global Cursor MCP config):
 }
 ```
 
-  </TabItem>
-  <TabItem value="codex" label="Codex">
+### Codex
 
 Add to `~/.codex/config.toml`:
 
@@ -62,8 +56,7 @@ url = "https://<your-zealot-host>/mcp"
 http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 ```
 
-  </TabItem>
-  <TabItem value="opencode" label="OpenCode">
+### OpenCode
 
 Add to `opencode.json` (or `opencode.jsonc`; omit the intermediate `"servers"` wrapper on OpenCode v1):
 
@@ -93,8 +86,7 @@ opencode mcp add zealot \
   --header 'Authorization=Bearer {env:ZEALOT_API_TOKEN}'
 ```
 
-  </TabItem>
-  <TabItem value="pi" label="Pi">
+### Pi
 
 Add to `.pi/mcp.json` (project) or `~/.pi/agent/mcp.json` (global):
 
@@ -111,8 +103,7 @@ Add to `.pi/mcp.json` (project) or `~/.pi/agent/mcp.json` (global):
 }
 ```
 
-  </TabItem>
-  <TabItem value="zed" label="Zed">
+### Zed
 
 Add to Zed's `settings.json` (`zed: open settings file`):
 
@@ -129,8 +120,7 @@ Add to Zed's `settings.json` (`zed: open settings file`):
 }
 ```
 
-  </TabItem>
-  <TabItem value="antigravity" label="Antigravity">
+### Antigravity
 
 Add to `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_config.json` (workspace):
 
@@ -147,8 +137,7 @@ Add to `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_c
 }
 ```
 
-  </TabItem>
-  <TabItem value="deepseek-harness" label="DeepSeek Harness">
+### DeepSeek Harness
 
 Add to your active profile patch file (e.g. `$DSH_HOME/profiles/web/cordis.patch.yml`):
 
@@ -164,8 +153,7 @@ Add to your active profile patch file (e.g. `$DSH_HOME/profiles/web/cordis.patch
           Authorization: !!js '`Bearer ${process.env.ZEALOT_API_TOKEN}`'
 ```
 
-  </TabItem>
-  <TabItem value="openclaw" label="OpenClaw">
+### OpenClaw
 
 Add to `~/.openclaw/openclaw.json`:
 
@@ -197,8 +185,7 @@ openclaw mcp set zealot '{
 }'
 ```
 
-  </TabItem>
-  <TabItem value="hermes" label="Hermes">
+### Hermes
 
 Add to `~/.hermes/config.yaml` (then restart Hermes or run `/reload-mcp`):
 
@@ -209,9 +196,6 @@ mcp_servers:
     headers:
       Authorization: "Bearer ${ZEALOT_API_TOKEN}"
 ```
-
-  </TabItem>
-</Tabs>
 
 ## Available Read-Only Tools
 

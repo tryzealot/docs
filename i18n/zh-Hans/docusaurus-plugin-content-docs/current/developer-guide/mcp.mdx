@@ -6,9 +6,6 @@ description: 将 Claude Code、Cursor、Codex 等 AI Agent 接入 Zealot Pro 内
 
 # MCP <ProBadge />
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、按崩溃 UUID 检索 dSYM / ProGuard 符号表，以及审计安装包解析元数据。
 
 ## 前置条件
@@ -25,16 +22,14 @@ Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** �
 
 ## 客户端配置
 
-<Tabs>
-  <TabItem value="claude-code" label="Claude Code" default>
+### Claude Code
 
 ```bash
 claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
   --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
 ```
 
-  </TabItem>
-  <TabItem value="cursor" label="Cursor">
+### Cursor
 
 在 `.cursor/mcp.json`（或全局 Cursor MCP 配置）中添加：
 
@@ -51,8 +46,7 @@ claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
 }
 ```
 
-  </TabItem>
-  <TabItem value="codex" label="Codex">
+### Codex
 
 在 `~/.codex/config.toml` 中添加：
 
@@ -62,8 +56,7 @@ url = "https://<your-zealot-host>/mcp"
 http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 ```
 
-  </TabItem>
-  <TabItem value="opencode" label="OpenCode">
+### OpenCode
 
 在 `opencode.json`（或 `opencode.jsonc`）中添加（OpenCode v1 可省略中间的 `"servers"` 层级）：
 
@@ -93,8 +86,7 @@ opencode mcp add zealot \
   --header 'Authorization=Bearer {env:ZEALOT_API_TOKEN}'
 ```
 
-  </TabItem>
-  <TabItem value="pi" label="Pi">
+### Pi
 
 在 `.pi/mcp.json`（项目级）或 `~/.pi/agent/mcp.json`（全局）中添加：
 
@@ -111,8 +103,7 @@ opencode mcp add zealot \
 }
 ```
 
-  </TabItem>
-  <TabItem value="zed" label="Zed">
+### Zed
 
 在 Zed 的 `settings.json`（命令面板执行 `zed: open settings file`）中添加：
 
@@ -129,8 +120,7 @@ opencode mcp add zealot \
 }
 ```
 
-  </TabItem>
-  <TabItem value="antigravity" label="Antigravity">
+### Antigravity
 
 在 `~/.gemini/config/mcp_config.json`（全局）或 `<workspace>/.agents/mcp_config.json`（工作区）中添加：
 
@@ -147,8 +137,7 @@ opencode mcp add zealot \
 }
 ```
 
-  </TabItem>
-  <TabItem value="deepseek-harness" label="DeepSeek Harness">
+### DeepSeek Harness
 
 在当前 profile 的 patch 配置文件（如 `$DSH_HOME/profiles/web/cordis.patch.yml`）中添加：
 
@@ -164,8 +153,7 @@ opencode mcp add zealot \
           Authorization: !!js '`Bearer ${process.env.ZEALOT_API_TOKEN}`'
 ```
 
-  </TabItem>
-  <TabItem value="openclaw" label="OpenClaw">
+### OpenClaw
 
 在 `~/.openclaw/openclaw.json` 中添加：
 
@@ -197,8 +185,7 @@ openclaw mcp set zealot '{
 }'
 ```
 
-  </TabItem>
-  <TabItem value="hermes" label="Hermes">
+### Hermes
 
 在 `~/.hermes/config.yaml` 中添加（修改后重启 Hermes 或在会话内运行 `/reload-mcp`）：
 
@@ -209,9 +196,6 @@ mcp_servers:
     headers:
       Authorization: "Bearer ${ZEALOT_API_TOKEN}"
 ```
-
-  </TabItem>
-</Tabs>
 
 ## 可用只读工具
 
