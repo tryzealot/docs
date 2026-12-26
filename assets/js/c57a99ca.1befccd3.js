@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[5989],{60927:e=>{e.exports=JSON.parse('{"categoryGeneratedIndex":{"title":"Zealot Pro","slug":"/category/zealot-pro","permalink":"/docs/next/category/zealot-pro","sidebar":"pro","navigation":{"next":{"title":"Organizations & Roles","permalink":"/docs/next/pro/organizations"}}}}')}}]);
