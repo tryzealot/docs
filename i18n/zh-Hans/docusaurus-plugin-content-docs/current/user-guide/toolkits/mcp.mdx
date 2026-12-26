@@ -65,6 +65,42 @@ http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 | `search_debug_files` | 按崩溃 UUID、二进制/库名、Bundle ID 或版本搜索 iOS dSYM / Android ProGuard 符号表 | `org_slug`、`app_id`、`device_type`、`release_version`、`build_version`、`uuid`、`object`、`bundle_id`、`page`、`limit` |
 | `get_teardown` | 查看安装包深度解析元数据（权限、Entitlements、URL Schemes、Deep Links、签名证书、描述文件、架构、SDK 版本） | `release_id` 或 `teardown_id`、`include_all_devices` |
 
+## 可用资源（`zealot://` Resources）
+
+支持 MCP Resources 的客户端可直接通过 `zealot://` URI 挂载只读上下文（支持 `resources/list`、`resources/templates/list`、`resources/read`；无状态 HTTP 模式下不提供 `resources/subscribe`）。
+
+### 静态资源
+
+| URI | MIME 类型 | 说明 |
+| --- | --- | --- |
+| `zealot://organizations` | `application/json` | 当前用户有权访问的所有组织及各自角色 |
+| `zealot://apps` | `application/json` | 可访问组织下的活跃应用及 scheme/channel 概要 |
+| `zealot://releases/recent` | `application/json` | 跨可访问组织的最近 20 条发布动态 |
+
+### 动态资源模板
+
+| URI 模板 | MIME 类型 | 说明 |
+| --- | --- | --- |
+| `zealot://organizations/{org_slug}` | `application/json` | 单个组织概览（含当前角色与活跃/归档应用统计） |
+| `zealot://apps/{app_id}` | `application/json` | 应用完整 scheme/channel 树与各渠道最新发布 |
+| `zealot://channels/{channel_slug}` | `application/json` | 渠道详情、版本/分支/发布类型聚合与近期发布 |
+| `zealot://releases/{release_id}` | `application/json` | 完整发布详情、Changelog、自定义字段与组织路由链接 |
+| `zealot://releases/{release_id}/changelog` | `text/markdown` | 人类可读的 Markdown 格式更新日志 |
+| `zealot://releases/{release_id}/teardown` | `application/json` | 安装包解析元数据（设备列表默认上限 50 + `devices_count`） |
+| `zealot://debug_files/{debug_file_id}` | `application/json` | 符号表元数据、UUID 与下载链接 |
+
+## 工作流 Prompts
+
+在支持 MCP Prompts（通常表现为斜杠命令）的客户端中可直接触发以下 5 个内置工作流：
+
+| Prompt | 参数 | 用途 |
+| --- | --- | --- |
+| `release_notes` | `release_id`（必填）、`audience`、`language` | 基于发布详情与 Changelog 生成面向内部或外部用户的结构化发布说明 |
+| `compare_releases` | `from_release_id`（必填）、`to_release_id`（必填） | 对比两个版本的 Changelog、权限、Entitlements 与 SDK 版本差异 |
+| `investigate_crash` | `uuid`（必填）、`org_slug`、`app_id` | 按崩溃符号 UUID 查找对应 dSYM/ProGuard 并关联发布版本与提交记录 |
+| `audit_build_security` | `release_id`（必填） | 审计构建的权限、Entitlements、签名证书、描述文件与 URL Schemes/Deep Links 风险 |
+| `channel_release_summary` | `channel_slug`（必填）、`limit` | 汇总指定渠道近期发布节奏、分支分布与版本演进 |
+
 ## 分页与上下文保护
 
 - 所有分页工具默认 `page: 1`、`limit: 20`（最大 `50`），响应包含 `pagination: { page, limit, total, has_more }`。

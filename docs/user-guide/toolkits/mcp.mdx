@@ -65,6 +65,42 @@ All tools are strictly read-only (`readOnlyHint: true`). Most list and search to
 | `search_debug_files` | Search iOS dSYM and Android ProGuard files by crash UUID, binary/library object name, bundle ID, or version | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
 | `get_teardown` | Inspect parsed package metadata (permissions, entitlements, URL schemes, deep links, certificates, provisioning profile, native architectures, SDK versions) | `release_id` or `teardown_id`, `include_all_devices` |
 
+## Available Resources (`zealot://`)
+
+MCP clients that support Resources can attach read-only `zealot://` URIs directly as conversation context (`resources/list`, `resources/templates/list`, `resources/read`). Resource subscriptions (`resources/subscribe`) are not used in stateless HTTP mode.
+
+### Static Resources
+
+| URI | MIME Type | Description |
+| --- | --- | --- |
+| `zealot://organizations` | `application/json` | All organizations you can access and your role in each |
+| `zealot://apps` | `application/json` | Active apps across accessible organizations with scheme/channel summaries |
+| `zealot://releases/recent` | `application/json` | 20 most recent releases across accessible organizations |
+
+### Dynamic Resource Templates
+
+| URI Template | MIME Type | Description |
+| --- | --- | --- |
+| `zealot://organizations/{org_slug}` | `application/json` | Organization overview including caller role and active/archived app counts |
+| `zealot://apps/{app_id}` | `application/json` | App scheme/channel hierarchy and latest release per channel |
+| `zealot://channels/{channel_slug}` | `application/json` | Channel details, versions, branches, release types, and recent releases |
+| `zealot://releases/{release_id}` | `application/json` | Full release details, changelog, custom fields, and organization-routed URLs |
+| `zealot://releases/{release_id}/changelog` | `text/markdown` | Human-readable Markdown changelog for a release |
+| `zealot://releases/{release_id}/teardown` | `application/json` | Parsed package teardown metadata (devices capped at 50 + `devices_count`) |
+| `zealot://debug_files/{debug_file_id}` | `application/json` | Debug symbol file metadata, UUIDs, and download URL |
+
+## Workflow Prompts
+
+Invoke these built-in prompts (`prompts/list`, `prompts/get`) from MCP clients that expose prompts as slash commands:
+
+| Prompt | Arguments | Purpose |
+| --- | --- | --- |
+| `release_notes` | `release_id` (required), `audience`, `language` | Draft structured internal or external release notes from a release and its changelog |
+| `compare_releases` | `from_release_id` (required), `to_release_id` (required) | Diff changelogs, permissions, entitlements, and SDK versions between two builds |
+| `investigate_crash` | `uuid` (required), `org_slug`, `app_id` | Match a crash symbol UUID to its dSYM/ProGuard file and corresponding release commit |
+| `audit_build_security` | `release_id` (required) | Audit permissions, entitlements, certificates, provisioning profile, and URL schemes/deep links |
+| `channel_release_summary` | `channel_slug` (required), `limit` | Summarize recent release cadence, active branches, and version progression |
+
 ## Pagination and Output Limits
 
 - All paginated tools default to `page: 1`, `limit: 20` (maximum `50`) and return `pagination: { page, limit, total, has_more }`.

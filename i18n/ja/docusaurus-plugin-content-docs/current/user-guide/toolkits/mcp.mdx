@@ -65,6 +65,42 @@ http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 | `search_debug_files` | クラッシュ UUID、バイナリ/ライブラリ名、Bundle ID、バージョンで iOS dSYM / Android ProGuard を検索 | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
 | `get_teardown` | パッケージ解析メタデータ（権限、Entitlements、URL Schemes、Deep Links、証明書、プロビジョニングプロファイル、アーキテクチャ、SDK バージョン）を取得 | `release_id` または `teardown_id`, `include_all_devices` |
 
+## 利用可能なリソース（`zealot://` Resources）
+
+MCP Resources に対応したクライアントでは、`zealot://` URI を使って読み取り専用コンテキストを直接添付できます（`resources/list`、`resources/templates/list`、`resources/read` に対応。ステートレス HTTP モードのため `resources/subscribe` は非対応）。
+
+### 静的リソース
+
+| URI | MIME タイプ | 説明 |
+| --- | --- | --- |
+| `zealot://organizations` | `application/json` | アクセス可能なすべての組織と各自のロール |
+| `zealot://apps` | `application/json` | アクセス可能な組織のアクティブなアプリとスキーム・チャンネル概要 |
+| `zealot://releases/recent` | `application/json` | アクセス可能な組織横断の最新 20 件のリリース |
+
+### 動的リソーステンプレート
+
+| URI テンプレート | MIME タイプ | 説明 |
+| --- | --- | --- |
+| `zealot://organizations/{org_slug}` | `application/json` | 単一組織の概要（ロール・アクティブ／アーカイブ済みアプリ数） |
+| `zealot://apps/{app_id}` | `application/json` | アプリのスキーム・チャンネル階層と各チャンネルの最新リリース |
+| `zealot://channels/{channel_slug}` | `application/json` | チャンネル詳細、バージョン・ブランチ・リリース種別、最近のリリース |
+| `zealot://releases/{release_id}` | `application/json` | リリース詳細、完全なチェンジログ、カスタムフィールド、組織ルーティング済み URL |
+| `zealot://releases/{release_id}/changelog` | `text/markdown` | 読みやすい Markdown 形式のチェンジログ |
+| `zealot://releases/{release_id}/teardown` | `application/json` | パッケージ解析メタデータ（デバイス一覧は先頭 50 件 + `devices_count`） |
+| `zealot://debug_files/{debug_file_id}` | `application/json` | シンボルファイルのメタデータ、UUID、ダウンロード URL |
+
+## ワークフロー Prompts
+
+MCP Prompts（スラッシュコマンド等）に対応したクライアントから、以下の 5 つの標準ワークフローを呼び出せます：
+
+| Prompt | 引数 | 用途 |
+| --- | --- | --- |
+| `release_notes` | `release_id`（必須）, `audience`, `language` | リリース情報とチェンジログから社内向け／社外向けリリースノートを作成 |
+| `compare_releases` | `from_release_id`（必須）, `to_release_id`（必須） | 2 つのリリースのチェンジログ・権限・Entitlements・SDK バージョン差分を比較 |
+| `investigate_crash` | `uuid`（必須）, `org_slug`, `app_id` | クラッシュ UUID から dSYM / ProGuard と該当リリース・コミットを特定 |
+| `audit_build_security` | `release_id`（必須） | 権限・Entitlements・証明書・プロビジョニングプロファイル・URL Schemes / Deep Links のリスクを監査 |
+| `channel_release_summary` | `channel_slug`（必須）, `limit` | チャンネルの最近のリリース頻度・ブランチ分布・バージョン推移を要約 |
+
 ## ページネーションと出力制限
 
 - ページネーション対応ツールは既定で `page: 1`、`limit: 20`（最大 `50`）となり、`pagination: { page, limit, total, has_more }` を返します。
