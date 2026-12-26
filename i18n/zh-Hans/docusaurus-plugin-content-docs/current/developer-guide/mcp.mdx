@@ -6,7 +6,10 @@ description: 将 Claude Code、Cursor、Codex 等 AI Agent 接入 Zealot Pro 内
 
 # MCP <ProBadge />
 
-Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、按崩溃 UUID 检索 dSYM / ProGuard 符号表，以及审计安装包解析元数据。
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、按崩溃 UUID 检索 dSYM / ProGuard 符号表，以及审计安装包解析元数据。
 
 ## 前置条件
 
@@ -22,14 +25,16 @@ Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** �
 
 ## 客户端配置
 
-### Claude Code
+<Tabs>
+  <TabItem value="claude-code" label="Claude Code" default>
 
 ```bash
 claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
   --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
 ```
 
-### Cursor
+  </TabItem>
+  <TabItem value="cursor" label="Cursor">
 
 在 `.cursor/mcp.json`（或全局 Cursor MCP 配置）中添加：
 
@@ -46,7 +51,8 @@ claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
 }
 ```
 
-### Codex
+  </TabItem>
+  <TabItem value="codex" label="Codex">
 
 在 `~/.codex/config.toml` 中添加：
 
@@ -55,6 +61,157 @@ claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
 url = "https://<your-zealot-host>/mcp"
 http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 ```
+
+  </TabItem>
+  <TabItem value="opencode" label="OpenCode">
+
+在 `opencode.json`（或 `opencode.jsonc`）中添加（OpenCode v1 可省略中间的 `"servers"` 层级）：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "zealot": {
+        "type": "remote",
+        "url": "https://<your-zealot-host>/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:ZEALOT_API_TOKEN}"
+        }
+      }
+    }
+  }
+}
+```
+
+或使用 CLI 添加：
+
+```bash
+opencode mcp add zealot \
+  --url https://<your-zealot-host>/mcp \
+  --header 'Authorization=Bearer {env:ZEALOT_API_TOKEN}'
+```
+
+  </TabItem>
+  <TabItem value="pi" label="Pi">
+
+在 `.pi/mcp.json`（项目级）或 `~/.pi/agent/mcp.json`（全局）中添加：
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ZEALOT_API_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="zed" label="Zed">
+
+在 Zed 的 `settings.json`（命令面板执行 `zed: open settings file`）中添加：
+
+```json
+{
+  "context_servers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="antigravity" label="Antigravity">
+
+在 `~/.gemini/config/mcp_config.json`（全局）或 `<workspace>/.agents/mcp_config.json`（工作区）中添加：
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "serverUrl": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="deepseek-harness" label="DeepSeek Harness">
+
+在当前 profile 的 patch 配置文件（如 `$DSH_HOME/profiles/web/cordis.patch.yml`）中添加：
+
+```yaml
+- insert:
+    - id: mcp-zealot
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: zealot
+        transport: streamable-http
+        url: https://<your-zealot-host>/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.ZEALOT_API_TOKEN}`'
+```
+
+  </TabItem>
+  <TabItem value="openclaw" label="OpenClaw">
+
+在 `~/.openclaw/openclaw.json` 中添加：
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "zealot": {
+        "url": "https://<your-zealot-host>/mcp",
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Bearer ${ZEALOT_API_TOKEN}"
+        }
+      }
+    }
+  }
+}
+```
+
+或使用 CLI 添加：
+
+```bash
+openclaw mcp set zealot '{
+  "url": "https://<your-zealot-host>/mcp",
+  "transport": "streamable-http",
+  "headers": {
+    "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+  }
+}'
+```
+
+  </TabItem>
+  <TabItem value="hermes" label="Hermes">
+
+在 `~/.hermes/config.yaml` 中添加（修改后重启 Hermes 或在会话内运行 `/reload-mcp`）：
+
+```yaml
+mcp_servers:
+  zealot:
+    url: "https://<your-zealot-host>/mcp"
+    headers:
+      Authorization: "Bearer ${ZEALOT_API_TOKEN}"
+```
+
+  </TabItem>
+</Tabs>
 
 ## 可用只读工具
 

@@ -6,7 +6,10 @@ description: Connect AI coding agents (Claude Code, Cursor, Codex) to Zealot Pro
 
 # MCP <ProBadge />
 
-Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, and Codex can connect directly to your Zealot instance to search releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), and audit package teardown metadata across your organizations.
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, Codex, OpenCode, Pi, Zed, Antigravity, DeepSeek Harness, OpenClaw, and Hermes can connect directly to your Zealot instance to search releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), and audit package teardown metadata across your organizations.
 
 ## Prerequisites
 
@@ -22,16 +25,18 @@ Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /
 
 ## Client Configuration
 
-### Claude Code
+<Tabs>
+  <TabItem value="claude-code" label="Claude Code" default>
 
 ```bash
 claude mcp add --transport http zealot https://<your-zealot-host>/mcp \
   --header "Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>"
 ```
 
-### Cursor
+  </TabItem>
+  <TabItem value="cursor" label="Cursor">
 
-Add the following entry to `.cursor/mcp.json` (or your global Cursor MCP configuration):
+Add to `.cursor/mcp.json` (or your global Cursor MCP config):
 
 ```json
 {
@@ -46,15 +51,167 @@ Add the following entry to `.cursor/mcp.json` (or your global Cursor MCP configu
 }
 ```
 
-### Codex
+  </TabItem>
+  <TabItem value="codex" label="Codex">
 
-Add the following entry to `~/.codex/config.toml`:
+Add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.zealot]
 url = "https://<your-zealot-host>/mcp"
 http_headers = { Authorization = "Bearer <YOUR_ZEALOT_API_TOKEN>" }
 ```
+
+  </TabItem>
+  <TabItem value="opencode" label="OpenCode">
+
+Add to `opencode.json` (or `opencode.jsonc`; omit the intermediate `"servers"` wrapper on OpenCode v1):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "zealot": {
+        "type": "remote",
+        "url": "https://<your-zealot-host>/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:ZEALOT_API_TOKEN}"
+        }
+      }
+    }
+  }
+}
+```
+
+Or add via CLI:
+
+```bash
+opencode mcp add zealot \
+  --url https://<your-zealot-host>/mcp \
+  --header 'Authorization=Bearer {env:ZEALOT_API_TOKEN}'
+```
+
+  </TabItem>
+  <TabItem value="pi" label="Pi">
+
+Add to `.pi/mcp.json` (project) or `~/.pi/agent/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ZEALOT_API_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="zed" label="Zed">
+
+Add to Zed's `settings.json` (`zed: open settings file`):
+
+```json
+{
+  "context_servers": {
+    "zealot": {
+      "url": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="antigravity" label="Antigravity">
+
+Add to `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_config.json` (workspace):
+
+```json
+{
+  "mcpServers": {
+    "zealot": {
+      "serverUrl": "https://<your-zealot-host>/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="deepseek-harness" label="DeepSeek Harness">
+
+Add to your active profile patch file (e.g. `$DSH_HOME/profiles/web/cordis.patch.yml`):
+
+```yaml
+- insert:
+    - id: mcp-zealot
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: zealot
+        transport: streamable-http
+        url: https://<your-zealot-host>/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.ZEALOT_API_TOKEN}`'
+```
+
+  </TabItem>
+  <TabItem value="openclaw" label="OpenClaw">
+
+Add to `~/.openclaw/openclaw.json`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "zealot": {
+        "url": "https://<your-zealot-host>/mcp",
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Bearer ${ZEALOT_API_TOKEN}"
+        }
+      }
+    }
+  }
+}
+```
+
+Or add via CLI:
+
+```bash
+openclaw mcp set zealot '{
+  "url": "https://<your-zealot-host>/mcp",
+  "transport": "streamable-http",
+  "headers": {
+    "Authorization": "Bearer <YOUR_ZEALOT_API_TOKEN>"
+  }
+}'
+```
+
+  </TabItem>
+  <TabItem value="hermes" label="Hermes">
+
+Add to `~/.hermes/config.yaml` (then restart Hermes or run `/reload-mcp`):
+
+```yaml
+mcp_servers:
+  zealot:
+    url: "https://<your-zealot-host>/mcp"
+    headers:
+      Authorization: "Bearer ${ZEALOT_API_TOKEN}"
+```
+
+  </TabItem>
+</Tabs>
 
 ## Available Read-Only Tools
 
