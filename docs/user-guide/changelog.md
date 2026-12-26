@@ -8,7 +8,12 @@ The following list of changes is the list that has not yet been released, code c
 
 :::
 
-No commit
+#### Fixed
+
+- `Web` Fixed HTML form sign-in returning `422 InvalidAuthenticityToken` when CSRF protection is enabled by running CSRF verification before tenant callbacks.
+- `Web` Fixed locking, unlocking, or updating a user on the Admin user edit page replacing the entire edit view with a table row.
+- `Web` Fixed outgoing email links continuing to use the previous host/port after updating `site_domain` in Admin Settings without restarting the server.
+- `Web` Fixed app activity scheme and channel filters so selecting a channel preserves the selected scheme, narrows channel options to that scheme, and omits the redundant scheme prefix when a scheme is selected.
 
 ## 7.0.0 (2026-12-26)
 
