@@ -11,6 +11,7 @@ Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /
 ## Prerequisites
 
 - A Zealot deployment with an active **Zealot Pro** license (`POST /mcp` returns HTTP `403 Forbidden` when unlicensed or downgraded).
+- **MCP Server enabled** (disabled by default): a System Admin must enable **MCP Server (Pro)** (`mcp_enabled`) under **Admin → Settings** (or set `ZEALOT_MCP_ENABLED=true`) and **restart the Zealot service** for the endpoint to take effect.
 - A Zealot **User API Token** from your [User Settings](/docs/user-guide/user_settings).
 
 ## Authentication and Endpoint

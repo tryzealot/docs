@@ -11,6 +11,7 @@ Zealot Pro は `POST /mcp` に読み取り専用の **Model Context Protocol (MC
 ## 前提条件
 
 - 有効な **Zealot Pro** ライセンスが適用された Zealot インスタンス（未ライセンスまたはダウングレード時は `POST /mcp` が HTTP `403 Forbidden` を返します）。
+- **MCP サーバーが有効化されていること**（既定は無効）：システム管理者が **管理画面 → システム設定** で **MCP サーバー（Pro）**（`mcp_enabled`）を有効にするか、環境変数 `ZEALOT_MCP_ENABLED=true` を設定したうえで **Zealot サービスを再起動** してください。
 - [ユーザー設定](/docs/user-guide/user_settings) から取得した **ユーザー API トークン**。
 
 ## エンドポイントと認証

@@ -11,6 +11,7 @@ Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** �
 ## 前置条件
 
 - 已激活有效 **Zealot Pro** 许可证的 Zealot 实例（未授权或降级状态下 `POST /mcp` 返回 HTTP `403 Forbidden`）。
+- **已开启 MCP 服务**（默认关闭）：系统管理员需在 **管理后台 → 系统设置** 中开启 **MCP 服务（Pro）**（`mcp_enabled`），或设置环境变量 `ZEALOT_MCP_ENABLED=true`，并**重启 Zealot 服务**后生效。
 - 在 [个人设置](/docs/user-guide/user_settings) 中获取的 **用户 API Token**。
 
 ## 端点与认证
