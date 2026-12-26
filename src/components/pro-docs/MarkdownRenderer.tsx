@@ -239,22 +239,37 @@ function parseBlocks(markdown: string): Block[] {
       paragraphLines.push(lines[i].trim());
       i += 1;
     }
+    if (paragraphLines.length === 0) {
+      paragraphLines.push(lines[i].trim());
+      i += 1;
+    }
     blocks.push({ type: "paragraph", text: paragraphLines.join(" ") });
   }
 
   return blocks;
 }
 
-const INLINE_PATTERN =
-  /(`[^`]+`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|~~([^~]+)~~|\*([^*]+)\*|_([^_]+)_)/g;
+const INLINE_PATTERN_SOURCE =
+  "(`[^`]+`|\\[([^\\]]+)\\]\\(([^)\\s]+)\\)|\\*\\*([^*]+)\\*\\*|__([^_]+)__|~~([^~]+)~~|\\*([^*]+)\\*|_([^_]+)_)";
+const MAX_INLINE_DEPTH = 8;
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+function renderInline(
+  text: string,
+  keyPrefix: string,
+  depth = 0,
+): ReactNode[] {
+  if (depth >= MAX_INLINE_DEPTH) {
+    return [text];
+  }
+
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let matchIndex = 0;
 
-  INLINE_PATTERN.lastIndex = 0;
-  let match: RegExpExecArray | null = INLINE_PATTERN.exec(text);
+  // Create a fresh RegExp per call so recursive invocations never reset
+  // the outer loop's `lastIndex` and cause an infinite loop.
+  const pattern = new RegExp(INLINE_PATTERN_SOURCE, "g");
+  let match: RegExpExecArray | null = pattern.exec(text);
 
   while (match !== null) {
     if (match.index > lastIndex) {
@@ -286,7 +301,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             rel={external ? "noopener noreferrer" : undefined}
             className="font-medium text-[var(--ifm-color-primary)] underline-offset-2 hover:underline"
           >
-            {renderInline(match[2], key)}
+            {renderInline(match[2], key, depth + 1)}
           </a>,
         );
       } else {
@@ -295,23 +310,23 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     } else if (match[4] !== undefined || match[5] !== undefined) {
       nodes.push(
         <strong key={key} className="font-semibold">
-          {renderInline(match[4] ?? match[5], key)}
+          {renderInline(match[4] ?? match[5], key, depth + 1)}
         </strong>,
       );
     } else if (match[6] !== undefined) {
       nodes.push(
         <del key={key} className="opacity-75">
-          {renderInline(match[6], key)}
+          {renderInline(match[6], key, depth + 1)}
         </del>,
       );
     } else if (match[7] !== undefined || match[8] !== undefined) {
       nodes.push(
-        <em key={key}>{renderInline(match[7] ?? match[8], key)}</em>,
+        <em key={key}>{renderInline(match[7] ?? match[8], key, depth + 1)}</em>,
       );
     }
 
     lastIndex = match.index + token.length;
-    match = INLINE_PATTERN.exec(text);
+    match = pattern.exec(text);
   }
 
   if (lastIndex < text.length) {
