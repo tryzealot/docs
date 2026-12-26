@@ -1,0 +1,92 @@
+---
+sidebar_label: Settings & Invitations
+title: Organization Settings & Member Invitations
+description: Configure organization name, slug, custom avatar, former slug redirects, subdomain routing, permanent removal, and member invitations in Zealot Pro.
+---
+
+# Organization Settings & Member Invitations <ProBadge />
+
+Each non-default organization in Zealot Pro has its own settings page and member invitation workflow, allowing organization owners and admins to manage branding, URLs, and team onboarding independently.
+
+## Accessing Organization Settings
+
+Open the organization switcher in the sidebar and select the **Settings** (gear) icon for the active organization.
+
+- **Who can access**: the organization's `owner` and instance **System Admins**.
+- **Default organization**: the Default organization's settings and removal controls are protected and cannot be modified or deleted here.
+
+## Profile, Slug, and Custom Avatar
+
+### Name and Slug
+
+- **Name**: the display name shown in the sidebar switcher, invitations, and navigation headers.
+- **Slug**: the unique URL identifier used for both path routing (`/<slug>/...`) and subdomain routing (`<slug>.<base-host>`).
+  - Normalized automatically into a single valid DNS label (lowercase alphanumeric characters and hyphens).
+  - Reserved route words and slugs currently in use—or reserved as another organization's former slug—are rejected.
+
+### Custom Avatar
+
+Upload a custom organization icon in the dedicated **Avatar** section of Organization Settings. You can replace or reset the custom avatar at any time without affecting organization URLs or memberships.
+
+## Former Slugs & Redirects <ProBadge />
+
+Renaming an organization's slug does not immediately break existing bookmarks or shared links:
+
+- When you change a slug, Zealot automatically records the previous slug as a **former slug** alias reserved for your organization.
+- Requests to the former path (`/<old-slug>/...`) or former subdomain (`<old-slug>.<base-host>`) return a `302` redirect to the organization's current address.
+- **Former Slugs list**: Organization Settings displays all active former slugs along with the timestamp each was recorded.
+- **Releasing a former slug**: you can release a former slug after explicit confirmation. Releasing it deletes the redirect alias and makes that slug available to other organizations again.
+- **Reclaiming a former slug**: changing your organization's slug back to one of its own former slugs automatically consumes that alias.
+
+:::note
+If a Pro license is downgraded, former subdomains return `404` alongside non-default organization routes, and resume redirecting once Pro is reactivated.
+:::
+
+## Subdomain Routing <ProBadge />
+
+Every organization automatically receives a subdomain derived from its current slug:
+
+```text
+<slug>.<ZEALOT_DOMAIN>
+```
+
+Subdomain routing follows these rules:
+
+- **Follows the slug**: there is no separate subdomain field; renaming the slug updates the organization's subdomain automatically, while the former subdomain redirects through the former slug alias.
+- **Base host resolution**: the bare `ZEALOT_DOMAIN` host resolves the **Default** organization unless a path slug explicitly names another organization.
+- **`www` ignored**: `www.<ZEALOT_DOMAIN>` is treated as the base host rather than a tenant label.
+- **Precedence**: host-based subdomain routing takes precedence over a path slug if both appear in the same request. Path routing (`/<slug>/...`) on the base host continues to work.
+- **Unknown host labels**: an unrecognized subdomain label falls back to the Default organization.
+
+To enable subdomain routing in production, configure `ZEALOT_DOMAIN`, wildcard DNS, wildcard TLS certificates, and a `Host`-preserving reverse proxy. See [Environment Variables](/docs/self-hosted/configuration/environment-variables) and [Reverse Proxies](/docs/self-hosted/reverse-proxies).
+
+## Permanent Organization Removal
+
+An organization `owner` or **System Admin** can permanently delete a non-default organization from the danger zone in Organization Settings.
+
+- **What is deleted**: the organization record and every app, scheme, channel, release, debug file, webhook, membership, invitation, and former slug owned by it.
+- **What is unaffected**: user accounts, global roles, and all other organizations remain completely intact.
+- **Safeguards**: removal requires explicit confirmation, and the **Default** organization can never be removed.
+
+## Member Invitations <ProBadge />
+
+Organization `admin`s, `owner`s, and **System Admins** can invite teammates to join an organization by email from the organization's **Members** page.
+
+### Invitable Roles
+
+- You can invite users as `member`, `developer`, or `admin`.
+- `owner` cannot be assigned via invitation—use **Transfer Ownership** on the Members page after the recipient has a confirmed account.
+
+### Invitation Lifecycle
+
+1. **Pending**: a newly sent invitation remains pending for **7 days**. While pending, administrators can **resend** the invitation email or **revoke** it before the recipient responds.
+2. **Confirmation page**: opening the signed invitation link (after signing in) displays a read-only confirmation page showing the organization name, inviter, and invited role.
+3. **Accept or Decline**:
+   - Clicking **Accept** creates the organization membership with the invited role and retains the invitation record as an accepted audit entry.
+   - Clicking **Decline** records the decline without creating a membership. Administrators can send a new invitation to that email address later if needed.
+
+### Leaving and Removing Members
+
+- Any non-owner member can leave an organization (including the Default organization on a licensed Pro instance).
+- `admin`s can remove `member`s and `developer`s; `owner`s and System Admins can also remove `admin`s.
+- An `owner` cannot leave or be removed directly—transfer ownership to another confirmed user first.

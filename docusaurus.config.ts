@@ -139,6 +139,11 @@ const config: Config = {
             label: "User Guide",
           },
           {
+            to: "/docs/pro/organizations",
+            position: "left",
+            label: "Pro",
+          },
+          {
             href: "/donate",
             position: "right",
             label: "Donate",

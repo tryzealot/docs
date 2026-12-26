@@ -1,0 +1,59 @@
+---
+sidebar_label: License & Native Parser
+title: Pro License Lifecycle & Native Package Parser
+description: Understand Zealot Pro license activation, daily lease refresh, instance binding, expiry and downgrade retention rules, and the Rust-native app-info-charge parser.
+---
+
+# Pro License Lifecycle & Native Package Parser <ProBadge />
+
+Zealot Pro pairs a low-maintenance, self-hosted license lifecycle with a high-performance Rust-native package parser (`app-info-charge`).
+
+## Pro License Lifecycle
+
+For step-by-step setup instructions, see [Pro License Configuration](/docs/self-hosted/configuration/license).
+
+### Activation & Instance Binding
+
+- Configure your License Token in the `ZEALOT_PRO_LICENSE` environment variable and start or restart Zealot.
+- On first boot, Zealot activates the token and binds it to a **stable deployment identity** derived outside the database (so restoring a database backup onto another server does not accidentally clone the license binding).
+- **One deployment per token**: a License Token can be active on only one Zealot deployment at a time. If you migrate to a new server, contact [support](/contact) from your purchase email to unbind the previous deployment and obtain a fresh token.
+
+### Daily Background Refresh
+
+- After activation, Zealot caches a short-lived signed lease locally and runs a scheduled **daily refresh** job in the background.
+- The lease renews automatically inside its renewal window, so brief network interruptions or restarts do not interrupt Pro features.
+- In Docker deployments, `docker restart` reuses the cached lease without an immediate license check, and container recreation re-activates automatically using your stable deployment identity.
+
+### Expiry, Grace Period & Downgrade Retention
+
+If your subscription expires and passes its grace period, Zealot transitions cleanly into downgraded Community behavior **without deleting any data**:
+
+| Area | Behavior while downgraded |
+| --- | --- |
+| **Organizations** | Only the **Default** organization is shown in navigation and the switcher. Other organizations are hidden, not deleted. |
+| **Routing** | Requests to an existing non-default organization slug, former slug, or subdomain return `404`. System Admins retain cross-organization access. |
+| **Permissions** | Organization memberships and roles are retained in the database but ignored; authorization in the Default organization falls back to normalized global roles and per-app collaborators. |
+| **Pro actions** | Creating organizations, editing organization settings, managing organization members, and accepting invitations are unavailable. |
+| **Data retention** | All apps, releases, debug files, users, organizations, memberships, and custom names/icons remain intact. |
+| **Re-activation** | Renewing your subscription on [License & Orders](/claim) restores all organizations, routing, and roles automatically—no migration required. |
+
+### Operator Opt-Out
+
+You can intentionally disable Pro at any time by removing `ZEALOT_PRO_LICENSE` and restarting Zealot. The environment variable is authoritative: Pro features turn off immediately while all existing data is preserved. Restoring a valid `ZEALOT_PRO_LICENSE` and restarting brings Pro back online.
+
+## Native Package Parser (`app-info-charge`) <ProBadge />
+
+Uploading large mobile packages—especially Android APKs/AABs and iOS IPAs—can be CPU- and memory-intensive in pure Ruby. Zealot Pro ships with **`app-info-charge`**, a Rust-native package parsing engine compiled into prebuilt native extensions for the official Docker image.
+
+### Key Benefits
+
+- **Drop-in compatibility**: exposes the same metadata extraction interface as Zealot's pure-Ruby parser across supported mobile and desktop formats (APK, AAB, IPA, macOS, HarmonyOS, and more).
+- **Dramatically faster uploads**: in measured Ruby 4.0 benchmarks, parsing ran up to **139.2× faster** (and **26.8× faster** on average), turning ~1-second APK parses into single-digit milliseconds.
+- **Minimal memory footprint**: average Ruby object allocations dropped by **98.3%**, reducing garbage-collection pauses and memory spikes during concurrent CI uploads.
+- **Zero extra configuration**: when `ZEALOT_PRO_LICENSE` is configured on the official Zealot Docker image, the native parser is installed and activated automatically on boot.
+
+Explore the full methodology and per-format measurements on the [Package Parsing Benchmark](/pro/appinfo-benchmark) page.
+
+### Component Release Notes
+
+System Admins can inspect the active license status, bound deployment state, and component release notes for both `zealot-pro` and `app-info-charge` directly from the **Pro License** page in the Zealot admin panel.

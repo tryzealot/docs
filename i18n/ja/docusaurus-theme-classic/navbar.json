@@ -22,5 +22,9 @@
   "item.label.Donate": {
     "message": "寄付",
     "description": "Navbar item with label Donate"
+  },
+  "item.label.Pro": {
+    "message": "Pro",
+    "description": "Navbar item with label Pro"
   }
 }

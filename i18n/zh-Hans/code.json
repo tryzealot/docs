@@ -2315,5 +2315,8 @@
   },
   "checkout.catalogError.desc": {
     "message": "无法加载套餐目录，请刷新页面或稍后再试。"
+  },
+  "proBadge.title": {
+    "message": "Zealot Pro 功能"
   }
 }

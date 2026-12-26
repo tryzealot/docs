@@ -1,0 +1,53 @@
+import type { JSX } from "react";
+import { translate } from "@docusaurus/Translate";
+import { cn } from "@site/src/lib/utils";
+
+export interface ProBadgeProps {
+  /** Badge text. Defaults to "Pro". */
+  label?: string;
+  /** Visual size of the badge. Defaults to "sm". */
+  size?: "sm" | "md";
+  /** Optional tooltip text. */
+  title?: string;
+  /** Additional CSS classes. */
+  className?: string;
+}
+
+const sizeClasses: Record<"sm" | "md", string> = {
+  sm: "px-2 py-0.5 text-[0.7rem] leading-none",
+  md: "px-2.5 py-1 text-xs leading-none",
+};
+
+/**
+ * Reusable inline badge marking Zealot Pro-only pages, sections, or features.
+ * Uses the site's Infima/Zealot primary tokens so it adapts cleanly across
+ * light and dark themes.
+ */
+export default function ProBadge({
+  label = "Pro",
+  size = "sm",
+  title,
+  className,
+}: ProBadgeProps): JSX.Element {
+  const resolvedTitle =
+    title ??
+    translate({
+      id: "proBadge.title",
+      message: "Zealot Pro feature",
+      description: "Tooltip for the inline Pro feature badge",
+    });
+
+  return (
+    <span
+      title={resolvedTitle}
+      aria-label={resolvedTitle}
+      className={cn(
+        "inline-flex items-center align-middle rounded-full border border-[var(--zealot-primary-border)] bg-[var(--zealot-primary-soft)] font-semibold uppercase tracking-wide text-[var(--ifm-color-primary)] select-none",
+        sizeClasses[size],
+        className,
+      )}
+    >
+      {label}
+    </span>
+  );
+}

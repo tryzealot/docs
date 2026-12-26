@@ -2313,6 +2313,9 @@
     "message": "Zealot vs App Center（提供終了）"
   },
   "compare.app-center.seo.description": {
-    "message": "Microsoft は 2025 年に App Center の配信サービスを終了し、Analytics と Diagnostics のみ 2027 年 3 月まで延長しています。本ページでは Zealot と当時の App Center Distribute を比較します。"
+    "message": "Microsoft は 2025 年に App Center の配信サービスを終了し、Analytics と Diagnostics のみ 2027 年 3 月まで延長しています。本ページでは Zealot と当時の App Center Distribute の機能を比較します。"
+  },
+  "proBadge.title": {
+    "message": "Zealot Pro 機能"
   }
 }
