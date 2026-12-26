@@ -28,7 +28,7 @@
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@docusaurus/tsconfig": "^3.10.2",
-    "@gracefullight/docusaurus-plugin-microsoft-clarity": "^1.0.0",
+    "@gracefullight/docusaurus-plugin-microsoft-clarity": "^1.0.1",
     "@mdx-js/react": "^3.0.0",
     "@paddle/paddle-js": "^1.6.6",
     "@tanstack/react-query": "^5.108.9",
