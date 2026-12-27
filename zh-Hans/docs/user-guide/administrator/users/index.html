@@ -6,7 +6,7 @@
 <title data-rh="true">用户管理 | Zealot</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://zealot.ews.im/zh-Hans/docs/user-guide/administrator/users"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="ja"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="7"><meta data-rh="true" name="docusaurus_tag" content="docs-default-7"><meta data-rh="true" name="docsearch:version" content="7"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-7"><meta data-rh="true" property="og:title" content="用户管理 | Zealot"><meta data-rh="true" name="description" content="适用场景"><meta data-rh="true" property="og:description" content="适用场景"><link data-rh="true" rel="icon" href="/zh-Hans/img/zealot.png"><link data-rh="true" rel="canonical" href="https://zealot.ews.im/zh-Hans/docs/user-guide/administrator/users"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/user-guide/administrator/users" hreflang="en"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/zh-Hans/docs/user-guide/administrator/users" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/ja/docs/user-guide/administrator/users" hreflang="ja"><link data-rh="true" rel="alternate" href="https://zealot.ews.im/docs/user-guide/administrator/users" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"组织与权限","item":"https://zealot.ews.im/zh-Hans/docs/category/organizations-and-access"},{"@type":"ListItem","position":2,"name":"用户管理","item":"https://zealot.ews.im/zh-Hans/docs/user-guide/administrator/users"}]}</script><link href="https://www.clarity.ms" rel="preconnect">
 <script>!function(e,t,n,c,r,a,i){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},(a=t.createElement(c)).async=1,a.src="https://www.clarity.ms/tag/mgce1iwvr4",(i=t.getElementsByTagName(c)[0]).parentNode.insertBefore(a,i)}(window,document,"clarity","script")</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer="defer"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.59271c03.css">
-<script src="/zh-Hans/assets/js/runtime~main.4e438a5b.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.959bbdd3.js" defer="defer"></script>
 <script src="/zh-Hans/assets/js/main.1dfbaf1a.js" defer="defer"></script>
 </head>
 <body>
@@ -23,8 +23,8 @@
 <li class="">在侧边栏「系统管理」组选择 <strong>用户</strong>。</li>
 <li class="">点击新增用户，填写用户名、邮箱、密码、语言、外观、时区和系统管理员开关。开关决定全局角色：开启为 <code>admin</code>，关闭为 <code>member</code>。它不会设置专业版组织角色，也不会设置应用协作者授权。</li>
 <li class="">在列表中查看每个账号的邮箱、昵称、系统管理员状态、状态和最后登录时间。窄屏下表头会隐藏，但行内容仍可查看。</li>
-<li class="">需要暂停登录时锁定账号，需要恢复时解锁。编辑页面还提供激活链接和该用户的 API Token。</li>
-<li class="">通过行内的链接可以打开该用户的个人资料、协作者关系和 API Token。</li>
+<li class="">需要暂停登录时锁定账号，需要恢复时解锁。编辑页面还提供激活链接和该用户的个人访问令牌（名称、脱敏前缀、权限范围、状态、有效期和最近使用时间；不会显示令牌明文）。</li>
+<li class="">点击列表中的用户邮箱可打开该用户的个人资料、激活链接和个人访问令牌。</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_oMxn" id="字段说明">字段说明<a href="#字段说明" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td>用户名</td><td>显示名称</td></tr><tr><td>邮箱</td><td>登录名与通知地址</td></tr><tr><td>系统管理员</td><td>开启时把全局 <code>users.role</code> 设为 <code>admin</code>，关闭时设为 <code>member</code>。全局角色只在安装级生效。</td></tr><tr><td>状态</td><td>账号是否可用</td></tr><tr><td>最后登录时间</td><td>最近一次成功登录的时间</td></tr></tbody></table>
