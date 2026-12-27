@@ -12,9 +12,15 @@ API には `REST API` と `GraphQL` の 2 種類があります。
 
 ### 認証 {#authentication}
 
-現在、リクエストではユーザートークンによるクエリパラメータ認証のみサポートしています。トークンはログイン中のユーザー詳細ページ下部の `API - Key` で確認できます。
+**アカウント → 開発者** でパーソナルアクセストークンを作成し、**REST API** スコープを選択します。作成したトークンは `Authorization` ヘッダーで送信します:
 
-> 例: `https://YOUR_ZEALOT_URL/api?token=YOUR_TOKEN`
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+従来の `token` クエリパラメータも互換性のため利用できますが、ヘッダーでの送信を推奨します。読み取りリクエストには `api:read`、書き込みリクエストには `api:write` が必要です。無効化・期限切れのトークン、またはロックされたユーザーのトークンは `401` で拒否されます。
+
+> 例: `curl -H "Authorization: Bearer YOUR_TOKEN" https://YOUR_ZEALOT_URL/api/users/me`
 
 ## GraphQL
 

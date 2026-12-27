@@ -12,9 +12,15 @@ Zealot 提供提供开发接口服务可用于控制应用、调试文件、用�
 
 ### 接口认证 {#authentication}
 
-接口请求目前仅支持`用户密钥`认证，在登录用户的详情页面最下面 `API - 密钥` 找到。
+在 **账号 → 开发者** 中创建个人访问令牌并选择 **REST API** 权限范围，通过 `Authorization` 请求头发送令牌：
 
-> `https://YOUR_ZEALOT_URL/api?token=YOUR_TOKEN`
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+为兼容旧集成，仍支持 `token` 查询参数，但推荐使用请求头方式。读取请求需要 `api:read`，写入请求需要 `api:write`；已吊销、已过期或所属用户已被锁定的令牌会被拒绝并返回 `401`。
+
+> 示例：`curl -H "Authorization: Bearer YOUR_TOKEN" https://YOUR_ZEALOT_URL/api/users/me`
 
 ## GraphQL
 

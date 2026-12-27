@@ -12,9 +12,15 @@ Open [API docs](/api/v1).
 
 ### Authentication
 
-Requests currently only support query authentication for User Token, found in `API - Key` at the bottom of the login user details page.
+Create a Personal Access Token under **Account → Developer** and select the **REST API** scope. Send it in the `Authorization` header:
 
-> example : `https://YOUR_ZEALOT_URL/api?token=YOUR_TOKEN`
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+The legacy `token` query parameter is still accepted for compatibility, but the header is recommended. Read requests require `api:read`; write requests require `api:write`. Revoked or expired tokens, and tokens belonging to locked users, are rejected with `401`.
+
+> example: `curl -H "Authorization: Bearer YOUR_TOKEN" https://YOUR_ZEALOT_URL/api/users/me`
 
 ## GraphQL
 
