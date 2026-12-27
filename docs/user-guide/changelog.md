@@ -8,6 +8,11 @@ The following list of changes is the list that has not yet been released, code c
 
 :::
 
+#### Added
+
+- `Web/API` Added Personal Access Tokens for developer accounts: create multiple tokens with optional descriptions, choose scopes and expiration, regenerate or revoke each token individually, and view only masked token prefixes. In Zealot Pro, tokens can also be restricted to selected apps.
+- `Web` Developer token management now uses a card layout on mobile so scopes, status badges, and actions stay clear and easy to use.
+
 #### Fixed
 
 - `Web` Fixed HTML form sign-in returning `422 InvalidAuthenticityToken` when CSRF protection is enabled by running CSRF verification before tenant callbacks.
