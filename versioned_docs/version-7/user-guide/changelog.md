@@ -8,10 +8,16 @@ The following list of changes is the list that has not yet been released, code c
 
 :::
 
+#### Security
+
+- `Web/API` Locking a user now immediately invalidates that user's personal access tokens for REST and GraphQL requests.
+- `Web` The one-time personal access token reveal is no longer restored from browser history after leaving the Developer page.
+
 #### Added
 
 - `Web/API` Added Personal Access Tokens for developer accounts: create multiple tokens with optional descriptions, choose scopes and expiration, regenerate or revoke each token individually, and view only masked token prefixes. In Zealot Pro, tokens can also be restricted to selected apps.
-- `Web` Developer token management now uses a card layout on mobile so scopes, status badges, and actions stay clear and easy to use.
+- `Web` Account settings are now split into dedicated Profile, Appearance, Security, and Developer pages with an Account sidebar.
+- `Web` Added an Admin Console overview at `/admin` with platform totals, runtime details, and management shortcuts, plus a dedicated Admin sidebar and account-menu entry.
 
 #### Fixed
 
@@ -19,6 +25,7 @@ The following list of changes is the list that has not yet been released, code c
 - `Web` Fixed locking, unlocking, or updating a user on the Admin user edit page replacing the entire edit view with a table row.
 - `Web` Fixed outgoing email links continuing to use the previous host/port after updating `site_domain` in Admin Settings without restarting the server.
 - `Web` Fixed app activity scheme and channel filters so selecting a channel preserves the selected scheme, narrows channel options to that scheme, and omits the redundant scheme prefix when a scheme is selected.
+- `Web` Fixed empty Account Security form submissions bypassing password validation.
 
 ## 7.0.0 (2026-12-26)
 
