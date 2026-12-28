@@ -119,7 +119,11 @@ const sidebars: SidebarItemConfig[] = [
     items: [
       "user-guide/best_practices",
       "user-guide/qa",
-      "user-guide/changelog",
+      {
+        type: "link",
+        label: "Changelog",
+        href: "/changelog",
+      },
       "user-guide/credits",
     ],
   },

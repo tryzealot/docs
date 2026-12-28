@@ -55,6 +55,10 @@
     "message": "参考文档",
     "description": "The label for category 'Reference' in sidebar 'userGuide'"
   },
+  "sidebar.userGuide.link.Changelog": {
+    "message": "变更日志",
+    "description": "The label for the link 'Changelog' in sidebar 'userGuide', linking to /changelog"
+  },
   "sidebar.userGuide.category.Debug Files": {
     "message": "调试文件",
     "description": "The label for category 'Debug Files' in sidebar 'userGuide'"

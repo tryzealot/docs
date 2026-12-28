@@ -249,7 +249,7 @@ const config: Config = {
               },
               {
                 label: "Changelog",
-                to: "/docs/user-guide/changelog",
+                to: "/changelog",
               },
             ],
           },
@@ -341,6 +341,17 @@ const config: Config = {
           description: activeChangelogFeedMeta.description,
           copyright: `Copyright © 2014 - ${new Date().getFullYear()} Zealot.`,
         },
+      },
+    ],
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: [
+          {
+            from: ["/docs/user-guide/changelog", "/docs/next/user-guide/changelog"],
+            to: "/changelog",
+          },
+        ],
       },
     ],
     ["./src/plugins/tailwind-config.ts", {}],

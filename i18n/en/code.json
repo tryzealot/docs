@@ -1341,5 +1341,23 @@
   },
   "pricing.plan.pro.save": {
     "message": "Save {percent}%"
+  },
+  "changelog.header.rss": {
+    "message": "RSS"
+  },
+  "changelog.header.atom": {
+    "message": "Atom"
+  },
+  "changelog.header.title": {
+    "message": "Zealot Changelog"
+  },
+  "changelog.header.description": {
+    "message": "Release notes and updates for Zealot."
+  },
+  "changelog.header.archiveLink": {
+    "message": "6.x Changelog"
+  },
+  "changelog.header.archivePrompt": {
+    "message": "Looking for 6.x or earlier release notes? See the {link}."
   }
 }

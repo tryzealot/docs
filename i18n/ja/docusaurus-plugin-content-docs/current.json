@@ -67,6 +67,10 @@
     "message": "リファレンス",
     "description": "The label for category 'Reference' in sidebar 'userGuide'"
   },
+  "sidebar.userGuide.link.Changelog": {
+    "message": "変更履歴",
+    "description": "The label for the link 'Changelog' in sidebar 'userGuide', linking to /changelog"
+  },
   "sidebar.developerGuide.category.SDKs": {
     "message": "SDK",
     "description": "The label for category 'SDKs' in sidebar 'developerGuide'"

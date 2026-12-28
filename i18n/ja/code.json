@@ -2446,5 +2446,23 @@
   },
   "proDocs.code.copied": {
     "message": "コピーしました"
+  },
+  "changelog.header.rss": {
+    "message": "RSS"
+  },
+  "changelog.header.atom": {
+    "message": "Atom"
+  },
+  "changelog.header.title": {
+    "message": "Zealot 変更履歴"
+  },
+  "changelog.header.description": {
+    "message": "Zealot のリリースノートと更新履歴。"
+  },
+  "changelog.header.archiveLink": {
+    "message": "6.x 変更履歴"
+  },
+  "changelog.header.archivePrompt": {
+    "message": "6.x 以前のリリースノートをお探しですか？{link}をご覧ください。"
   }
 }
