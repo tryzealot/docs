@@ -49,7 +49,7 @@
   },
   "link.item.label.Changelog": {
     "message": "变更日志",
-    "description": "The label of footer link with label=Changelog linking to /docs/user-guide/changelog"
+    "description": "The label of footer link with label=Changelog linking to /changelog"
   },
   "link.item.label.API": {
     "message": "接口文档",

@@ -57,7 +57,7 @@
   },
   "link.item.label.Changelog": {
     "message": "変更履歴",
-    "description": "The label of footer link with label=Changelog linking to /docs/user-guide/changelog"
+    "description": "The label of footer link with label=Changelog linking to /changelog"
   },
   "link.item.label.Terms of Service": {
     "message": "利用規約",
