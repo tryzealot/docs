@@ -28,7 +28,7 @@ Zealot Pro は、セルフホスト版 Zealot インスタンスにおいて、�
 ```yaml
 services:
   zealot:
-    image: ghcr.io/tryzealot/zealot:latest
+    image: ghcr.io/tryzealot/zealot:7.1.0
     environment:
       ZEALOT_PRO_LICENSE: "your_license_token_here"
 ```

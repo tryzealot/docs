@@ -67,7 +67,7 @@ job "zealot" {
       driver = "docker"
 
       config {
-        image = "ghcr.io/tryzealot/zealot:latest"
+        image = "ghcr.io/tryzealot/zealot:7.1.0"
         ports = ["zealot"]
 
         // modify

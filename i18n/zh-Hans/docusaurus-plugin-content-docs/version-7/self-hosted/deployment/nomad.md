@@ -68,7 +68,7 @@ job "zealot" {
       driver = "docker"
 
       config {
-        image = "ghcr.io/tryzealot/zealot:latest"
+        image = "ghcr.io/tryzealot/zealot:7.1.0"
         ports = ["zealot"]
 
         // 根据实际情况修改，或采用 CSI 协议的外部存储
