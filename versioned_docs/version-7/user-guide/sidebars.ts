@@ -117,7 +117,6 @@ const sidebars: SidebarItemConfig[] = [
     items: [
       "user-guide/best_practices",
       "user-guide/qa",
-      "user-guide/changelog",
       "user-guide/credits",
     ],
   },
