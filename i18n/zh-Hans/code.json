@@ -2447,5 +2447,29 @@
   },
   "proDocs.code.copied": {
     "message": "已复制"
+  },
+  "changelog.header.rss": {
+    "message": "RSS"
+  },
+  "changelog.header.atom": {
+    "message": "Atom"
+  },
+  "changelog.header.title": {
+    "message": "Zealot 变更日志"
+  },
+  "changelog.header.description": {
+    "message": "Zealot 的版本发布说明与更新日志。"
+  },
+  "changelog.header.archiveLink": {
+    "message": "6.x 变更日志"
+  },
+  "changelog.header.archivePrompt": {
+    "message": "查看 6.x 及更早版本的变更记录，请访问 {link}。"
+  },
+  "changelog.header.unreleasedLink": {
+    "message": "GitHub 变更对比"
+  },
+  "changelog.header.unreleasedPrompt": {
+    "message": "查看未发布的变更，请访问 {link}。"
   }
 }

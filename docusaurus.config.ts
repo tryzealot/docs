@@ -35,6 +35,33 @@ function getNextVersionName() {
   return "Next";
 }
 
+const currentLocale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? "en";
+
+const changelogFeedMeta: Record<
+  string,
+  { title: string; description: string }
+> = {
+  en: {
+    title: "Zealot Changelog",
+    description: "Release notes and updates for Zealot.",
+  },
+  "zh-Hans": {
+    title: "Zealot 变更日志",
+    description: "Zealot 的版本发布说明与更新日志。",
+  },
+  ja: {
+    title: "Zealot 変更履歴",
+    description: "Zealot のリリースノートと更新履歴。",
+  },
+};
+
+const activeChangelogFeedMeta =
+  changelogFeedMeta[currentLocale] ?? changelogFeedMeta.en;
+
+const changelogBlogPlugin = require.resolve("@docusaurus/plugin-content-blog", {
+  paths: [require.resolve("@docusaurus/preset-classic")],
+});
+
 const config: Config = {
   title: "Zealot",
   tagline:
@@ -209,12 +236,12 @@ const config: Config = {
             title: "Developers",
             items: [
               {
-                label: "Self Hosted",
-                to: "/docs/self-hosted",
-              },
-              {
                 label: "Developer Guide",
                 to: "/docs/developer-guide",
+              },
+              {
+                label: "MCP",
+                to: "/docs/developer-guide/mcp",
               },
               {
                 label: "API",
@@ -222,7 +249,7 @@ const config: Config = {
               },
               {
                 label: "Changelog",
-                to: "/docs/user-guide/changelog",
+                to: "/changelog",
               },
             ],
           },
@@ -293,6 +320,40 @@ const config: Config = {
     },
   ],
   plugins: [
+    [
+      changelogBlogPlugin,
+      {
+        id: "changelog",
+        path: "changelog",
+        routeBasePath: "changelog",
+        archiveBasePath: null,
+        blogTitle: changelogFeedMeta.en.title,
+        blogDescription: changelogFeedMeta.en.description,
+        blogSidebarCount: "ALL",
+        blogSidebarTitle: "Changelog",
+        postsPerPage: 10,
+        showReadingTime: false,
+        onInlineAuthors: "ignore",
+        onUntruncatedBlogPosts: "ignore",
+        feedOptions: {
+          type: "all",
+          title: activeChangelogFeedMeta.title,
+          description: activeChangelogFeedMeta.description,
+          copyright: `Copyright © 2014 - ${new Date().getFullYear()} Zealot.`,
+        },
+      },
+    ],
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: [
+          {
+            from: ["/docs/user-guide/changelog", "/docs/next/user-guide/changelog"],
+            to: "/changelog",
+          },
+        ],
+      },
+    ],
     ["./src/plugins/tailwind-config.ts", {}],
     [
       "docusaurus2-dotenv",

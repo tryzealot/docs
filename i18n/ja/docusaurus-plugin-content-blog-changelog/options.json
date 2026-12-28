@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Zealot 変更履歴",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Zealot のリリースノートと更新履歴。",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "変更履歴",
+    "description": "The label for the left sidebar"
+  }
+}
