@@ -106,6 +106,9 @@ const config: Config = {
             current: {
               label: `${getNextVersionName()} 🚧`,
             },
+            "7": {
+              label: "7.1.0",
+            },
           },
         },
         theme: {
