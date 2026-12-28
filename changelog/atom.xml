@@ -2,12 +2,41 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://zealot.ews.im/changelog</id>
     <title>Zealot Changelog</title>
-    <updated>2026-12-26T00:00:00.000Z</updated>
+    <updated>2026-12-28T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://zealot.ews.im/changelog"/>
     <subtitle>Release notes and updates for Zealot.</subtitle>
     <icon>https://zealot.ews.im/img/zealot.png</icon>
     <rights>Copyright © 2014 - 2026 Zealot.</rights>
+    <entry>
+        <title type="html"><![CDATA[7.1.0]]></title>
+        <id>https://zealot.ews.im/changelog/7.1.0</id>
+        <link href="https://zealot.ews.im/changelog/7.1.0"/>
+        <updated>2026-12-28T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Full commit changes.]]></summary>
+        <content type="html"><![CDATA[<p>Full <a href="https://github.com/tryzealot/zealot/compare/7.0.0...7.1.0" target="_blank" rel="noopener noreferrer" class="">commit changes</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="security">Security<a href="https://zealot.ews.im/changelog/7.1.0#security" class="hash-link" aria-label="Direct link to Security" title="Direct link to Security" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> Locking a user or revoking Developer capability now immediately invalidates that user's personal access tokens for REST and GraphQL requests.</li>
+<li class=""><code>Web</code> The one-time personal access token reveal is no longer restored from browser history after leaving the Developer page.</li>
+<li class=""><code>Web/API</code> Stopped provisioning legacy tokens for new accounts and gated Developer settings and personal access token access behind Developer capability.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="added">Added<a href="https://zealot.ews.im/changelog/7.1.0#added" class="hash-link" aria-label="Direct link to Added" title="Direct link to Added" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> Added Personal Access Tokens for developer accounts: create multiple named tokens with descriptions, scopes, and expiration, view, edit, regenerate, or revoke tokens individually, manage them via the REST API (OpenAPI v1.5), and restrict tokens to selected apps in Zealot Pro.</li>
+<li class=""><code>Web</code> Split Account settings into dedicated Profile, Appearance, Security, and Developer pages with an Account sidebar.</li>
+<li class=""><code>Web</code> Added an Admin Console overview at <code>/admin</code> with platform totals, runtime details, and management shortcuts, plus a dedicated Admin sidebar, redesigned account menu, and current personal access token visibility on the Admin user edit page.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="fixed">Fixed<a href="https://zealot.ews.im/changelog/7.1.0#fixed" class="hash-link" aria-label="Direct link to Fixed" title="Direct link to Fixed" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web</code> Fixed HTML form sign-in returning <code>422 InvalidAuthenticityToken</code> when CSRF protection is enabled by running CSRF verification before tenant callbacks.</li>
+<li class=""><code>Web</code> Fixed locking, unlocking, or updating a user on the Admin user edit page replacing the entire edit view with a table row.</li>
+<li class=""><code>Web</code> Fixed outgoing email links continuing to use the previous host/port after updating <code>site_domain</code> in Admin Settings without restarting the server.</li>
+<li class=""><code>Web</code> Fixed app activity scheme and channel filters so selecting a channel preserves the selected scheme, narrows channel options to that scheme, and omits the redundant scheme prefix when a scheme is selected.</li>
+<li class=""><code>Web</code> Fixed empty Account Security form submissions bypassing password validation.</li>
+<li class=""><code>Web</code> Improved Personal Access Token expiration controls, app-scoping validation, and mobile card layout.</li>
+</ul>]]></content>
+    </entry>
     <entry>
         <title type="html"><![CDATA[7.0.0]]></title>
         <id>https://zealot.ews.im/changelog/7.0.0</id>

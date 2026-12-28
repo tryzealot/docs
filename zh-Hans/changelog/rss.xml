@@ -4,11 +4,40 @@
         <title>Zealot 变更日志</title>
         <link>https://zealot.ews.im/zh-Hans/changelog</link>
         <description>Zealot 的版本发布说明与更新日志。</description>
-        <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>zh-Hans</language>
         <copyright>Copyright © 2014 - 2026 Zealot.</copyright>
+        <item>
+            <title><![CDATA[7.1.0]]></title>
+            <link>https://zealot.ews.im/zh-Hans/changelog/7.1.0</link>
+            <guid>https://zealot.ews.im/zh-Hans/changelog/7.1.0</guid>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[详细代码变更记录。]]></description>
+            <content:encoded><![CDATA[<p>详细<a href="https://github.com/tryzealot/zealot/compare/7.0.0...7.1.0" target="_blank" rel="noopener noreferrer" class="">代码变更记录</a>。</p>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="安全">安全<a href="https://zealot.ews.im/zh-Hans/changelog/7.1.0#%E5%AE%89%E5%85%A8" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> 锁定用户账号或收回开发者权限后，该用户的个人访问令牌会立即在 REST 与 GraphQL 请求中失效。</li>
+<li class=""><code>Web</code> 一次性展示的个人访问令牌在离开开发者页面后不再可从浏览器历史中恢复。</li>
+<li class=""><code>Web/API</code> 新建账号不再生成旧版个人令牌，并将开发者设置与个人访问令牌访问权限统一收口至开发者权限控制。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="新增">新增<a href="https://zealot.ews.im/zh-Hans/changelog/7.1.0#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> 为开发者账号新增个人访问令牌（Personal Access Tokens）：支持创建多个带名称、描述、权限范围与有效期的令牌，支持单独查看、编辑、重新生成或吊销，可通过 REST API（OpenAPI v1.5）管理，在 Zealot Pro 中还支持限定令牌仅访问指定应用。</li>
+<li class=""><code>Web</code> 将个人账户设置拆分为独立的个人资料、外观样式、安全设置与开发者页面，并配备专属账户侧边栏。</li>
+<li class=""><code>Web</code> 新增 <code>/admin</code> 管理控制台概览页，展示平台统计、运行环境信息与常用管理快捷入口，配备独立管理侧边栏、新版账户菜单，并在管理后台用户编辑页展示当前用户的个人访问令牌。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="修复">修复<a href="https://zealot.ews.im/zh-Hans/changelog/7.1.0#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web</code> 修复启用 CSRF 防护后，因租户回调先于 CSRF 校验执行导致 HTML 表单登录返回 <code>422 InvalidAuthenticityToken</code> 的问题。</li>
+<li class=""><code>Web</code> 修复在管理后台用户编辑页锁定、解锁或更新用户后，整页编辑视图被单行表格替换的问题。</li>
+<li class=""><code>Web</code> 修复在管理后台修改 <code>site_domain</code> 后，外发邮件链接未重启服务仍沿用旧域名或端口的问题。</li>
+<li class=""><code>Web</code> 修复应用动态中的类型与渠道筛选交互：选择渠道时保留已选类型、渠道选项联动收窄为当前类型下的渠道，并在已选类型时省略冗余的类型前缀。</li>
+<li class=""><code>Web</code> 修复个人安全设置提交空表单时绕过密码校验的问题。</li>
+<li class=""><code>Web</code> 优化个人访问令牌有效期选择、应用范围校验与移动端卡片展示。</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[7.0.0]]></title>
             <link>https://zealot.ews.im/zh-Hans/changelog/7.0.0</link>

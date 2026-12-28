@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[4242],{54845:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/changelog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Release notes and updates for Zealot.","blogTitle":"Zealot Changelog"}}')}}]);

@@ -4,11 +4,40 @@
         <title>Zealot 変更履歴</title>
         <link>https://zealot.ews.im/ja/changelog</link>
         <description>Zealot のリリースノートと更新履歴。</description>
-        <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>ja</language>
         <copyright>Copyright © 2014 - 2026 Zealot.</copyright>
+        <item>
+            <title><![CDATA[7.1.0]]></title>
+            <link>https://zealot.ews.im/ja/changelog/7.1.0</link>
+            <guid>https://zealot.ews.im/ja/changelog/7.1.0</guid>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[すべてのコミット変更。]]></description>
+            <content:encoded><![CDATA[<p>すべての<a href="https://github.com/tryzealot/zealot/compare/7.0.0...7.1.0" target="_blank" rel="noopener noreferrer" class="">コミット変更</a>。</p>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="セキュリティ">セキュリティ<a href="https://zealot.ews.im/ja/changelog/7.1.0#%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3" class="hash-link" aria-label="セキュリティ への直接リンク" title="セキュリティ への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> ユーザーをロックしたり Developer 権限を剥奪したりすると、そのユーザーの Personal Access Token が REST および GraphQL リクエストで直ちに無効になるようにしました。</li>
+<li class=""><code>Web</code> 初回表示される Personal Access Token の値が、開発者ページを離れた後にブラウザー履歴から復元されないようにしました。</li>
+<li class=""><code>Web/API</code> 新規アカウントへのレガシートークン自動発行を停止し、開発者設定および Personal Access Token へのアクセスを Developer 権限で制御するようにしました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="追加">追加<a href="https://zealot.ews.im/ja/changelog/7.1.0#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web/API</code> 開発者アカウント向けに Personal Access Token を追加しました。説明・スコープ・有効期限を指定して複数トークンを作成でき、個別に詳細確認・編集・再生成・失効が可能です。REST API（OpenAPI v1.5）からの管理にも対応し、Zealot Pro ではアクセス対象アプリを制限できます。</li>
+<li class=""><code>Web</code> アカウント設定をプロフィール・外観・セキュリティ・開発者の各専用ページに分割し、アカウントサイドバーを追加しました。</li>
+<li class=""><code>Web</code> <code>/admin</code> にプラットフォーム合計値・ランタイム情報・管理ショートカットを備えた管理コンソール概要ページを追加し、管理専用サイドバー、新しいアカウントメニュー、管理ユーザー編集画面での現在の Personal Access Token 表示に対応しました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_oMxn" id="修正">修正<a href="https://zealot.ews.im/ja/changelog/7.1.0#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>Web</code> CSRF 保護有効時にテナントコールバックが CSRF 検証より先に実行され、HTML フォームログインで <code>422 InvalidAuthenticityToken</code> が返る問題を修正しました。</li>
+<li class=""><code>Web</code> 管理ユーザー編集ページでユーザーのロック・ロック解除・更新を行うと、編集ビュー全体がテーブル行に置き換わってしまう問題を修正しました。</li>
+<li class=""><code>Web</code> 管理設定で <code>site_domain</code> を変更した後、サーバー再起動なしでは送信メール内のリンクが以前のホスト・ポートを使い続ける問題を修正しました。</li>
+<li class=""><code>Web</code> アプリアクティビティのスキーム・チャンネルフィルターを修正し、チャンネル選択時にスキームを保持して選択肢を絞り込み、冗長なスキーム接頭辞を省略するようにしました。</li>
+<li class=""><code>Web</code> アカウントセキュリティフォームの空送信でパスワード検証がスキップされる問題を修正しました。</li>
+<li class=""><code>Web</code> Personal Access Token の有効期限入力、アプリスコープ検証、モバイルカードレイアウトを改善しました。</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[7.0.0]]></title>
             <link>https://zealot.ews.im/ja/changelog/7.0.0</link>

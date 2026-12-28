@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[8727],{49501:e=>{e.exports=JSON.parse('{"title":"Changelog","items":[{"title":"7.1.0","permalink":"/changelog/7.1.0","unlisted":false,"date":"2026-12-28T00:00:00.000Z"},{"title":"7.0.0","permalink":"/changelog/7.0.0","unlisted":false,"date":"2026-12-26T00:00:00.000Z"}]}')}}]);
