@@ -25,6 +25,26 @@ function RssIcon(): ReactNode {
   );
 }
 
+function FeedLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}): ReactNode {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--zealot-border-strong)] bg-[var(--zealot-surface-subtle)] px-3 py-1.5 text-sm font-medium text-[var(--ifm-font-color-base)] no-underline transition-colors hover:border-[var(--ifm-color-primary)] hover:text-[var(--ifm-color-primary)] hover:no-underline"
+    >
+      <RssIcon />
+      {children}
+    </a>
+  );
+}
+
 function ChangelogHeader(): ReactNode {
   const rssUrl = useBaseUrl("/changelog/rss.xml");
   const atomUrl = useBaseUrl("/changelog/atom.xml");
@@ -43,24 +63,12 @@ function ChangelogHeader(): ReactNode {
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={rssUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--zealot-border-strong)] bg-[var(--zealot-surface-subtle)] px-3 py-1.5 text-sm font-medium text-[var(--ifm-font-color-base)] no-underline transition-colors hover:border-[var(--ifm-color-primary)] hover:text-[var(--ifm-color-primary)] hover:no-underline"
-          >
-            <RssIcon />
+          <FeedLink href={rssUrl}>
             <Translate id="changelog.header.rss">RSS</Translate>
-          </a>
-          <a
-            href={atomUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--zealot-border-strong)] bg-[var(--zealot-surface-subtle)] px-3 py-1.5 text-sm font-medium text-[var(--ifm-font-color-base)] no-underline transition-colors hover:border-[var(--ifm-color-primary)] hover:text-[var(--ifm-color-primary)] hover:no-underline"
-          >
-            <RssIcon />
+          </FeedLink>
+          <FeedLink href={atomUrl}>
             <Translate id="changelog.header.atom">Atom</Translate>
-          </a>
+          </FeedLink>
         </div>
       </div>
       <p className="mb-0 mt-4 text-sm text-[var(--zealot-text-muted)]">
