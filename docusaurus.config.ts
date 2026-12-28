@@ -236,12 +236,12 @@ const config: Config = {
             title: "Developers",
             items: [
               {
-                label: "Self Hosted",
-                to: "/docs/self-hosted",
-              },
-              {
                 label: "Developer Guide",
                 to: "/docs/developer-guide",
+              },
+              {
+                label: "MCP",
+                to: "/docs/developer-guide/mcp",
               },
               {
                 label: "API",
