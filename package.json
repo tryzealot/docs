@@ -7,7 +7,7 @@
     "start": "docusaurus start",
     "start:zh-Hans": "docusaurus start --locale zh-Hans",
     "build": "docusaurus build",
-    "test:changelog": "node scripts/check-changelog-i18n.mjs",
+    "test:changelog": "node --test scripts/check-changelog-i18n.test.mjs && node scripts/check-changelog-i18n.mjs",
     "test:css": "node scripts/check-tailwind-cascade.mjs",
     "test:figures": "node scripts/check-figures.mjs",
     "test:pricing-source": "node scripts/check-pricing-source.mjs",
