@@ -77,7 +77,7 @@ function ChangelogHeader(): ReactNode {
           values={{
             link: (
               <a
-                href="https://github.com/tryzealot/zealot/compare/7.0.0...HEAD"
+                href="https://github.com/tryzealot/zealot/compare/7.1.0...HEAD"
                 target="_blank"
                 rel="noopener noreferrer"
               >

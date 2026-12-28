@@ -28,7 +28,7 @@ Zealot Pro 为你的自托管 Zealot 实例解锁多组织隔离、Linux 平台�
 ```yaml
 services:
   zealot:
-    image: ghcr.io/tryzealot/zealot:latest
+    image: ghcr.io/tryzealot/zealot:7.1.0
     environment:
       ZEALOT_PRO_LICENSE: "your_license_token_here"
 ```
