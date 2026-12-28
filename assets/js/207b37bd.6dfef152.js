@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkzealot_new_docs=self.webpackChunkzealot_new_docs||[]).push([[674],{52890:e=>{e.exports=JSON.parse('{"blogBasePath":"/changelog","blogTitle":"Zealot Changelog","authorsListPath":"/changelog/authors"}')}}]);
