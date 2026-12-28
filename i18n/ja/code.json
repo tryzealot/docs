@@ -2464,5 +2464,11 @@
   },
   "changelog.header.archivePrompt": {
     "message": "6.x 以前のリリースノートをお探しですか？{link}をご覧ください。"
+  },
+  "changelog.header.unreleasedLink": {
+    "message": "GitHub Compare"
+  },
+  "changelog.header.unreleasedPrompt": {
+    "message": "未リリースの変更は {link} をご覧ください。"
   }
 }

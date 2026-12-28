@@ -73,6 +73,25 @@ function ChangelogHeader(): ReactNode {
       </div>
       <p className="mb-0 mt-4 text-sm text-[var(--zealot-text-muted)]">
         <Translate
+          id="changelog.header.unreleasedPrompt"
+          values={{
+            link: (
+              <a
+                href="https://github.com/tryzealot/zealot/compare/7.0.0...HEAD"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Translate id="changelog.header.unreleasedLink">
+                  GitHub Compare
+                </Translate>
+              </a>
+            ),
+          }}
+        >
+          {"Tracking unreleased changes? View {link}."}
+        </Translate>
+        {" · "}
+        <Translate
           id="changelog.header.archivePrompt"
           values={{
             link: (

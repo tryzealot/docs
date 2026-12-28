@@ -2465,5 +2465,11 @@
   },
   "changelog.header.archivePrompt": {
     "message": "查看 6.x 及更早版本的变更记录，请访问 {link}。"
+  },
+  "changelog.header.unreleasedLink": {
+    "message": "GitHub 变更对比"
+  },
+  "changelog.header.unreleasedPrompt": {
+    "message": "查看未发布的变更，请访问 {link}。"
   }
 }

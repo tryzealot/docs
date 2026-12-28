@@ -1359,5 +1359,11 @@
   },
   "changelog.header.archivePrompt": {
     "message": "Looking for 6.x or earlier release notes? See the {link}."
+  },
+  "changelog.header.unreleasedLink": {
+    "message": "GitHub Compare"
+  },
+  "changelog.header.unreleasedPrompt": {
+    "message": "Tracking unreleased changes? View {link}."
   }
 }
