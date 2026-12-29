@@ -1,12 +1,12 @@
 ---
 sidebar_label: MCP
 title: MCP
-description: 将 Claude Code、Cursor、Codex 等 AI Agent 接入 Zealot Pro 内置只读 MCP 服务端（POST /mcp），使用 Tools、zealot:// Resources 与工作流 Prompts。
+description: 将 Claude Code、Cursor、Codex 等 AI Agent 接入 Zealot Pro 内置 MCP 服务端（POST /mcp），支持按 mcp:read / mcp:write 权限调用 Tools、zealot:// Resources 与工作流 Prompts。
 ---
 
 # MCP <ProBadge />
 
-Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、按崩溃 UUID 检索 dSYM / ProGuard 符号表，以及审计安装包解析元数据。
+Zealot Pro 在 `POST /mcp` 内置了 **Model Context Protocol (MCP)** 服务端（Stateless Streamable HTTP）。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes 等 AI Agent 客户端可以直接连接你的 Zealot 实例，跨组织搜索发布记录、查看更新日志、检索 dSYM / ProGuard 符号表、审计安装包解析元数据；在授予 `mcp:write` Scope 后，还可创建和更新应用/Scheme/渠道/发布元数据、两段式上传构建包与符号表，以及执行常规组织治理操作。
 
 ## 前置条件
 
@@ -19,6 +19,10 @@ Zealot Pro 在 `POST /mcp` 内置了只读的 **Model Context Protocol (MCP)** �
 - **端点地址**：`https://<your-zealot-host>/mcp`
 - **传输协议**：Stateless Streamable HTTP（`POST` JSON-RPC 2.0）
 - **认证方式**：HTTP 请求头 `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>`（不接受 URL query 中的 `token` 参数，未认证或无效 Token 返回 HTTP `401 Unauthorized`）。
+- **Token Scope 权限**：
+  - `mcp:read`：调用所有只读 Tools、`zealot://` Resources 与工作流 Prompts（历史迁移 Token 默认仅含 `mcp:read`）。
+  - `mcp:write`：调用所有写入 Tools（`create_*`、`update_*`、`prepare_upload`、`confirm_upload` 及组织治理工具）。
+  - `mcp:*`：同时授予 `mcp:read` 与 `mcp:write` 权限。
 
 ## 客户端配置
 
@@ -213,6 +217,47 @@ mcp_servers:
 | `search_debug_files` | 按崩溃 UUID、二进制/库名、Bundle ID 或版本搜索 iOS dSYM / Android ProGuard 符号表 | `org_slug`、`app_id`、`device_type`、`release_version`、`build_version`、`uuid`、`object`、`bundle_id`、`page`、`limit` |
 | `get_teardown` | 查看安装包深度解析元数据（权限、Entitlements、URL Schemes、Deep Links、签名证书、描述文件、架构、SDK 版本） | `release_id` 或 `teardown_id`、`include_all_devices` |
 
+## 可用写入工具
+
+所有写入工具均要求 Token 具备 `mcp:write` Scope（`readOnlyHint: false`），并严格遵循 **组织角色** 权限与 **租户隔离**。
+
+### 应用与发布工作流
+
+| 工具 | 用途 | 主要参数 |
+| --- | --- | --- |
+| `create_app` | 在授权组织下创建应用 | `org_slug`（必填）、`name`（必填）、`description` |
+| `update_app` | 更新应用信息或切换 `archived` 归档状态 | `app_id`（必填）、`name`、`description`、`archived` |
+| `create_scheme` | 为应用创建 Scheme | `app_id`（必填）、`name`（必填）、`new_build_callout`、`retained_builds` |
+| `update_scheme` | 更新 Scheme 配置 | `scheme_id`（必填）、`name`、`new_build_callout`、`retained_builds` |
+| `create_channel` | 在 Scheme 下创建分发渠道 | `scheme_id`（必填）、`name`（必填）、`device_type`、`slug`、`bundle_id`、`password`、`git_url`、`download_filename_type` |
+| `update_channel` | 更新分发渠道配置 | `channel_id`（必填）、`name`、`slug`、`device_type`、`bundle_id`、`password`、`git_url`、`download_filename_type` |
+| `update_release` | 更新发布记录元数据与更新日志 | `release_id`（必填）、`release_version`、`build_version`、`release_type`、`source`、`branch`、`git_commit`、`ci_url`、`custom_fields`、`changelog` |
+| `prepare_upload` | 签发 15 分钟有效的一次性上传地址（`PUT /mcp/uploads/:token`）及规范 `curl_example` | `kind`（`release` 或 `debug_file`，必填）、`org_slug`（必填）、`channel_slug`、`app_id`（`debug_file` 必填） |
+| `confirm_upload` | 原子消费已上传会话并入库生成 Release 或 DebugFile | `token`（必填）、`changelog`、`branch`、`git_commit`、`ci_url`、`release_type`、`custom_fields`、`source`、`device_type`、`release_version`、`build_version` |
+
+#### 两段式二进制上传流程
+
+由于 JSON-RPC 不适合直接传输大体积二进制文件，上传构建包或符号表分为三步：
+
+1. 调用 `prepare_upload` 获取短效一次性 `token`、`upload_url` 与 `curl_example`。
+2. 通过 HTTP `PUT` 将文件上传到 `upload_url`（无需附带 PAT 请求头，一次性地址本身即凭证）：
+   - 推荐方式（自动保留原始文件名）：`curl -X PUT -F 'file=@<file>' '<upload_url>'`
+   - 裸二进制流方式（`raw_curl_example`）：`curl -X PUT -H 'Content-Type: application/octet-stream' --data-binary @<file> '<upload_url>'`
+3. 携带 `token` 调用 `confirm_upload` 完成解析入库，并返回组织路由后的分享、安装与下载链接。当 `kind: "release"` 且指定了 `channel_slug` 时，支持任意非空泛平台文件（即使无法被安装包解析器识别也可正常入库）；`kind: "debug_file"` 需上传 `.zip` 压缩包。
+
+### 组织治理工作流
+
+组织治理工具要求 `mcp:write`、受 `multi_org` 特性门禁约束，且一律拒绝 **App-scoped token** 调用。
+
+| 工具 | 用途 | 主要参数 |
+| --- | --- | --- |
+| `create_organization` | 创建新的非默认组织（需开启 `multi_org`） | `name`（必填）、`slug` |
+| `update_organization` | 更新非默认组织的名称或 Slug（仅限 `owner` 或系统管理员） | `org_slug`（必填）、`name`、`slug` |
+| `invite_organization_member` | 邀请成员加入组织（`member`、`developer`、`admin`，不可邀请 `owner`） | `org_slug`（必填）、`email`（必填）、`role`（必填） |
+| `update_organization_member` | 变更成员角色（`member`、`developer`、`admin`） | `org_slug`（必填）、`user_id`（必填）、`role`（必填） |
+| `revoke_organization_invitation` | 撤回待处理的组织邀请 | `org_slug`（必填）、`invitation_id`（必填） |
+| `release_organization_former_slug` | 释放组织保留的历史 Slug 别名（仅限 `owner` 或系统管理员） | `org_slug`（必填）、`former_slug`（必填） |
+
 ## 可用资源（`zealot://` Resources）
 
 支持 MCP Resources 的客户端可直接通过 `zealot://` URI 挂载只读上下文（支持 `resources/list`、`resources/templates/list`、`resources/read`；无状态 HTTP 模式下不提供 `resources/subscribe`）。
@@ -268,7 +313,8 @@ mcp_servers:
 
 ## 安全与隐私保障
 
-- **默认只读**：不暴露任何上传、修改或删除操作。
+- **读写 Scope 隔离与非破坏性写入**：只读 Tools/Resources/Prompts 要求 `mcp:read`，写入 Tools 要求 `mcp:write`。永久删除（应用、发布、符号表、组织）、移除成员与 **Owner 转移** 均刻意不通过 MCP 暴露。
+- **App-scoped Token 边界**：仅限在授权范围内写入；组织级白名单允许在该组织内 `create_app`，纯单应用白名单禁止创建新应用，且所有 App-scoped token 均禁止调用组织治理工具。
 - **租户隔离**：严格遵守用户所属组织与组织角色；访问不存在或无权访问的资源统一返回 `"not found"` 工具错误，不泄露其他租户的存在。系统管理员保留跨组织读取权限。
 - **敏感字段屏蔽**：响应中永不返回渠道 Key、渠道密码、用户 API Token、Webhook 密钥或 Apple 私钥。
 - **成员邮箱脱敏**：`list_organization_members` 对 `member` 和 `developer` 角色脱敏邮箱，仅对 `admin`、`owner` 和系统管理员返回完整邮箱。

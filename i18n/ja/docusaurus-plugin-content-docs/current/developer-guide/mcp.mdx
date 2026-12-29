@@ -1,12 +1,12 @@
 ---
 sidebar_label: MCP
 title: MCP
-description: Claude Code、Cursor、Codex などの AI エージェントを Zealot Pro 内蔵の読み取り専用 MCP サーバー（POST /mcp）へ接続し、Tools・zealot:// Resources・Prompts を活用します。
+description: Claude Code、Cursor、Codex などの AI エージェントを Zealot Pro 内蔵の MCP サーバー（POST /mcp）へ接続し、mcp:read / mcp:write スコープで Tools・zealot:// Resources・Prompts を活用します。
 ---
 
 # MCP <ProBadge />
 
-Zealot Pro は `POST /mcp` に読み取り専用の **Model Context Protocol (MCP)** サーバー（Stateless Streamable HTTP）を内蔵しています。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes などの AI コーディングエージェントから Zealot インスタンスへ直接接続し、複数組織をまたいでリリースの検索、チェンジログの確認、クラッシュ UUID による dSYM / ProGuard シンボル検索、パッケージ解析メタデータの確認を行えます。
+Zealot Pro は `POST /mcp` に **Model Context Protocol (MCP)** サーバー（Stateless Streamable HTTP）を内蔵しています。Claude Code、Cursor、Codex、OpenCode、Pi、Zed、Antigravity、DeepSeek Harness、OpenClaw、Hermes などの AI コーディングエージェントから Zealot インスタンスへ直接接続し、複数組織をまたいでリリースの検索、チェンジログの確認、クラッシュ UUID による dSYM / ProGuard シンボル検索、パッケージ解析メタデータの確認を行えます。さらに `mcp:write` スコープを付与すると、アプリ・スキーム・チャンネル・リリースの作成・更新、ビルド／シンボルのアップロード、通常の組織管理も行えます。
 
 ## 前提条件
 
@@ -19,6 +19,10 @@ Zealot Pro は `POST /mcp` に読み取り専用の **Model Context Protocol (MC
 - **エンドポイント**: `https://<your-zealot-host>/mcp`
 - **トランスポート**: Stateless Streamable HTTP（`POST` JSON-RPC 2.0）
 - **認証**: HTTP ヘッダー `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>`（クエリ文字列のトークンは受け付けず、未認証・無効なトークンには HTTP `401 Unauthorized` を返します）。
+- **トークンスコープ**:
+  - `mcp:read`: すべての読み取り専用 Tools・`zealot://` Resources・Prompts に必要です（従来の移行トークンは既定で `mcp:read` のみ保持します）。
+  - `mcp:write`: すべての書き込み Tools（`create_*`、`update_*`、`prepare_upload`、`confirm_upload` および組織管理ツール）に必要です。
+  - `mcp:*`: `mcp:read` と `mcp:write` の両方を許可します。
 
 ## クライアント設定
 
@@ -213,6 +217,47 @@ mcp_servers:
 | `search_debug_files` | クラッシュ UUID、バイナリ/ライブラリ名、Bundle ID、バージョンで iOS dSYM / Android ProGuard を検索 | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
 | `get_teardown` | パッケージ解析メタデータ（権限、Entitlements、URL Schemes、Deep Links、証明書、プロビジョニングプロファイル、アーキテクチャ、SDK バージョン）を取得 | `release_id` または `teardown_id`, `include_all_devices` |
 
+## 利用可能な書き込みツール
+
+すべての書き込みツールは `mcp:write` スコープ（`readOnlyHint: false`）を必須とし、**組織ロール** と **テナント分離** を厳格に適用します。
+
+### アプリ・リリースワークフロー
+
+| ツール | 用途 | 主なパラメーター |
+| --- | --- | --- |
+| `create_app` | 認可された組織内にアプリを作成 | `org_slug`（必須）, `name`（必須）, `description` |
+| `update_app` | アプリ情報や `archived` 状態を更新 | `app_id`（必須）, `name`, `description`, `archived` |
+| `create_scheme` | アプリ配下にスキームを作成 | `app_id`（必須）, `name`（必須）, `new_build_callout`, `retained_builds` |
+| `update_scheme` | スキーム設定を更新 | `scheme_id`（必須）, `name`, `new_build_callout`, `retained_builds` |
+| `create_channel` | スキーム配下に配信チャンネルを作成 | `scheme_id`（必須）, `name`（必須）, `device_type`, `slug`, `bundle_id`, `password`, `git_url`, `download_filename_type` |
+| `update_channel` | 配信チャンネル設定を更新 | `channel_id`（必須）, `name`, `slug`, `device_type`, `bundle_id`, `password`, `git_url`, `download_filename_type` |
+| `update_release` | リリース情報とチェンジログを更新 | `release_id`（必須）, `release_version`, `build_version`, `release_type`, `source`, `branch`, `git_commit`, `ci_url`, `custom_fields`, `changelog` |
+| `prepare_upload` | 15 分間有効なワンタイムアップロード URL（`PUT /mcp/uploads/:token`）と `curl_example` を発行 | `kind`（`release` または `debug_file`, 必須）, `org_slug`（必須）, `channel_slug`, `app_id`（`debug_file` 時は必須） |
+| `confirm_upload` | アップロード済みセッションをアトミックに消費して Release / DebugFile を登録 | `token`（必須）, `changelog`, `branch`, `git_commit`, `ci_url`, `release_type`, `custom_fields`, `source`, `device_type`, `release_version`, `build_version` |
+
+#### 2 段階バイナリアップロード
+
+JSON-RPC では大容量バイナリを直接ストリーム送信しないため、以下の 3 ステップでアップロードします：
+
+1. `prepare_upload` を呼び出し、短命の `token`、`upload_url`、`curl_example` を取得します。
+2. HTTP `PUT` で `upload_url` へファイルを送信します（ワンタイム URL 自体が認証となるため PAT ヘッダーは不要です）：
+   - 推奨（元のファイル名を保持）：`curl -X PUT -F 'file=@<file>' '<upload_url>'`
+   - 生バイナリストリーム（`raw_curl_example`）：`curl -X PUT -H 'Content-Type: application/octet-stream' --data-binary @<file> '<upload_url>'`
+3. `token` を渡して `confirm_upload` を呼び出すと登録が完了し、組織ルーティング済みの共有・インストール・ダウンロード URL が返ります。`kind: "release"` で `channel_slug` を指定した場合は、パッケージ解析できない汎用バイナリでも登録できます（`kind: "debug_file"` は `.zip` のみ対応）。
+
+### 組織管理ワークフロー
+
+組織管理ツールは `mcp:write` と（該当箇所での）`multi_org` ライセンスを必須とし、すべての **App-scoped token** を拒否します。
+
+| ツール | 用途 | 主なパラメーター |
+| --- | --- | --- |
+| `create_organization` | 新しい非デフォルト組織を作成（`multi_org` が必要） | `name`（必須）, `slug` |
+| `update_organization` | 非デフォルト組織の名前または Slug を更新（`owner` またはシステム管理者） | `org_slug`（必須）, `name`, `slug` |
+| `invite_organization_member` | `member` / `developer` / `admin` としてメンバーを招待（`owner` 不可） | `org_slug`（必須）, `email`（必須）, `role`（必須） |
+| `update_organization_member` | メンバーのロールを `member` / `developer` / `admin` 間で変更 | `org_slug`（必須）, `user_id`（必須）, `role`（必須） |
+| `revoke_organization_invitation` | 保留中の組織招待を取り消し | `org_slug`（必須）, `invitation_id`（必須） |
+| `release_organization_former_slug` | 予約済みの旧 Slug エイリアスを解放（`owner` またはシステム管理者） | `org_slug`（必須）, `former_slug`（必須） |
+
 ## 利用可能なリソース（`zealot://` Resources）
 
 MCP Resources に対応したクライアントでは、`zealot://` URI を使って読み取り専用コンテキストを直接添付できます（`resources/list`、`resources/templates/list`、`resources/read` に対応。ステートレス HTTP モードのため `resources/subscribe` は非対応）。
@@ -268,7 +313,8 @@ MCP Prompts（スラッシュコマンド等）に対応したクライアント
 
 ## セキュリティとプライバシー
 
-- **読み取り専用**: 変更・削除系の操作は提供しません。
+- **スコープ制御と非破壊的な書き込み**: 読み取り系は `mcp:read`、書き込み系は `mcp:write` が必須です。アプリ／リリース／シンボル／組織の完全削除、メンバー削除、**Owner** 移譲は MCP には公開されていません。
+- **App-scoped Token の境界**: 許可リスト内の対象のみ変更できます。組織単位の許可リストを持つトークンはその組織内で `create_app` を実行できますが、単一アプリ指定のみのトークンは新規アプリを作成できず、すべての App-scoped token は組織管理ツールを利用できません。
 - **テナント分離**: 組織メンバーシップとロールを厳格に適用します。存在しないリソースや権限のない組織へのアクセスは一貫して `"not found"` エラーを返し、他テナントの存在を開示しません。システム管理者は組織横断の読み取り権限を保持します。
 - **機密情報の除外**: チャンネルキー、チャンネルパスワード、ユーザー API トークン、Webhook シークレット、Apple 秘密鍵はレスポンスに含まれません。
 - **メールアドレスのマスキング**: `list_organization_members` は `member`・`developer` に対してメールアドレスをマスクし、`admin`・`owner`・システム管理者のみ完全なメールアドレスを表示します。
