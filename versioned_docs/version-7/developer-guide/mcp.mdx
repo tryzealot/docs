@@ -1,12 +1,12 @@
 ---
 sidebar_label: MCP
 title: MCP
-description: Connect AI coding agents (Claude Code, Cursor, Codex) to Zealot Pro's read-only MCP server at POST /mcp with Tools, zealot:// Resources, and workflow Prompts.
+description: Connect AI coding agents (Claude Code, Cursor, Codex) to Zealot Pro's MCP server at POST /mcp with scoped read/write Tools, zealot:// Resources, and workflow Prompts.
 ---
 
 # MCP <ProBadge />
 
-Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, Codex, OpenCode, Pi, Zed, Antigravity, DeepSeek Harness, OpenClaw, and Hermes can connect directly to your Zealot instance to search releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), and audit package teardown metadata across your organizations.
+Zealot Pro embeds a **Model Context Protocol (MCP)** server at `POST /mcp` (Stateless Streamable HTTP). AI coding agents such as Claude Code, Cursor, Codex, OpenCode, Pi, Zed, Antigravity, DeepSeek Harness, OpenClaw, and Hermes can connect directly to your Zealot instance to query releases, inspect changelogs, look up crash symbol files (dSYM / ProGuard), audit package teardown metadata, and—when granted `mcp:write`—create or update apps, schemes, channels, releases, upload builds, and manage routine organization governance.
 
 ## Prerequisites
 
@@ -19,6 +19,10 @@ Zealot Pro embeds a read-only **Model Context Protocol (MCP)** server at `POST /
 - **Endpoint**: `https://<your-zealot-host>/mcp`
 - **Transport**: Stateless Streamable HTTP (`POST` JSON-RPC 2.0)
 - **Authentication**: HTTP header `Authorization: Bearer <YOUR_ZEALOT_API_TOKEN>` (query-string tokens are rejected with HTTP `401 Unauthorized`).
+- **Token Scopes**:
+  - `mcp:read`: Required for all read-only Tools, `zealot://` Resources, and workflow Prompts (legacy migrated tokens default to `mcp:read` only).
+  - `mcp:write`: Required for all Write Tools (`create_*`, `update_*`, `prepare_upload`, `confirm_upload`, and organization governance tools).
+  - `mcp:*`: Grants both `mcp:read` and `mcp:write`.
 
 ## Client Configuration
 
@@ -213,6 +217,47 @@ All tools are strictly read-only (`readOnlyHint: true`). Most list and search to
 | `search_debug_files` | Search iOS dSYM and Android ProGuard files by crash UUID, binary/library object name, bundle ID, or version | `org_slug`, `app_id`, `device_type`, `release_version`, `build_version`, `uuid`, `object`, `bundle_id`, `page`, `limit` |
 | `get_teardown` | Inspect parsed package metadata (permissions, entitlements, URL schemes, deep links, certificates, provisioning profile, native architectures, SDK versions) | `release_id` or `teardown_id`, `include_all_devices` |
 
+## Available Write Tools
+
+All write tools require the `mcp:write` scope (`readOnlyHint: false`) and strictly enforce your **Organization role** and **Tenant isolation**.
+
+### App and Release Workflow
+
+| Tool | Purpose | Key Parameters |
+| --- | --- | --- |
+| `create_app` | Create an app in an authorized organization | `org_slug` (required), `name` (required), `description` |
+| `update_app` | Update app metadata or toggle `archived` status | `app_id` (required), `name`, `description`, `archived` |
+| `create_scheme` | Create a scheme for an app | `app_id` (required), `name` (required), `new_build_callout`, `retained_builds` |
+| `update_scheme` | Update a scheme's settings | `scheme_id` (required), `name`, `new_build_callout`, `retained_builds` |
+| `create_channel` | Create a distribution channel under a scheme | `scheme_id` (required), `name` (required), `device_type`, `slug`, `bundle_id`, `password`, `git_url`, `download_filename_type` |
+| `update_channel` | Update a channel's settings | `channel_id` (required), `name`, `slug`, `device_type`, `bundle_id`, `password`, `git_url`, `download_filename_type` |
+| `update_release` | Update release metadata and release notes | `release_id` (required), `release_version`, `build_version`, `release_type`, `source`, `branch`, `git_commit`, `ci_url`, `custom_fields`, `changelog` |
+| `prepare_upload` | Issue a 15-minute single-use upload URL (`PUT /mcp/uploads/:token`) and ready-to-run `curl_example` | `kind` (`release` or `debug_file`, required), `org_slug` (required), `channel_slug`, `app_id` (required for `debug_file`) |
+| `confirm_upload` | Atomically consume an uploaded session and ingest the Release or DebugFile | `token` (required), `changelog`, `branch`, `git_commit`, `ci_url`, `release_type`, `custom_fields`, `source`, `device_type`, `release_version`, `build_version` |
+
+#### Two-Step Binary Upload
+
+Because JSON-RPC does not stream large binaries inline, publishing a build or debug symbol archive uses three steps:
+
+1. Call `prepare_upload` to get a short-lived `token`, `upload_url`, and `curl_example`.
+2. Upload the binary to `upload_url` via HTTP `PUT` (no Personal Access Token header required—the one-time URL authenticates the upload):
+   - Recommended (preserves original filename): `curl -X PUT -F 'file=@<file>' '<upload_url>'`
+   - Raw binary stream (`raw_curl_example`): `curl -X PUT -H 'Content-Type: application/octet-stream' --data-binary @<file> '<upload_url>'`
+3. Call `confirm_upload` with `token` to ingest the package and receive organization-routed share, install, and download URLs. For `kind: "release"`, any non-empty binary is accepted when `channel_slug` is specified (matching Zealot's multi-platform upload behavior even if package metadata cannot be parsed); `kind: "debug_file"` requires a `.zip` archive.
+
+### Organization Governance
+
+Organization governance tools require `mcp:write`, enforce `multi_org` where applicable, and reject **App-scoped tokens**.
+
+| Tool | Purpose | Key Parameters |
+| --- | --- | --- |
+| `create_organization` | Create a new non-default organization (requires `multi_org`) | `name` (required), `slug` |
+| `update_organization` | Update a non-default organization's name or slug (`owner` or System Admin) | `org_slug` (required), `name`, `slug` |
+| `invite_organization_member` | Invite a user as `member`, `developer`, or `admin` (never `owner`) | `org_slug` (required), `email` (required), `role` (required) |
+| `update_organization_member` | Update a member's role among `member`, `developer`, `admin` | `org_slug` (required), `user_id` (required), `role` (required) |
+| `revoke_organization_invitation` | Revoke a pending organization invitation | `org_slug` (required), `invitation_id` (required) |
+| `release_organization_former_slug` | Release a reserved former slug alias (`owner` or System Admin) | `org_slug` (required), `former_slug` (required) |
+
 ## Available Resources (`zealot://`)
 
 MCP clients that support Resources can attach read-only `zealot://` URIs directly as conversation context (`resources/list`, `resources/templates/list`, `resources/read`). Resource subscriptions (`resources/subscribe`) are not used in stateless HTTP mode.
@@ -268,7 +313,8 @@ Once connected, you can ask your agent in plain language—it automatically chai
 
 ## Security and Privacy
 
-- **Read-only by design**: No mutating or destructive operations are exposed.
+- **Scoped access & non-destructive writes**: Read-only tools/resources/prompts require `mcp:read`, and write tools require `mcp:write`. Permanent deletions (apps, releases, debug files, organizations), member removal, and **Owner** transfers are intentionally excluded from MCP.
+- **App-scoped token boundaries**: App-scoped tokens can only mutate resources within their allowlist; organization-level allowlists permit `create_app` inside those organizations, explicit-app-only allowlists cannot create new apps, and all app-scoped tokens are blocked from organization governance tools.
 - **Tenant isolation**: Queries strictly respect your organization memberships and roles. Accessing a nonexistent or unauthorized organization or resource returns a uniform `"not found"` tool error so other tenants are never disclosed. System Admins retain cross-organization read access.
 - **Secret redaction**: Channel keys, channel passwords, user API tokens, webhook secrets, and Apple private keys are never included in MCP responses.
 - **Member email masking**: `list_organization_members` masks member emails for `member` and `developer` callers and shows full emails only to `admin`, `owner`, and System Admin callers.
