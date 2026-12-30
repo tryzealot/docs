@@ -42,6 +42,9 @@ jobs:
       - name: Update CNAME
         run: echo ${{ secrets.CNAME }} > ./build/CNAME
 
+      - name: Disable Vercel deploy for gh-pages
+        run: echo '{"git":{"deploymentEnabled":{"gh-pages":false}}}' > ./build/vercel.json
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
