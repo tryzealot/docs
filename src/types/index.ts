@@ -33,8 +33,6 @@ export interface GatewayPlanDiscount {
   expiresAt: string | null;
 }
 
-export type PublicPlanDiscount = GatewayPlanDiscount;
-
 /**
  * One plan in the gateway's public catalog. `amount` is in the lowest currency
  * denomination (cents for USD), so it must be scaled before display.
@@ -47,8 +45,6 @@ export interface GatewayPlan {
   billingCycle: 'monthly' | 'yearly' | 'lifetime';
   discount?: GatewayPlanDiscount | null;
 }
-
-export type PublicPlan = GatewayPlan;
 
 /**
  * Storefront availability published by the gateway. `prelaunch` means the
