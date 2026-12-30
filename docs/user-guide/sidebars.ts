@@ -23,6 +23,7 @@ const sidebars: SidebarItemConfig[] = [
     items: [
       "user-guide/organizations",
       "user-guide/organization-settings",
+      "user-guide/audit-logs",
       "user-guide/collaborators",
       "user-guide/administrator/permissions",
       "user-guide/administrator/users",
