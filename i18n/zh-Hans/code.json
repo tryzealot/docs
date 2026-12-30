@@ -457,7 +457,7 @@
     "message": "不限组织数量与角色隔离"
   },
   "pricing.plan.pro.faster_package_analysis": {
-    "message": "AppInfo 引擎让安装包解析快得多"
+    "message": "全新高性能引擎让安装包解析快得多"
   },
   "pricing.plan.pro.mcp_server": {
     "message": "内置 MCP 服务，支持 AI Agent 读写与检索"
@@ -688,10 +688,10 @@
     "message": "不限组织数量与角色隔离"
   },
   "pricing.compare.packageAnalysis": {
-    "message": "全新 AppInfo 引擎让应用安装包解析速度更快"
+    "message": "全新高性能引擎让应用安装包解析速度更快"
   },
   "pricing.compare.mcpServer": {
-    "message": "内置 AI Agent 专用 MCP 服务（Tools、Resources 与 Prompts）"
+    "message": "内置 AI Agent 专用 MCP 服务（支持读写与检索）"
   },
   "pricing.compare.upcoming": {
     "message": "更多专业版功能（开发中）"
@@ -1009,7 +1009,7 @@
     "message": "解析更快，占用更低"
   },
   "pro.performance.description": {
-    "message": "全新构造的应用解析引擎 AppInfo 让安装包分析快得多。在 Ruby 4.0 基准中最高提升 139.2 倍，平均 26.8 倍；对象分配平均减少 98.3%，真实上传中内存占用和对象分配也明显下降。"
+    "message": "全新高性能引擎让安装包分析快得多。在 Ruby 4.0 基准中最高提升 139.2 倍，平均 26.8 倍；对象分配平均减少 98.3%，真实上传中内存占用和对象分配也明显下降。"
   },
   "pro.future.title": {
     "message": "更多权益正在准备中"
@@ -2488,6 +2488,6 @@
     "message": "可安全追踪的审计日志"
   },
   "pricing.compare.auditLogs": {
-    "message": "只追加审计日志（Web、API、MCP 与导出）"
+    "message": "可安全追踪的审计日志（Web、API、MCP 与导出）"
   }
 }

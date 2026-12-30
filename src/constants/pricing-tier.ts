@@ -85,7 +85,7 @@ export const PricingTier: PricingTierItem[] = [
       }),
       translate({
         id: "pricing.plan.pro.faster_package_analysis",
-        message: "Much faster package analysis with the AppInfo engine",
+        message: "Much faster package analysis with the new high-performance engine",
       }),
       translate({
         id: "pricing.plan.pro.mcp_server",
@@ -151,7 +151,7 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
     key: "package-analysis",
     feature: translate({
       id: "pricing.compare.packageAnalysis",
-      message: "Faster package analysis with the New AppInfo engine",
+      message: "Faster package analysis with the new high-performance engine",
     }),
     community: false,
     pro: true,
@@ -160,7 +160,7 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
     key: "mcp-server",
     feature: translate({
       id: "pricing.compare.mcpServer",
-      message: "Built-in MCP server for AI agents (Tools, Resources & Prompts)",
+      message: "Built-in MCP server for AI agents (read & write scopes)",
     }),
     community: false,
     pro: true,
@@ -169,7 +169,7 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
     key: "audit-logs",
     feature: translate({
       id: "pricing.compare.auditLogs",
-      message: "Append-only audit logs (Web, API, MCP & exports)",
+      message: "Traceable, tamper-evident audit logs (Web, API, MCP & exports)",
     }),
     community: false,
     pro: true,

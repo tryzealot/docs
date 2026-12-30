@@ -51,7 +51,7 @@
     "message": "組織数無制限とロール分離"
   },
   "pricing.plan.pro.faster_package_analysis": {
-    "message": "AppInfo エンジンによる高速なパッケージ解析"
+    "message": "新しい高性能エンジンによる高速なパッケージ解析"
   },
   "pricing.plan.pro.mcp_server": {
     "message": "AI エージェント向け MCP サーバー内蔵（読み取り・書き込み対応）"
@@ -75,10 +75,10 @@
     "message": "組織数無制限とロール分離"
   },
   "pricing.compare.packageAnalysis": {
-    "message": "AppInfo エンジンによる高速なパッケージ解析"
+    "message": "新しい高性能エンジンによる高速なパッケージ解析"
   },
   "pricing.compare.mcpServer": {
-    "message": "AI エージェント向け内蔵 MCP サーバー（Tools・Resources・Prompts）"
+    "message": "AI エージェント向け内蔵 MCP サーバー（読み取り・書き込み対応）"
   },
   "pricing.compare.upcoming": {
     "message": "今後の Pro 機能（開発中）"
@@ -453,7 +453,7 @@
     "message": "より高速な解析、より軽量なフットプリント"
   },
   "pro.performance.description": {
-    "message": "一新された Zealot の AppInfo 解析エンジンにより、パッケージ解析が大幅に高速化されます。Ruby 4.0 のスナップショット計測では最大 139.2 倍、平均 26.8 倍高速化し、オブジェクト割り当て数は平均 98.3% 削減されたため、実際のアップロード時のメモリ使用量も大幅に抑えられます。"
+    "message": "一新された Zealot の新しい高性能解析エンジンにより、パッケージ解析が大幅に高速化されます。Ruby 4.0 のスナップショット計測では最大 139.2 倍、平均 26.8 倍高速化し、オブジェクト割り当て数は平均 98.3% 削減されたため、実際のアップロード時のメモリ使用量も大幅に抑えられます。"
   },
   "pro.performance.details": {
     "message": "ベンチマークデータを見る"
@@ -2487,6 +2487,6 @@
     "message": "安全に追跡可能な監査ログ"
   },
   "pricing.compare.auditLogs": {
-    "message": "追記専用監査ログ（Web・API・MCP・エクスポート）"
+    "message": "安全に追跡可能な監査ログ（Web・API・MCP・エクスポート）"
   }
 }

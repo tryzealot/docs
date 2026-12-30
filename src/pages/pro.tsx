@@ -115,7 +115,7 @@ export default function ProPage(): ReactNode {
           </h2>
           <p className="m-0 text-base leading-relaxed text-[var(--ifm-font-color-base)]">
             <Translate id="pro.performance.description">
-              Zealot's rebuilt AppInfo parsing engine makes package analysis
+              Zealot's new high-performance parsing engine makes package analysis
               much faster. In the Ruby 4.0 snapshot it was up to 139.2× faster
               and 26.8× faster on average; object allocations fell by 98.3% on
               average, so real uploads use far less memory.
