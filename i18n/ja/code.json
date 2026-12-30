@@ -2470,5 +2470,20 @@
   },
   "changelog.header.unreleasedPrompt": {
     "message": "未リリースの変更は {link} をご覧ください。"
+  },
+  "pro.auditLogs.title": {
+    "message": "改ざん耐性のある監査ログ"
+  },
+  "pro.auditLogs.description": {
+    "message": "組織ガバナンス、権限変更、Personal Access Token、リリースパイプラインの変更、および API/MCP 読み取り操作を追記専用台帳に記録し、不変スナップショット、認証情報マスキング、保持期間削除、CSV/JSON エクスポートを提供します。"
+  },
+  "pro.auditLogs.details": {
+    "message": "監査ログガイドを読む"
+  },
+  "pricing.plan.pro.audit_logs": {
+    "message": "追記専用監査ログと CSV / JSON エクスポート"
+  },
+  "pricing.compare.auditLogs": {
+    "message": "追記専用監査ログ（Web・API・MCP・エクスポート）"
   }
 }

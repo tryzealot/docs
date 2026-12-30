@@ -92,6 +92,10 @@ export const PricingTier: PricingTierItem[] = [
         message: "Built-in read-only MCP server for AI agents",
       }),
       translate({
+        id: "pricing.plan.pro.audit_logs",
+        message: "Append-only audit logs with CSV & JSON export",
+      }),
+      translate({
         id: "pricing.plan.pro.priority_support",
         message: "Priority support",
       }),
@@ -157,6 +161,15 @@ export const PricingComparisonRows: PricingComparisonRow[] = [
     feature: translate({
       id: "pricing.compare.mcpServer",
       message: "Built-in MCP server for AI agents (Tools, Resources & Prompts)",
+    }),
+    community: false,
+    pro: true,
+  },
+  {
+    key: "audit-logs",
+    feature: translate({
+      id: "pricing.compare.auditLogs",
+      message: "Append-only audit logs (Web, API, MCP & exports)",
     }),
     community: false,
     pro: true,

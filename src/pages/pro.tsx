@@ -163,6 +163,32 @@ export default function ProPage(): ReactNode {
 
         <section className="flex flex-col gap-3 border-t border-[var(--zealot-border)] pt-10">
           <h2 className="m-0 text-2xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
+            <Translate id="pro.auditLogs.title">
+              Tamper-evident audit logs
+            </Translate>
+          </h2>
+          <p className="m-0 text-base leading-relaxed text-[var(--ifm-font-color-base)]">
+            <Translate id="pro.auditLogs.description">
+              Track organization governance, permission changes, Personal Access
+              Tokens, release pipeline mutations, and API/MCP read operations in
+              an append-only ledger with immutable snapshots, credential
+              redaction, retention pruning, and CSV/JSON exports.
+            </Translate>
+          </p>
+          <p className="m-0 text-base">
+            <Link
+              to="/docs/next/user-guide/audit-logs"
+              className="font-medium text-[var(--ifm-color-primary)] no-underline hover:underline"
+            >
+              <Translate id="pro.auditLogs.details">
+                Read the audit logs guide
+              </Translate>
+            </Link>
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-3 border-t border-[var(--zealot-border)] pt-10">
+          <h2 className="m-0 text-2xl font-bold tracking-tight text-[var(--ifm-font-color-base)]">
             <Translate id="pro.future.title">
               More benefits on the way
             </Translate>
