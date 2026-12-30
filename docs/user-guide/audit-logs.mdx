@@ -25,7 +25,12 @@ Zealot Pro records an append-only **Audit Log** of security-sensitive actions, o
 - **Apps & Collaborators**: app creation, updates, archiving/unarchiving, deletion, owner transfers, and collaborator role changes.
 - **Schemes, Channels, Releases, Debug Files & Webhooks**: creation, updates, deletion, channel bulk release purges, debug file reprocessing, and webhook enabling/disabling across Web UI, API, MCP write tools, and Channel Key uploads.
 
-Read-only actions (page views, binary downloads, read-only MCP queries), UDID device registrations, teardown parsing records, webhook test pings, and failed sign-in attempts are not recorded.
+### API, Downloads & Read-Only MCP
+- **REST API Reads**: successful `GET` requests to CE and Pro REST APIs (excluding `/api/swagger`).
+- **Downloads**: Release package and Debug File downloads.
+- **Read-Only MCP Tools**: `mcp:read` tool invocations (`list_*`, `get_*`, `search_*`).
+
+Web page views, UDID device registrations, teardown parsing records, webhook test pings, and failed sign-in attempts are not recorded.
 
 ## Filtering, Details, and Export
 
@@ -36,5 +41,6 @@ Read-only actions (page views, binary downloads, read-only MCP queries), UDID de
 ## Retention and Downgrade Behavior
 
 - **Append-only**: audit log entries cannot be edited or manually deleted from the UI or API.
+- **Read Auditing Toggle**: API, download, and read-only MCP auditing is enabled by default when `audit_log` is active. Set `ZEALOT_PRO_AUDIT_READ_ENABLED=false` to disable read auditing while keeping all write events.
 - **Retention Pruning**: set `ZEALOT_PRO_AUDIT_LOG_RETENTION_DAYS` to control how many days logs are retained (defaults to `180` days; set to `0` to keep logs indefinitely). A daily background job prunes expired entries.
 - **License Downgrade**: if the `audit_log` entitlement is missing or the Pro license expires, new audit writes stop and read/export pages are gated while existing historical records are preserved intact.

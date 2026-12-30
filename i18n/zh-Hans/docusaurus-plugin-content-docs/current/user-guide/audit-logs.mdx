@@ -25,7 +25,12 @@ Zealot Pro 提供只追加（Append-only）的**审计日志**功能，用于记
 - **应用与协作者**：应用创建、编辑、归档/取消归档、删除、Owner 变更与协作者权限变更。
 - **类型、渠道、版本、调试文件与 Webhook**：创建、更新、删除、渠道批量清空版本、调试文件重新解析以及 Webhook 启停（覆盖 Web UI、API、MCP 写工具与 Channel Key 上传）。
 
-只读操作（页面浏览、安装包下载、只读 MCP 查询）、UDID 设备注册、Teardown 解析记录、Webhook 测试发送以及登录失败暂不计入。
+### API、下载与只读 MCP
+- **REST API 只读请求**：CE 与 Pro REST API 的成功 `GET` 请求（排除 `/api/swagger`）。
+- **文件下载**：Release 安装包与 Debug File 调试文件下载。
+- **只读 MCP 工具**：`mcp:read` 工具调用（`list_*`、`get_*`、`search_*`）。
+
+Web 页面浏览、UDID 设备注册、Teardown 解析记录、Webhook 测试发送以及登录失败暂不计入。
 
 ## 筛选、详情与导出
 
@@ -36,5 +41,6 @@ Zealot Pro 提供只追加（Append-only）的**审计日志**功能，用于记
 ## 留存与降级行为
 
 - **只追加**：UI 与 API 不提供任何编辑或单条删除入口。
+- **只读审计开关**：拥有 `audit_log` 权益时默认记录 API、下载与只读 MCP 操作；可通过环境变量 `ZEALOT_PRO_AUDIT_READ_ENABLED=false` 关闭高频只读审计，仅保留写操作审计。
 - **自动清理**：可通过环境变量 `ZEALOT_PRO_AUDIT_LOG_RETENTION_DAYS` 配置保留天数（默认 `180` 天，设为 `0` 表示永久保留），后台每日定时清理过期记录。
 - **许可证降级**：当缺少 `audit_log` 权益或 Pro 许可证过期时，停止写入新日志并门控查看/导出入口，历史审计记录会完整保留，重新激活后即可恢复查看。
