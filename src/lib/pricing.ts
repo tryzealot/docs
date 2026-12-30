@@ -147,6 +147,18 @@ export function resolveCheckoutDiscountCode(
   return planCode || undefined;
 }
 
+export function resolveCheckoutDiscount(
+  plan: Pick<GatewayPlan, "discount"> | undefined | null,
+  urlDiscountCode?: string | null,
+): { discountCode?: string; discountId?: string } {
+  const discountCode = resolveCheckoutDiscountCode(plan, urlDiscountCode);
+  if (discountCode) {
+    return { discountCode };
+  }
+  const discountId = plan?.discount?.id?.trim();
+  return discountId ? { discountId } : {};
+}
+
 export interface CompareAtAmount {
   text: string;
   currency?: string;

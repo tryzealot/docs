@@ -6,6 +6,7 @@ import {
   findPlanByPriceId,
   formatAmount,
   isFirstPeriodOnlyDiscount,
+  resolveCheckoutDiscount,
   resolveCheckoutDiscountCode,
 } from "../src/lib/pricing.ts";
 
@@ -156,5 +157,17 @@ describe("checkout discountCode resolution", () => {
   it("returns undefined when neither URL code nor plan.discount.code is present", () => {
     assert.equal(resolveCheckoutDiscountCode(basePlan(), undefined), undefined);
     assert.equal(resolveCheckoutDiscountCode(undefined, undefined), undefined);
+  });
+
+  it("falls back to discountId when plan.discount has id and code is null", () => {
+    const plan = basePlan({
+      discount: discount({ id: "dsc_auto_1", code: null }),
+    });
+    assert.deepEqual(resolveCheckoutDiscount(plan, undefined), {
+      discountId: "dsc_auto_1",
+    });
+    assert.deepEqual(resolveCheckoutDiscount(plan, "VIP50"), {
+      discountCode: "VIP50",
+    });
   });
 });

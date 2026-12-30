@@ -24,7 +24,8 @@ export interface GatewayClient {
  * Public promotional discount attached to a gateway plan.
  */
 export interface GatewayPlanDiscount {
-  code: string;
+  id?: string;
+  code: string | null;
   type: 'percentage' | 'flat' | 'flat_per_seat';
   amount: number;
   currencyCode: string | null;
@@ -248,6 +249,7 @@ export interface PaddleCheckoutOpenOptions {
     };
   };
   discountCode?: string | null;
+  discountId?: string | null;
   items: PaddleCheckoutItem[];
   customData?: {
     customerEmail?: string;

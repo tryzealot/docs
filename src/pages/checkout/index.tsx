@@ -16,7 +16,7 @@ import {
 import {
   findPlanByPriceId,
   isCatalogPriceId,
-  resolveCheckoutDiscountCode,
+  resolveCheckoutDiscount,
 } from "@site/src/lib/pricing";
 import {
   OutlineButton,
@@ -131,7 +131,7 @@ function CheckoutClient(): ReactNode {
   const matchedPlan = findPlanByPriceId(plans, priceId);
   const validPriceId =
     catalogReady && !prelaunch && isCatalogPriceId(plans, priceId);
-  const effectiveDiscountCode = resolveCheckoutDiscountCode(
+  const checkoutDiscount = resolveCheckoutDiscount(
     matchedPlan,
     urlDiscountCode,
   );
@@ -151,7 +151,7 @@ function CheckoutClient(): ReactNode {
 
     setClosed(false);
     const options: PaddleCheckoutOpenOptions = {
-      discountCode: effectiveDiscountCode,
+      ...checkoutDiscount,
       items: [{ priceId, quantity }],
       ...(identity.email && { customer: { email: identity.email } }),
       customData: {
@@ -170,7 +170,7 @@ function CheckoutClient(): ReactNode {
     paddle,
     validPriceId,
     priceId,
-    effectiveDiscountCode,
+    checkoutDiscount,
     quantity,
     identity,
     i18n.currentLocale,

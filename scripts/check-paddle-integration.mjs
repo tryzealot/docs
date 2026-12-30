@@ -142,10 +142,10 @@ expect(
   "both checkout entry points use buildCheckoutSettings",
 );
 expect(
-  checkoutPageSource.includes("resolveCheckoutDiscountCode") &&
+  checkoutPageSource.includes("resolveCheckoutDiscount") &&
     checkoutPageSource.includes("findPlanByPriceId") &&
-    priceCardsSource.includes("resolveCheckoutDiscountCode"),
-  "both checkout entry points forward plan.discount.code via resolveCheckoutDiscountCode",
+    priceCardsSource.includes("resolveCheckoutDiscount"),
+  "both checkout entry points forward plan.discount via resolveCheckoutDiscount",
 );
 expect(
   priceCardsSource.includes("isFirstPeriodOnlyDiscount") &&

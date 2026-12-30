@@ -16,7 +16,7 @@ import {
   formatPlanAmount,
   isFirstPeriodOnlyDiscount,
   isPaidTier,
-  resolveCheckoutDiscountCode,
+  resolveCheckoutDiscount,
   type CompareAtAmount,
 } from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
@@ -409,7 +409,7 @@ export function PriceCards(): JSX.Element {
       }
 
       paddle.Checkout.open({
-        discountCode: resolveCheckoutDiscountCode(plan),
+        ...resolveCheckoutDiscount(plan),
         items: [{ priceId, quantity: 1 }],
         customData: { priceId },
         settings: buildCheckoutSettings({
