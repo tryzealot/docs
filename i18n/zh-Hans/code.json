@@ -2471,5 +2471,20 @@
   },
   "changelog.header.unreleasedPrompt": {
     "message": "查看未发布的变更，请访问 {link}。"
+  },
+  "pro.auditLogs.title": {
+    "message": "不可篡改的审计日志"
+  },
+  "pro.auditLogs.description": {
+    "message": "以只追加账本记录组织治理、权限变更、个人访问令牌（PAT）、发布流水线变更以及 API/MCP 只读操作，支持不可变快照、凭据自动脱敏、留存清理与 CSV/JSON 导出。"
+  },
+  "pro.auditLogs.details": {
+    "message": "查看审计日志使用指南"
+  },
+  "pricing.plan.pro.audit_logs": {
+    "message": "只追加审计日志与 CSV / JSON 导出"
+  },
+  "pricing.compare.auditLogs": {
+    "message": "只追加审计日志（Web、API、MCP 与导出）"
   }
 }
