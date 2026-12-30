@@ -21,6 +21,19 @@ export interface GatewayClient {
 }
 
 /**
+ * Public promotional discount attached to a gateway plan.
+ */
+export interface GatewayPlanDiscount {
+  code: string;
+  type: 'percentage' | 'flat' | 'flat_per_seat';
+  amount: number;
+  currencyCode: string | null;
+  recur: boolean;
+  maximumRecurringIntervals: number | null;
+  expiresAt: string | null;
+}
+
+/**
  * One plan in the gateway's public catalog. `amount` is in the lowest currency
  * denomination (cents for USD), so it must be scaled before display.
  */
@@ -30,6 +43,7 @@ export interface GatewayPlan {
   amount: number;
   currency: string;
   billingCycle: 'monthly' | 'yearly' | 'lifetime';
+  discount?: GatewayPlanDiscount | null;
 }
 
 /**

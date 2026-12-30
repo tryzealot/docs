@@ -10,11 +10,13 @@ import {
 import { usePricingPlansContext } from "@site/src/components/Pricing/PricingPlansProvider";
 import { buildCheckoutSettings, checkoutFailure } from "@site/src/lib/paddle";
 import {
+  computeDiscountedAmount,
   deriveDiscountPercent,
-  findCompareAtPlan,
+  formatAmount,
   formatPlanAmount,
+  isFirstPeriodOnlyDiscount,
   isPaidTier,
-  resolveCompareAtAmount,
+  resolveCheckoutDiscountCode,
   type CompareAtAmount,
 } from "@site/src/lib/pricing";
 import { PricingTier } from "@site/src/constants/pricing-tier";
@@ -54,6 +56,7 @@ interface PriceCardProps {
   price: CardPrice;
   compareAt?: CompareAtAmount | null;
   save?: string;
+  renewalNotice?: string;
   onCheckout: (priceId: string) => void;
   onRetry: () => void;
 }
@@ -64,6 +67,7 @@ function PriceCard({
   price,
   compareAt,
   save,
+  renewalNotice,
   onCheckout,
   onRetry,
 }: PriceCardProps): JSX.Element {
@@ -178,6 +182,8 @@ function PriceCard({
             <Translate id="pricing.plan.community.foreverFree">
               Free forever under open-source license
             </Translate>
+          ) : price.state === "amount" && renewalNotice ? (
+            renewalNotice
           ) : null}
         </p>
       </div>
@@ -257,7 +263,6 @@ export function PriceCards(): JSX.Element {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const {
-    plans,
     plan,
     prelaunch,
     loading: plansLoading,
@@ -269,7 +274,6 @@ export function PriceCards(): JSX.Element {
   // nothing.
   const paddleEnabled = !plansLoading && !plansFailed && !prelaunch;
   const priceId = plan?.paddlePriceId;
-  const compareAtPlan = findCompareAtPlan(plans);
 
   const basePath = i18n.currentLocale !== "en" ? `/${i18n.currentLocale}` : "";
   const successUrl =
@@ -280,13 +284,6 @@ export function PriceCards(): JSX.Element {
   const items = useMemo(
     () => (priceId ? [{ priceId, quantity: 1 }] : []),
     [priceId],
-  );
-  const compareAtItems = useMemo(
-    () =>
-      compareAtPlan
-        ? [{ priceId: compareAtPlan.paddlePriceId, quantity: 1 }]
-        : [],
-    [compareAtPlan?.paddlePriceId],
   );
 
   const checkoutOptions: PaddleCheckoutOptions = {
@@ -339,27 +336,20 @@ export function PriceCards(): JSX.Element {
     items,
     unavailable,
   );
-  // Compare-at uses its own preview call so a bad list-price ID cannot blank
-  // the primary price. The buy button only needs the featured price.
-  const {
-    prices: compareAtPrices,
-    currencyCode: compareAtCurrency,
-    error: compareAtPreviewError,
-  } = usePaddlePrices(paddle, compareAtItems, unavailable);
 
   // Paddle's preview is country-localized, so it is the primary display path.
   // A failed preview is shown as unavailable rather than silently replaced by
   // the unlocalized gateway amount.
   const previewPrice = priceId ? prices[priceId] : undefined;
-  const compareAt = compareAtPreviewError
-    ? null
-    : resolveCompareAtAmount({
-        prices: compareAtPrices,
-        compareAtPlan,
-        locale: i18n.currentLocale,
-        currencyCode: compareAtCurrency,
-      });
-  const discountPercent = deriveDiscountPercent(plan, compareAtPlan);
+  const discountedAmount = computeDiscountedAmount(plan);
+  const discountPercent = deriveDiscountPercent(plan);
+  const compareAt: CompareAtAmount | null =
+    plan && discountedAmount !== null
+      ? {
+          text: formatPlanAmount(plan, i18n.currentLocale),
+          currency: plan.currency,
+        }
+      : null;
   const save =
     discountPercent === null
       ? undefined
@@ -367,11 +357,26 @@ export function PriceCards(): JSX.Element {
           { id: "pricing.plan.pro.save", message: "Save {percent}%" },
           { percent: discountPercent },
         );
-  const displayPrice = previewPrice
-    ? previewPrice
-    : plan
-      ? formatPlanAmount(plan, i18n.currentLocale)
-      : null;
+  const renewalNotice =
+    compareAt && isFirstPeriodOnlyDiscount(plan?.discount)
+      ? translate(
+          {
+            id: "pricing.plan.pro.renewalNotice",
+            message: "First period discounted, renews at {price}",
+          },
+          { price: compareAt.text },
+        )
+      : undefined;
+  const displayPrice =
+    plan && discountedAmount !== null
+      ? formatAmount(discountedAmount, plan.currency, i18n.currentLocale)
+      : previewPrice
+        ? previewPrice
+        : plan
+          ? formatPlanAmount(plan, i18n.currentLocale)
+          : null;
+  const displayCurrency =
+    plan && discountedAmount !== null ? plan.currency : currencyCode;
 
   // Prelaunch wins over the loading state on purpose: the initial status is
   // prelaunch, so the server-rendered card and the first paint never advertise
@@ -386,7 +391,7 @@ export function PriceCards(): JSX.Element {
         : !plan || !priceId || previewError
           ? { state: "unavailable" }
           : previewPrice
-            ? { state: "amount", text: displayPrice, currency: currencyCode }
+            ? { state: "amount", text: displayPrice, currency: displayCurrency }
             : { state: "loading" };
 
   const handleCheckout = useCallback(
@@ -404,6 +409,7 @@ export function PriceCards(): JSX.Element {
       }
 
       paddle.Checkout.open({
+        discountCode: resolveCheckoutDiscountCode(plan),
         items: [{ priceId, quantity: 1 }],
         customData: { priceId },
         settings: buildCheckoutSettings({
@@ -413,7 +419,7 @@ export function PriceCards(): JSX.Element {
         }),
       });
     },
-    [paddle, i18n.currentLocale, successUrl],
+    [paddle, plan, i18n.currentLocale, successUrl],
   );
 
   return (
@@ -438,6 +444,7 @@ export function PriceCards(): JSX.Element {
               price={priced ? proPrice : { state: "static", text: tier.price }}
               compareAt={priced ? compareAt : undefined}
               save={priced ? save : undefined}
+              renewalNotice={priced ? renewalNotice : undefined}
               onCheckout={handleCheckout}
               onRetry={retry}
             />

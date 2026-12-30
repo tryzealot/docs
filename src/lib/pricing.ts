@@ -1,6 +1,7 @@
 import type {
   GatewayPricingResponse,
   GatewayPlan,
+  GatewayPlanDiscount,
   PricingTierItem,
   StorefrontStatus,
 } from "@site/src/types";
@@ -11,9 +12,6 @@ import type {
  * promotion.
  */
 export const FEATURED_PLAN_CODE = "pro_yearly";
-
-/** List-price plan used only as the compare-at source. */
-export const COMPARE_AT_PLAN_CODE = "pro_yearly_full";
 
 /** The only tier with a gateway price and a checkout button. */
 export function isPaidTier(tier: Pick<PricingTierItem, "key">): boolean {
@@ -63,32 +61,90 @@ export function findFeaturedPlan(plans: GatewayPlan[]): GatewayPlan | undefined 
   return plans.find((plan) => plan.code === FEATURED_PLAN_CODE);
 }
 
-/** The list-price plan, or `undefined` when the catalog lacks it. */
-export function findCompareAtPlan(
+/** Look up a plan in the catalog by its Paddle price ID. */
+export function findPlanByPriceId(
   plans: GatewayPlan[],
+  priceId: string | undefined | null,
 ): GatewayPlan | undefined {
-  return plans.find((plan) => plan.code === COMPARE_AT_PLAN_CODE);
+  if (!priceId) return undefined;
+  return plans.find((plan) => plan.paddlePriceId === priceId);
 }
 
 /**
- * Derive the discount from the two gateway amounts. Never store a percentage
- * in the catalog or the copy: a repricing must change only the gateway data.
+ * Compute the discounted amount (in the lowest currency denomination) from
+ * `plan.amount` and `plan.discount`. Returns `null` when no valid discount
+ * applies.
  */
-export function deriveDiscountPercent(
-  featured: GatewayPlan | undefined,
-  compareAt: GatewayPlan | undefined,
+export function computeDiscountedAmount(
+  plan: Pick<GatewayPlan, "amount" | "currency" | "discount"> | undefined | null,
 ): number | null {
-  if (!featured || !compareAt) return null;
+  const discount = plan?.discount;
+  if (!plan || !discount) return null;
   if (
-    !Number.isFinite(featured.amount) ||
-    !Number.isFinite(compareAt.amount) ||
-    featured.amount <= 0 ||
-    compareAt.amount <= 0 ||
-    featured.amount > compareAt.amount
+    !Number.isFinite(plan.amount) ||
+    plan.amount <= 0 ||
+    !Number.isFinite(discount.amount) ||
+    discount.amount <= 0
   ) {
     return null;
   }
-  return Math.round((1 - featured.amount / compareAt.amount) * 100);
+
+  switch (discount.type) {
+    case "percentage": {
+      if (discount.amount > 100) return null;
+      return Math.max(0, Math.round(plan.amount * (1 - discount.amount / 100)));
+    }
+    case "flat":
+    case "flat_per_seat": {
+      if (
+        discount.currencyCode &&
+        discount.currencyCode.toUpperCase() !== plan.currency.toUpperCase()
+      ) {
+        return null;
+      }
+      return Math.max(0, Math.round(plan.amount - discount.amount));
+    }
+    default:
+      return null;
+  }
+}
+
+/**
+ * Derive the whole-number discount percentage from `plan.amount` and
+ * `plan.discount`. Returns `null` when no valid discount applies.
+ */
+export function deriveDiscountPercent(
+  plan: Pick<GatewayPlan, "amount" | "currency" | "discount"> | undefined | null,
+): number | null {
+  const discounted = computeDiscountedAmount(plan);
+  if (discounted === null || !plan || plan.amount <= 0) return null;
+
+  const percent = Math.round((1 - discounted / plan.amount) * 100);
+  return percent > 0 ? percent : null;
+}
+
+/**
+ * Whether the discount applies only to the first billing period and renews at
+ * the regular full price.
+ */
+export function isFirstPeriodOnlyDiscount(
+  discount: Pick<GatewayPlanDiscount, "recur" | "maximumRecurringIntervals"> | undefined | null,
+): boolean {
+  return Boolean(discount?.recur && discount.maximumRecurringIntervals === 1);
+}
+
+/**
+ * Resolve the discount code to pass to `Paddle.Checkout.open`. An explicit
+ * URL `?code=` overrides `plan.discount.code`.
+ */
+export function resolveCheckoutDiscountCode(
+  plan: Pick<GatewayPlan, "discount"> | undefined | null,
+  urlDiscountCode?: string | null,
+): string | undefined {
+  const explicit = urlDiscountCode?.trim();
+  if (explicit) return explicit;
+  const planCode = plan?.discount?.code?.trim();
+  return planCode || undefined;
 }
 
 export interface CompareAtAmount {
@@ -96,31 +152,34 @@ export interface CompareAtAmount {
   currency?: string;
 }
 
-/** Resolve the compare-at amount with PricePreview as the primary source. */
-export function resolveCompareAtAmount(options: {
-  prices: Record<string, string>;
-  compareAtPlan: GatewayPlan | undefined;
-  locale: string;
-  currencyCode?: string | null;
-}): CompareAtAmount | null {
-  const { prices, compareAtPlan, locale, currencyCode } = options;
-  if (!compareAtPlan) return null;
-
-  const preview = prices[compareAtPlan.paddlePriceId];
-  if (preview) return { text: preview, currency: currencyCode ?? undefined };
-
-  return {
-    text: formatPlanAmount(compareAtPlan, locale),
-    currency: compareAtPlan.currency,
-  };
-}
-
 /** Whether a price ID belongs to this environment's gateway catalog. */
 export function isCatalogPriceId(
   plans: GatewayPlan[],
   priceId: string | undefined | null,
 ): boolean {
-  return Boolean(priceId && plans.some((plan) => plan.paddlePriceId === priceId));
+  return Boolean(findPlanByPriceId(plans, priceId));
+}
+
+/**
+ * Format an amount in the lowest currency denomination for display.
+ */
+export function formatAmount(
+  amountInLowestUnit: number,
+  currency: string,
+  locale: string,
+): string {
+  const divisor = ZERO_DECIMAL_CURRENCIES.has(currency.toUpperCase())
+    ? 1
+    : 100;
+  const amount = amountInLowestUnit / divisor;
+  const fractionDigits = Number.isInteger(amount) ? 0 : 2;
+
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(amount);
 }
 
 /**
@@ -128,17 +187,9 @@ export function isCatalogPriceId(
  * `PricePreview` has not resolved, and it is deliberately unlocalized for
  * region: only the currency and number formatting follow the site locale.
  */
-export function formatPlanAmount(plan: GatewayPlan, locale: string): string {
-  const divisor = ZERO_DECIMAL_CURRENCIES.has(plan.currency.toUpperCase())
-    ? 1
-    : 100;
-  const amount = plan.amount / divisor;
-  const fractionDigits = Number.isInteger(amount) ? 0 : 2;
-
-  return new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency: plan.currency,
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  }).format(amount);
+export function formatPlanAmount(
+  plan: Pick<GatewayPlan, "amount" | "currency">,
+  locale: string,
+): string {
+  return formatAmount(plan.amount, plan.currency, locale);
 }
