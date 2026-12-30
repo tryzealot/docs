@@ -276,7 +276,11 @@ export interface PaddleInstance {
 
 export interface PaddlePricePreviewItem {
   price: { id: string };
-  formattedTotals: { total: string };
+  formattedTotals: {
+    total: string;
+    subtotal?: string;
+    discount?: string;
+  };
 }
 
 export interface PaddlePricePreviewResponse {

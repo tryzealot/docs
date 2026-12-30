@@ -16,6 +16,7 @@ export interface PricePreviewItem {
 export interface PricePreviewRequest {
   items: PricePreviewItem[];
   address?: { countryCode: string; postalCode?: string };
+  discountId?: string;
 }
 
 /**
@@ -26,15 +27,18 @@ export interface PricePreviewRequest {
 export function buildPricePreviewRequest(
   items: PricePreviewItem[],
   countryCode?: string,
+  discountId?: string,
 ): PricePreviewRequest {
   return {
     items,
     ...(countryCode ? { address: { countryCode } } : {}),
+    ...(discountId ? { discountId } : {}),
   };
 }
 
 export interface PricePreviewResult {
   amounts: Record<string, string>;
+  subtotals: Record<string, string>;
   /** Localized transaction currency from Paddle, when present. */
   currencyCode?: string;
 }
@@ -49,6 +53,7 @@ export function extractPricePreview(
     throw new Error("Invalid PricePreview response");
   }
 
+  const subtotals: Record<string, string> = {};
   const amounts = lineItems.reduce<Record<string, string>>((prices, item) => {
     const priceId = item?.price?.id;
     const total = item?.formattedTotals?.total;
@@ -56,6 +61,9 @@ export function extractPricePreview(
       throw new Error("Invalid PricePreview line item");
     }
     prices[priceId] = total;
+    if (typeof item.formattedTotals?.subtotal === "string") {
+      subtotals[priceId] = item.formattedTotals.subtotal;
+    }
     return prices;
   }, {});
 
@@ -65,7 +73,7 @@ export function extractPricePreview(
       ? rawCurrency
       : undefined;
 
-  return { amounts, currencyCode };
+  return { amounts, subtotals, currencyCode };
 }
 
 /**

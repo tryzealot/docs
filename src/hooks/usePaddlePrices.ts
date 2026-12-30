@@ -17,6 +17,7 @@ import type {
 
 export interface PaddlePricesState {
   prices: Record<string, string>;
+  subtotals: Record<string, string>;
   /** Localized transaction currency, shown so ¥ cannot be confused across CNY/JPY. */
   currencyCode: string | null;
   loading: boolean;
@@ -117,8 +118,10 @@ export function usePaddlePrices(
   paddle: PaddleInstance | undefined,
   items: PaddleCheckoutItem[],
   unavailable = false,
+  discountId?: string,
 ): PaddlePricesState {
   const [prices, setPrices] = useState<Record<string, string>>({});
+  const [subtotals, setSubtotals] = useState<Record<string, string>>({});
   const [currencyCode, setCurrencyCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -128,6 +131,7 @@ export function usePaddlePrices(
       // Fail closed: an unconfigured client must not silently show the
       // unlocalized gateway amount as if it were a Paddle-localized price.
       setPrices({});
+      setSubtotals({});
       setCurrencyCode(null);
       setError("Localized pricing is unavailable");
       setLoading(false);
@@ -143,18 +147,20 @@ export function usePaddlePrices(
     setError(null);
 
     paddle
-      .PricePreview(buildPricePreviewRequest(items))
+      .PricePreview(buildPricePreviewRequest(items, undefined, discountId))
       .then((response) => {
         const preview = extractPricePreview(
           response as PaddlePricePreviewResponse,
         );
         setPrices(preview.amounts);
+        setSubtotals(preview.subtotals);
         setCurrencyCode(preview.currencyCode ?? null);
         setLoading(false);
       })
       .catch((cause: unknown) => {
         console.error("Paddle PricePreview error:", cause);
         setPrices({});
+        setSubtotals({});
         setCurrencyCode(null);
         setError(
           cause instanceof Error
@@ -163,7 +169,7 @@ export function usePaddlePrices(
         );
         setLoading(false);
       });
-  }, [paddle, items, unavailable]);
+  }, [paddle, items, unavailable, discountId]);
 
-  return { prices, currencyCode, loading, error };
+  return { prices, subtotals, currencyCode, loading, error };
 }

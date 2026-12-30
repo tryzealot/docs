@@ -331,23 +331,28 @@ export function PriceCards(): JSX.Element {
     checkoutOptions,
     paddleEnabled,
   );
-  const { prices, currencyCode, error: previewError } = usePaddlePrices(
-    paddle,
-    items,
-    unavailable,
-  );
+  const {
+    prices,
+    subtotals,
+    currencyCode,
+    error: previewError,
+  } = usePaddlePrices(paddle, items, unavailable, plan?.discount?.id);
 
   // Paddle's preview is country-localized, so it is the primary display path.
-  // A failed preview is shown as unavailable rather than silently replaced by
-  // the unlocalized gateway amount.
+  // Passing `discountId` returns localized compare-at `subtotal` and
+  // discounted `total` in the visitor's currency.
   const previewPrice = priceId ? prices[priceId] : undefined;
+  const previewSubtotal = priceId ? subtotals[priceId] : undefined;
   const discountedAmount = computeDiscountedAmount(plan);
   const discountPercent = deriveDiscountPercent(plan);
   const compareAt: CompareAtAmount | null =
     plan && discountedAmount !== null
       ? {
-          text: formatPlanAmount(plan, i18n.currentLocale),
-          currency: plan.currency,
+          text:
+            previewSubtotal ?? formatPlanAmount(plan, i18n.currentLocale),
+          currency: previewSubtotal
+            ? (currencyCode ?? undefined)
+            : plan.currency,
         }
       : null;
   const save =
@@ -367,16 +372,16 @@ export function PriceCards(): JSX.Element {
           { price: compareAt.text },
         )
       : undefined;
-  const displayPrice =
-    plan && discountedAmount !== null
+  const displayPrice = previewPrice
+    ? previewPrice
+    : plan && discountedAmount !== null
       ? formatAmount(discountedAmount, plan.currency, i18n.currentLocale)
-      : previewPrice
-        ? previewPrice
-        : plan
-          ? formatPlanAmount(plan, i18n.currentLocale)
-          : null;
-  const displayCurrency =
-    plan && discountedAmount !== null ? plan.currency : currencyCode;
+      : plan
+        ? formatPlanAmount(plan, i18n.currentLocale)
+        : null;
+  const displayCurrency = previewPrice
+    ? currencyCode
+    : (plan?.currency ?? null);
 
   // Prelaunch wins over the loading state on purpose: the initial status is
   // prelaunch, so the server-rendered card and the first paint never advertise
