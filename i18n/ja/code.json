@@ -54,7 +54,7 @@
     "message": "AppInfo エンジンによる高速なパッケージ解析"
   },
   "pricing.plan.pro.mcp_server": {
-    "message": "AI エージェント向け読み取り専用 MCP サーバー内蔵"
+    "message": "AI エージェント向け MCP サーバー内蔵（読み取り・書き込み対応）"
   },
   "pricing.plan.pro.priority_support": {
     "message": "優先サポート"
@@ -2484,7 +2484,7 @@
     "message": "監査ログガイドを読む"
   },
   "pricing.plan.pro.audit_logs": {
-    "message": "追記専用監査ログと CSV / JSON エクスポート"
+    "message": "安全に追跡可能な監査ログ"
   },
   "pricing.compare.auditLogs": {
     "message": "追記専用監査ログ（Web・API・MCP・エクスポート）"

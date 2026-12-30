@@ -460,7 +460,7 @@
     "message": "AppInfo 引擎让安装包解析快得多"
   },
   "pricing.plan.pro.mcp_server": {
-    "message": "内置只读 MCP 服务，支持 AI Agent 查询与检索"
+    "message": "内置 MCP 服务，支持 AI Agent 读写与检索"
   },
   "pricing.plan.pro.priority_support": {
     "message": "优先支持"
@@ -2485,7 +2485,7 @@
     "message": "查看审计日志使用指南"
   },
   "pricing.plan.pro.audit_logs": {
-    "message": "只追加审计日志与 CSV / JSON 导出"
+    "message": "可安全追踪的审计日志"
   },
   "pricing.compare.auditLogs": {
     "message": "只追加审计日志（Web、API、MCP 与导出）"

@@ -89,11 +89,11 @@ export const PricingTier: PricingTierItem[] = [
       }),
       translate({
         id: "pricing.plan.pro.mcp_server",
-        message: "Built-in read-only MCP server for AI agents",
+        message: "Built-in MCP server for AI agents (read & write scopes)",
       }),
       translate({
         id: "pricing.plan.pro.audit_logs",
-        message: "Append-only audit logs with CSV & JSON export",
+        message: "Traceable, tamper-evident audit logs",
       }),
       translate({
         id: "pricing.plan.pro.priority_support",
