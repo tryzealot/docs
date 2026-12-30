@@ -125,6 +125,16 @@ for (const catalogue of uiCatalogues) {
       `${cataloguePath} pricing.plan.pro.save is not parameterized with {percent}.`,
     );
   }
+  const renewalMessage = messages?.["pricing.plan.pro.renewalNotice"]?.message;
+  if (renewalMessage === undefined) {
+    problems.push(
+      `${cataloguePath} is missing pricing.plan.pro.renewalNotice.`,
+    );
+  } else if (!renewalMessage.includes("{price}")) {
+    problems.push(
+      `${cataloguePath} pricing.plan.pro.renewalNotice is not parameterized with {price}.`,
+    );
+  }
   if (cataloguePath.includes("zh-Hans")) {
     for (const key of REQUIRED_ZH_HANS_PRICING_KEYS) {
       const message = messages?.[key]?.message;

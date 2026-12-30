@@ -441,6 +441,9 @@
   "pricing.plan.pro.save": {
     "message": "节省 {percent}%"
   },
+  "pricing.plan.pro.renewalNotice": {
+    "message": "首期享优惠，续费按原价 {price} 计费"
+  },
   "pricing.plan.pro.priceUnavailable": {
     "message": "价格暂时无法获取。"
   },

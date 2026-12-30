@@ -1342,6 +1342,9 @@
   "pricing.plan.pro.save": {
     "message": "Save {percent}%"
   },
+  "pricing.plan.pro.renewalNotice": {
+    "message": "First period discounted, renews at {price}"
+  },
   "changelog.header.rss": {
     "message": "RSS"
   },

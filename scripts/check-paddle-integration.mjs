@@ -141,6 +141,17 @@ expect(
     priceCardsSource.includes("buildCheckoutSettings"),
   "both checkout entry points use buildCheckoutSettings",
 );
+expect(
+  checkoutPageSource.includes("resolveCheckoutDiscountCode") &&
+    checkoutPageSource.includes("findPlanByPriceId") &&
+    priceCardsSource.includes("resolveCheckoutDiscountCode"),
+  "both checkout entry points forward plan.discount.code via resolveCheckoutDiscountCode",
+);
+expect(
+  priceCardsSource.includes("isFirstPeriodOnlyDiscount") &&
+    priceCardsSource.includes("pricing.plan.pro.renewalNotice"),
+  "PriceCards renders a localized renewal notice for first-period-only discounts",
+);
 
 // The customer portal flow posts an email to the gateway, which emails a
 // signed one-time link. No hostname or price/token value is hardcoded.

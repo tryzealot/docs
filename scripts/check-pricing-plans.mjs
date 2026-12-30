@@ -5,13 +5,10 @@
 // This proves plan selection and amount formatting instead of only asserting
 // that no literal is committed.
 import {
-  COMPARE_AT_PLAN_CODE,
   FEATURED_PLAN_CODE,
   deriveDiscountPercent,
-  findCompareAtPlan,
   findFeaturedPlan,
   formatPlanAmount,
-  resolveCompareAtAmount,
   storefrontStatusOf,
 } from "../src/lib/pricing.ts";
 
@@ -59,8 +56,7 @@ expect(
 // Selection is by code, so catalog order and other plans must not matter.
 const catalog = [
   plan("lifetime", 9900),
-  plan("pro_yearly_full", 69900),
-  plan("pro_yearly", 39900),
+  plan("pro_yearly", 49900),
 ];
 expect(
   findFeaturedPlan(catalog)?.code === "pro_yearly",
@@ -80,74 +76,42 @@ expect(
 );
 expect(findFeaturedPlan([]) === undefined, "returns undefined for an empty catalog");
 
-// Compare-at data is derived from the two active plans, never stored as a
-// discount claim or a hardcoded price.
+// Discount percentage is derived from plan.amount + plan.discount, never
+// hardcoded in the catalog or copy.
 expect(
-  COMPARE_AT_PLAN_CODE === "pro_yearly_full",
-  `compare-at plan code is pinned by the contract, got ${COMPARE_AT_PLAN_CODE}`,
+  deriveDiscountPercent({
+    ...plan("pro_yearly", 49900),
+    discount: {
+      code: "LAUNCH20",
+      type: "percentage",
+      amount: 20,
+      currencyCode: null,
+      recur: true,
+      maximumRecurringIntervals: 1,
+      expiresAt: null,
+    },
+  }) === 20,
+  "derives the percentage from plan.discount",
 );
 expect(
-  findCompareAtPlan(catalog)?.code === "pro_yearly_full",
-  "selects the list-price plan by code",
+  deriveDiscountPercent(plan("pro_yearly", 49900)) === null,
+  "fails closed when plan.discount is absent",
 );
 expect(
-  findCompareAtPlan([plan("pro_yearly", 39900)]) === undefined,
-  "returns undefined when the list-price plan is absent",
-);
-expect(
-  deriveDiscountPercent(plan("pro_yearly", 39900), plan("pro_yearly_full", 69900)) === 43,
-  "derives the percentage from the two gateway amounts",
-);
-expect(
-  deriveDiscountPercent(plan("pro_yearly", 39900), undefined) === null,
-  "fails closed when the list-price plan is absent",
-);
-expect(
-  deriveDiscountPercent(plan("pro_yearly", 0), plan("pro_yearly_full", 69900)) === null,
-  "fails closed when the featured amount is invalid",
-);
-expect(
-  deriveDiscountPercent(plan("pro_yearly", 80000), plan("pro_yearly_full", 69900)) === null,
-  "fails closed when the discount would be negative",
-);
-const previewCompareAt = resolveCompareAtAmount({
-  prices: { "price-for-pro_yearly_full": "€699.00" },
-  compareAtPlan: plan("pro_yearly_full", 69900, "EUR"),
-  locale: "de",
-  currencyCode: "EUR",
-});
-expect(
-  previewCompareAt?.text === "€699.00" && previewCompareAt.currency === "EUR",
-  "uses Paddle's formatted compare-at total verbatim",
-);
-const fallbackCompareAt = resolveCompareAtAmount({
-  prices: {},
-  compareAtPlan: plan("pro_yearly_full", 69900, "EUR"),
-  locale: "de",
-});
-expect(
-  fallbackCompareAt?.text.includes("699") && fallbackCompareAt.currency === "EUR",
-  "falls back to the same localized formatter used for the price",
-);
-expect(
-  resolveCompareAtAmount({
-    prices: {},
-    compareAtPlan: undefined,
-    locale: "en",
+  deriveDiscountPercent({
+    ...plan("pro_yearly", 0),
+    discount: {
+      code: "LAUNCH20",
+      type: "percentage",
+      amount: 20,
+      currencyCode: null,
+      recur: true,
+      maximumRecurringIntervals: 1,
+      expiresAt: null,
+    },
   }) === null,
-  "shows no compare-at amount when the list-price plan is absent",
+  "fails closed when the plan amount is invalid",
 );
-for (const locale of ["en", "zh-Hans"]) {
-  const localizedCompareAt = resolveCompareAtAmount({
-    prices: {},
-    compareAtPlan: plan("pro_yearly_full", 69900, "EUR"),
-    locale,
-  });
-  expect(
-    localizedCompareAt?.text.includes("699"),
-    `${locale} shows the localized compare-at amount`,
-  );
-}
 
 // Amounts arrive in the lowest denomination; zero-decimal currencies must not
 // be divided by 100.

@@ -13,7 +13,11 @@ import {
   checkoutFailure,
   checkoutIdentity,
 } from "@site/src/lib/paddle";
-import { isCatalogPriceId } from "@site/src/lib/pricing";
+import {
+  findPlanByPriceId,
+  isCatalogPriceId,
+  resolveCheckoutDiscountCode,
+} from "@site/src/lib/pricing";
 import {
   OutlineButton,
   PrimaryButton,
@@ -54,7 +58,7 @@ function CheckoutClient(): ReactNode {
   );
 
   const priceId = urlParams?.get("id")?.trim() || "";
-  const discountCode = urlParams?.get("code")?.trim() || "";
+  const urlDiscountCode = urlParams?.get("code")?.trim() || "";
   const identity = useMemo(
     () => (urlParams ? checkoutIdentity(urlParams) : {}),
     [urlParams],
@@ -124,8 +128,13 @@ function CheckoutClient(): ReactNode {
     prelaunch,
   } = usePricingPlans();
   const catalogReady = !catalogLoading && !catalogFailed;
+  const matchedPlan = findPlanByPriceId(plans, priceId);
   const validPriceId =
     catalogReady && !prelaunch && isCatalogPriceId(plans, priceId);
+  const effectiveDiscountCode = resolveCheckoutDiscountCode(
+    matchedPlan,
+    urlDiscountCode,
+  );
   // Do not load Paddle for a catalog that is still unknown, failed, or not on
   // sale: there is no checkout to open in any of those states.
   const paddleEnabled = catalogReady && !prelaunch;
@@ -142,7 +151,7 @@ function CheckoutClient(): ReactNode {
 
     setClosed(false);
     const options: PaddleCheckoutOpenOptions = {
-      discountCode: discountCode || undefined,
+      discountCode: effectiveDiscountCode,
       items: [{ priceId, quantity }],
       ...(identity.email && { customer: { email: identity.email } }),
       customData: {
@@ -161,7 +170,7 @@ function CheckoutClient(): ReactNode {
     paddle,
     validPriceId,
     priceId,
-    discountCode,
+    effectiveDiscountCode,
     quantity,
     identity,
     i18n.currentLocale,

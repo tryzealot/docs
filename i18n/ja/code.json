@@ -644,6 +644,9 @@
   "pricing.plan.pro.save": {
     "message": "{percent}% オフ"
   },
+  "pricing.plan.pro.renewalNotice": {
+    "message": "初回期間割引適用、更新時は通常価格 {price}"
+  },
   "pricing.checkout.unavailable": {
     "message": "現在決済ページを利用できません。ページを再読み込みするか、しばらくしてからもう一度お試しください。"
   },
